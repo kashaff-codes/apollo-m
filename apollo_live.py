@@ -41,6 +41,12 @@ TOPICS: dict[str, list[str]] = {
     "Markets & money": ["wallstreetbets", "stocks", "investing", "personalfinance", "CryptoCurrency"],
     "News & politics": ["news", "worldnews", "politics", "worldpolitics", "geopolitics"],
     "Gaming": ["gaming", "pcgaming", "Games", "PS5", "NintendoSwitch"],
+    "Amazon": ["amazon", "AmazonFC", "amazonprime", "AmazonSeller"],
+    "Big tech brands": ["apple", "iphone", "Google", "GooglePixel", "microsoft", "samsung", "nvidia",
+                        "OpenAI", "ChatGPT"],
+    "Consumer brands": ["netflix", "spotify", "starbucks", "walmart", "uberdrivers", "teslamotors",
+                        "TeslaLounge", "facebook", "Instagram"],
+    "Pakistan": ["pakistan", "karachi", "lahore"],
 }
 
 

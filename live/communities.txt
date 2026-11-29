@@ -1,6 +1,7 @@
 # Communities APOLLO-M tracks live, one per line. Adding a line adds a community
 # on the next scheduled run. Every community in the three real corpora, plus
-# remote-work communities (remotework, forhire, RemoteJobs) and Futurology.
+# remote-work communities (remotework, forhire, RemoteJobs) and Futurology,
+# plus brand and company communities (added 30 Nov 2026, listed at the end).
 AmItheAsshole
 antiwork
 AskReddit
@@ -54,3 +55,36 @@ unpopularopinion
 wallstreetbets
 worldnews
 worldpolitics
+
+# Brands and companies: what customers say about a company, where it says it
+amazon
+AmazonFC
+amazonprime
+AmazonSeller
+apple
+iphone
+Google
+GooglePixel
+microsoft
+xbox
+samsung
+teslamotors
+TeslaLounge
+facebook
+Instagram
+netflix
+spotify
+uberdrivers
+starbucks
+walmart
+nvidia
+OpenAI
+ChatGPT
+playstation
+PS5
+Steam
+NintendoSwitch
+# Pakistan
+pakistan
+karachi
+lahore
