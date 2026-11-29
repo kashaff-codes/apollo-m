@@ -85,4 +85,101 @@ body {
   .pulse-dot {
     animation: none;
   }
+  .intro {
+    display: none;
+  }
+}
+
+/* Click path reveal (components/effects/PathReveal.tsx): the page opens out of
+   one line. Plays once per session; data-intro="seen" is set by its inline script. */
+.intro {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  z-index: 60;
+  pointer-events: none;
+  animation: intro-done 0s linear 2.3s forwards;
+}
+[data-intro="seen"] .intro {
+  display: none;
+}
+.intro-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: var(--color-paper);
+}
+.intro-top {
+  top: 0;
+  animation: intro-up 1s cubic-bezier(0.75, 0, 0.2, 1) 1.25s forwards;
+}
+.intro-bottom {
+  bottom: 0;
+  animation: intro-down 1s cubic-bezier(0.75, 0, 0.2, 1) 1.25s forwards;
+}
+.intro-trace {
+  position: absolute;
+  left: 8%;
+  width: 84%;
+  top: 50%;
+  height: auto;
+  transform: translateY(-62%);
+  overflow: visible;
+  animation: intro-fade 0.35s ease-in 1.2s forwards;
+}
+.intro-trace polyline {
+  fill: none;
+  stroke: var(--color-violet);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-draw 1s cubic-bezier(0.5, 0, 0.2, 1) 0.1s forwards;
+}
+.intro-word {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 64%;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+  opacity: 0;
+  animation:
+    intro-in 0.5s ease-out 0.35s forwards,
+    intro-fade 0.3s ease-in 1.15s forwards;
+}
+@keyframes intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes intro-up {
+  to {
+    transform: translateY(-101%);
+  }
+}
+@keyframes intro-down {
+  to {
+    transform: translateY(101%);
+  }
+}
+@keyframes intro-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes intro-fade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes intro-done {
+  to {
+    visibility: hidden;
+  }
 }

@@ -6,6 +6,10 @@ import { getDailySeries, getEvidence, type Evidence } from "@/lib/corpus";
 import { addToWatchlist } from "./auth/actions";
 import { ALERT_ICON, ALERT_STYLE, type Community } from "@/lib/types";
 import { ForecastBars, HealthRanking, Sparkline } from "@/components/charts";
+import CommunityParticles from "@/components/effects/CommunityParticles";
+import LiquidReveal from "@/components/effects/LiquidReveal";
+import PathReveal from "@/components/effects/PathReveal";
+import ProductFlip from "@/components/effects/ProductFlip";
 
 /**
  * The streaming route.
@@ -368,8 +372,11 @@ function Skeleton({ rows }: { rows: number }) {
 
 export default function Home() {
   return (
+    <>
+    <PathReveal />
     <div className="space-y-16">
-      <section className="max-w-3xl">
+      <section className="grid items-center gap-8 lg:grid-cols-[1.15fr_1fr]">
+        <div>
         <h1 className="font-serif text-5xl leading-[1.02] tracking-tight sm:text-6xl">
           Community instability, measured on real comments.
         </h1>
@@ -380,6 +387,15 @@ export default function Home() {
           those rows are private, enforced by row-level security rather than by
           this app.
         </p>
+        </div>
+        <figure className="relative">
+          <div className="aspect-square w-full max-w-[520px] justify-self-center">
+            <CommunityParticles />
+          </div>
+          <figcaption className="mt-2 text-center font-mono text-[11px] uppercase tracking-wider text-ink/55">
+            A community of 2,000 members. Move through it: that is a spiral.
+          </figcaption>
+        </figure>
       </section>
 
       {/* Each boundary streams independently: the summary lands as soon as its
@@ -387,6 +403,20 @@ export default function Home() {
       <Suspense fallback={<Skeleton rows={2} />}>
         <Summary />
       </Suspense>
+
+      <section className="space-y-4">
+        <h2 className="font-serif text-3xl tracking-tight">Under the surface</h2>
+        <p className="max-w-2xl text-ink/70">
+          A health score is the calm summary. Move across it to see what every score is built from:
+          the daily toxicity of every community, rising and falling underneath.
+        </p>
+        <LiquidReveal
+          top="/surface-top.jpg"
+          under="/surface-under.jpg"
+          topLabel="community health today"
+          underLabel="daily toxicity, every community"
+        />
+      </section>
 
       <section className="space-y-4">
         <h2 className="font-serif text-3xl tracking-tight">
@@ -414,6 +444,39 @@ export default function Home() {
           <Findings />
         </Suspense>
       </section>
+
+      <section className="space-y-4">
+        <h2 className="font-serif text-3xl tracking-tight">Two products, one platform</h2>
+        <ProductFlip
+          front={{
+            eyebrow: "Whole communities",
+            name: "APOLLO-M",
+            line: "Early warning for communities before they spiral.",
+            points: [
+              "One health score per community, and why",
+              "Five-day forecast with its uncertainty band",
+              "A recommended action for every alert band",
+              "Live feed of 83 communities, several times a day",
+            ],
+            href: "https://apollo-m.streamlit.app",
+            cta: "Open the analyst console",
+          }}
+          back={{
+            eyebrow: "Single items",
+            name: "CEREBRO",
+            line: "A verification desk for claims, traffic and email.",
+            points: [
+              "Claim checks with sources you can open, and a PDF report",
+              "Network logs checked against live threat feeds",
+              "Phishing forensics, and read-only Gmail scanning",
+              "Detectors that state their own accuracy",
+            ],
+            href: "https://cerebro-sandy-beta.vercel.app",
+            cta: "Open CEREBRO",
+          }}
+        />
+      </section>
     </div>
+    </>
   );
 }
