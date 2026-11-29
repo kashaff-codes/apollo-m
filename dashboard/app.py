@@ -184,9 +184,45 @@ if st.session_state.pop("forget_cookie", False):
     _remember(None)
 
 
-TRACE_SVG = (
-    '<div class="trace"><svg viewBox="0 0 520 100" role="img" aria-label="Daily toxicity rising, with a five-day forecast and its uncertainty band"><polygon class="band" points="379.6,42.0 405.6,34.4 431.6,26.8 457.6,19.2 483.6,11.6 509.6,4.0 509.6,44.0 483.6,43.6 457.6,43.2 431.6,42.8 405.6,42.4 379.6,42.0"/><polyline class="obs" points="10.0,72 27.6,70 45.2,74 62.8,69 80.4,71 98.0,73 115.6,68 133.2,70 150.8,66 168.4,69 186.0,71 203.6,67 221.2,65 238.8,68 256.4,63 274.0,60 291.6,62 309.2,57 326.8,53 344.4,50 362.0,46 379.6,42"/><polyline class="fc" points="379.6,42.0 405.6,38.4 431.6,34.8 457.6,31.2 483.6,27.6 509.6,24.0"/><circle class="now" cx="379.6" cy="42" r="4.5"/><text class="lbl" x="371.6" y="28" text-anchor="end">today</text><text class="lbl" x="512" y="96" text-anchor="end">5-day forecast, p10 to p90</text><text class="lbl" x="10" y="96">daily toxicity</text></svg></div>'
-)
+# The community globe from the public web page (web/src/components/effects/CommunityParticles.tsx),
+# in plain JS: ~1,600 members in alert-band colours; the cursor tears through them and springs pull
+# the community back together. Runs inside st.components.html, the one place Streamlit allows a script.
+GLOBE_HTML = """<!doctype html><html><head><style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+canvas{width:100%;height:100%;display:block;cursor:crosshair}
+p{position:absolute;left:0;right:0;bottom:2px;margin:0;text-align:center;color:#8a84a8;
+  font:11px 'JetBrains Mono',ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
+</style></head><body><canvas id="c"></canvas>
+<p>A community of 1,600 members. Move through it.</p>
+<script>
+(function(){
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COL=[['#8f74e6',.6],['#c9bfe3',.16],['#e8a317',.12],['#d9692a',.07],['#d24a3f',.05]];
+const N=1600,pts=[],g=Math.PI*(3-Math.sqrt(5));
+for(let i=0;i<N;i++){const y=1-i/(N-1)*2,r=Math.sqrt(1-y*y),t=g*i;let k=Math.random(),c=COL[0][0];
+  for(const [cc,w] of COL){if((k-=w)<=0){c=cc;break}}
+  pts.push({x:Math.cos(t)*r,y:y,z:Math.sin(t)*r,ox:0,oy:0,vx:0,vy:0,c:c});}
+let w=0,h=0;function size(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight-18;
+  cv.width=w*d;cv.height=h*d;cv.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+const m={x:-1e4,y:-1e4};
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});
+cv.addEventListener('pointerleave',()=>{m.x=m.y=-1e4});
+let a=0;
+function frame(){ctx.clearRect(0,0,w,h);const R=Math.min(w,h)*.42,cx=w/2,cy=h/2,ca=Math.cos(a),sa=Math.sin(a),
+  ct=Math.cos(.35),st=Math.sin(.35),o=[];
+  for(const p of pts){const x1=p.x*ca+p.z*sa,z1=-p.x*sa+p.z*ca,y1=p.y*ct-z1*st,z2=p.y*st+z1*ct,q=1/(1.9-z2*.6);
+    let sx=cx+x1*R*q*2.05,sy=cy+y1*R*q*2.05;const dx=sx+p.ox-m.x,dy=sy+p.oy-m.y,d2=dx*dx+dy*dy,rad=70;
+    if(d2<rad*rad){const d=Math.sqrt(d2)||1,f=(1-d/rad)*6;p.vx+=dx/d*f;p.vy+=dy/d*f}
+    p.vx+=-p.ox*.045;p.vy+=-p.oy*.045;p.vx*=.88;p.vy*=.88;p.ox+=p.vx;p.oy+=p.vy;
+    o.push([z2,sx+p.ox,sy+p.oy,p.c])}
+  o.sort((u,v)=>u[0]-v[0]);
+  for(const [z,x,y,c] of o){const dp=(z+1)/2;ctx.globalAlpha=.2+dp*.8;ctx.fillStyle=c;ctx.beginPath();
+    ctx.arc(x,y,.7+dp*1.6,0,6.283);ctx.fill()}ctx.globalAlpha=1}
+if(reduce){frame()}else{(function step(){a+=.0032;frame();requestAnimationFrame(step)})()}
+})();
+</script></body></html>"""
 
 
 def _login_page() -> None:
@@ -215,54 +251,19 @@ def _login_page() -> None:
     div[data-testid="stForm"] input{background:transparent !important;color:#F4F1EC !important}
     .auth-side .hook{margin-bottom:14px}
 
-    /* ── Motion on the start page: everything arrives in order, then the trace draws itself. ── */
-    [data-testid="stAppViewContainer"]{
-      background-image:radial-gradient(38vw 38vw at 12% 18%, rgba(110,77,201,.22), transparent 62%),
-                       radial-gradient(30vw 30vw at 88% 78%, rgba(224,120,47,.13), transparent 60%),
-                       radial-gradient(26vw 26vw at 70% 8%, rgba(165,140,240,.12), transparent 60%);
-      background-size:140% 140%; animation:apollo-drift 22s ease-in-out infinite alternate}
-    @keyframes apollo-drift{0%{background-position:0% 0%}50%{background-position:60% 30%}
-      100%{background-position:100% 70%}}
-    @keyframes apollo-rise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}
-      to{opacity:1;transform:none;filter:none}}
-    @keyframes apollo-slide{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
-    .auth-side > *{animation:apollo-rise .9s cubic-bezier(.2,.7,.2,1) both}
-    .auth-side > :nth-child(1){animation-delay:.05s}
-    .auth-side .hook{animation-delay:.25s}
-    .auth-side .apollo-sub{animation-delay:.55s}
-    .auth-side .trace{animation-delay:.7s}
-    .auth-points li{animation:apollo-slide .7s cubic-bezier(.2,.7,.2,1) both}
-    .auth-points li:nth-child(1){animation-delay:1.0s}
-    .auth-points li:nth-child(2){animation-delay:1.18s}
-    .auth-points li:nth-child(3){animation-delay:1.36s}
-    .auth-points li span.k{transition:transform .25s}
-    .auth-points li:hover span.k{transform:translateX(4px)}
-    div[data-testid="stColumn"]:nth-of-type(2) > div{animation:apollo-rise 1s cubic-bezier(.2,.7,.2,1) .45s both}
-    .google-btn{transition:transform .2s, box-shadow .2s}
-    .google-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(110,77,201,.35)}
-    .hook .grad{background:linear-gradient(90deg,#F4F1EC 0%,#C9B6FF 45%,#F2A25C 90%);
-      background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-      animation:apollo-shine 6s ease-in-out 1.2s infinite alternate}
-    @keyframes apollo-shine{to{background-position:100% 0}}
-    .trace{margin:18px 0 4px;max-width:520px}
-    .trace svg{width:100%;height:auto;overflow:visible}
-    .trace .obs{fill:none;stroke:#A58CF0;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
-      stroke-dasharray:700;stroke-dashoffset:700;animation:apollo-draw 2.4s ease-out 1.1s forwards}
-    .trace .fc{fill:none;stroke:#F2A25C;stroke-width:2.4;stroke-dasharray:5 6;opacity:0;
-      animation:apollo-fade .6s ease-out 3.3s forwards}
-    .trace .band{fill:rgba(242,162,92,.18);opacity:0;animation:apollo-fade 1s ease-out 3.1s forwards}
-    .trace .now{fill:#F4F1EC;opacity:0;transform-origin:center;transform-box:fill-box;
-      animation:apollo-fade .3s ease-out 3.4s forwards, apollo-pulse 1.8s ease-in-out 3.7s infinite}
-    .trace .lbl{fill:#7c83b3;font:11px 'JetBrains Mono',monospace;opacity:0;
-      animation:apollo-fade .6s ease-out 3.6s forwards}
-    @keyframes apollo-draw{to{stroke-dashoffset:0}}
-    @keyframes apollo-fade{to{opacity:1}}
-    @keyframes apollo-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.9);opacity:.55}}
+    /* Start page: things arrive in order, gently. No glow, no colour effects. */
+    @keyframes apollo-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    .auth-side > *{animation:apollo-rise .7s ease-out both}
+    .auth-side .hook{animation-delay:.12s}
+    .auth-side .apollo-sub{animation-delay:.25s}
+    .auth-points li{animation:apollo-rise .6s ease-out both}
+    .auth-points li:nth-child(1){animation-delay:.3s}
+    .auth-points li:nth-child(2){animation-delay:.42s}
+    .auth-points li:nth-child(3){animation-delay:.54s}
+    div[data-testid="stColumn"]:nth-of-type(2) > div{animation:apollo-rise .8s ease-out .2s both}
+    iframe[title="streamlit_app.components.v1.html"], iframe{border:0}
     @media (prefers-reduced-motion: reduce){
-      [data-testid="stAppViewContainer"], .auth-side > *, .auth-points li, .hook .grad,
-      div[data-testid="stColumn"]:nth-of-type(2) > div{animation:none !important}
-      .trace .obs{animation:none;stroke-dashoffset:0}
-      .trace .fc,.trace .band,.trace .now,.trace .lbl{animation:none;opacity:1}}
+      .auth-side > *, .auth-points li, div[data-testid="stColumn"]:nth-of-type(2) > div{animation:none !important}}
     </style>""", unsafe_allow_html=True)
     left, right = st.columns([1.15, 1], gap="large")
     with left:
@@ -271,11 +272,12 @@ def _login_page() -> None:
             ("real comments read", f"{int(sum(m['total_comments'].sum() for m in _real)):,}"),
             ("communities", str(len(set().union(*[set(m["subreddit"]) for m in _real]))))]) +
             '<div class="hook" style="margin-top:22px">Moderation reacts to the worst day.<br>'
-            '<span class="grad">APOLLO-M watches the five before it.</span></div>'
+            'APOLLO-M watches the five before it.</div>'
             "<p class='apollo-sub'>Community health, early warning and forecasts for Reddit "
             "communities, measured on real comments and checked against what happened next.</p>"
-            + TRACE_SVG +
-            '<ul class="auth-points">'
+            "</div>", unsafe_allow_html=True)
+        _components.html(GLOBE_HTML, height=300)
+        st.markdown('<div class="auth-side"><ul class="auth-points" style="margin-top:6px">'
             '<li><span class="k">01</span><span><b>One health score per community</b>, and the four '
             'measurements behind it.</span></li>'
             '<li><span class="k">02</span><span><b>Live.</b> New comments are fetched and scored several '
@@ -292,8 +294,11 @@ def _login_page() -> None:
         tab_in, tab_up = st.tabs(["Sign in", "Create account"])
         with tab_in:
             if A.config() and A.google_enabled():
+                # Streamlit Cloud runs the app in a sandboxed iframe: Google refuses to show its sign-in
+                # page inside a frame ("403. That's an error"), and the sandbox forbids navigating the
+                # top window. A new tab is allowed, and the redirect signs the visitor in there.
                 try:
-                    st.markdown(f'<a class="google-btn" href="{A.google_url(APP_URL)}" target="_self">'
+                    st.markdown(f'<a class="google-btn" href="{A.google_url(APP_URL)}" target="_blank" rel="noopener">'
                                 '<b>G</b>&nbsp; Continue with Google</a>', unsafe_allow_html=True)
                 except A.AuthError:
                     pass
