@@ -184,6 +184,11 @@ if st.session_state.pop("forget_cookie", False):
     _remember(None)
 
 
+TRACE_SVG = (
+    '<div class="trace"><svg viewBox="0 0 520 100" role="img" aria-label="Daily toxicity rising, with a five-day forecast and its uncertainty band"><polygon class="band" points="379.6,42.0 405.6,34.4 431.6,26.8 457.6,19.2 483.6,11.6 509.6,4.0 509.6,44.0 483.6,43.6 457.6,43.2 431.6,42.8 405.6,42.4 379.6,42.0"/><polyline class="obs" points="10.0,72 27.6,70 45.2,74 62.8,69 80.4,71 98.0,73 115.6,68 133.2,70 150.8,66 168.4,69 186.0,71 203.6,67 221.2,65 238.8,68 256.4,63 274.0,60 291.6,62 309.2,57 326.8,53 344.4,50 362.0,46 379.6,42"/><polyline class="fc" points="379.6,42.0 405.6,38.4 431.6,34.8 457.6,31.2 483.6,27.6 509.6,24.0"/><circle class="now" cx="379.6" cy="42" r="4.5"/><text class="lbl" x="371.6" y="28" text-anchor="end">today</text><text class="lbl" x="512" y="96" text-anchor="end">5-day forecast, p10 to p90</text><text class="lbl" x="10" y="96">daily toxicity</text></svg></div>'
+)
+
+
 def _login_page() -> None:
     st.markdown("""<style>
     .stApp .block-container{padding-top:7vh;max-width:1180px}
@@ -209,6 +214,55 @@ def _login_page() -> None:
       border-color:#A58CF0 !important}
     div[data-testid="stForm"] input{background:transparent !important;color:#F4F1EC !important}
     .auth-side .hook{margin-bottom:14px}
+
+    /* ── Motion on the start page: everything arrives in order, then the trace draws itself. ── */
+    [data-testid="stAppViewContainer"]{
+      background-image:radial-gradient(38vw 38vw at 12% 18%, rgba(110,77,201,.22), transparent 62%),
+                       radial-gradient(30vw 30vw at 88% 78%, rgba(224,120,47,.13), transparent 60%),
+                       radial-gradient(26vw 26vw at 70% 8%, rgba(165,140,240,.12), transparent 60%);
+      background-size:140% 140%; animation:apollo-drift 22s ease-in-out infinite alternate}
+    @keyframes apollo-drift{0%{background-position:0% 0%}50%{background-position:60% 30%}
+      100%{background-position:100% 70%}}
+    @keyframes apollo-rise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}
+      to{opacity:1;transform:none;filter:none}}
+    @keyframes apollo-slide{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+    .auth-side > *{animation:apollo-rise .9s cubic-bezier(.2,.7,.2,1) both}
+    .auth-side > :nth-child(1){animation-delay:.05s}
+    .auth-side .hook{animation-delay:.25s}
+    .auth-side .apollo-sub{animation-delay:.55s}
+    .auth-side .trace{animation-delay:.7s}
+    .auth-points li{animation:apollo-slide .7s cubic-bezier(.2,.7,.2,1) both}
+    .auth-points li:nth-child(1){animation-delay:1.0s}
+    .auth-points li:nth-child(2){animation-delay:1.18s}
+    .auth-points li:nth-child(3){animation-delay:1.36s}
+    .auth-points li span.k{transition:transform .25s}
+    .auth-points li:hover span.k{transform:translateX(4px)}
+    div[data-testid="stColumn"]:nth-of-type(2) > div{animation:apollo-rise 1s cubic-bezier(.2,.7,.2,1) .45s both}
+    .google-btn{transition:transform .2s, box-shadow .2s}
+    .google-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(110,77,201,.35)}
+    .hook .grad{background:linear-gradient(90deg,#F4F1EC 0%,#C9B6FF 45%,#F2A25C 90%);
+      background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+      animation:apollo-shine 6s ease-in-out 1.2s infinite alternate}
+    @keyframes apollo-shine{to{background-position:100% 0}}
+    .trace{margin:18px 0 4px;max-width:520px}
+    .trace svg{width:100%;height:auto;overflow:visible}
+    .trace .obs{fill:none;stroke:#A58CF0;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
+      stroke-dasharray:700;stroke-dashoffset:700;animation:apollo-draw 2.4s ease-out 1.1s forwards}
+    .trace .fc{fill:none;stroke:#F2A25C;stroke-width:2.4;stroke-dasharray:5 6;opacity:0;
+      animation:apollo-fade .6s ease-out 3.3s forwards}
+    .trace .band{fill:rgba(242,162,92,.18);opacity:0;animation:apollo-fade 1s ease-out 3.1s forwards}
+    .trace .now{fill:#F4F1EC;opacity:0;transform-origin:center;transform-box:fill-box;
+      animation:apollo-fade .3s ease-out 3.4s forwards, apollo-pulse 1.8s ease-in-out 3.7s infinite}
+    .trace .lbl{fill:#7c83b3;font:11px 'JetBrains Mono',monospace;opacity:0;
+      animation:apollo-fade .6s ease-out 3.6s forwards}
+    @keyframes apollo-draw{to{stroke-dashoffset:0}}
+    @keyframes apollo-fade{to{opacity:1}}
+    @keyframes apollo-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.9);opacity:.55}}
+    @media (prefers-reduced-motion: reduce){
+      [data-testid="stAppViewContainer"], .auth-side > *, .auth-points li, .hook .grad,
+      div[data-testid="stColumn"]:nth-of-type(2) > div{animation:none !important}
+      .trace .obs{animation:none;stroke-dashoffset:0}
+      .trace .fc,.trace .band,.trace .now,.trace .lbl{animation:none;opacity:1}}
     </style>""", unsafe_allow_html=True)
     left, right = st.columns([1.15, 1], gap="large")
     with left:
@@ -217,14 +271,15 @@ def _login_page() -> None:
             ("real comments read", f"{int(sum(m['total_comments'].sum() for m in _real)):,}"),
             ("communities", str(len(set().union(*[set(m["subreddit"]) for m in _real]))))]) +
             '<div class="hook" style="margin-top:22px">Moderation reacts to the worst day.<br>'
-            'APOLLO-M watches the five before it.</div>'
+            '<span class="grad">APOLLO-M watches the five before it.</span></div>'
             "<p class='apollo-sub'>Community health, early warning and forecasts for Reddit "
             "communities, measured on real comments and checked against what happened next.</p>"
+            + TRACE_SVG +
             '<ul class="auth-points">'
             '<li><span class="k">01</span><span><b>One health score per community</b>, and the four '
             'measurements behind it.</span></li>'
-            '<li><span class="k">02</span><span><b>Live.</b> New comments are fetched and scored every '
-            'six hours; any topic can be searched now.</span></li>'
+            '<li><span class="k">02</span><span><b>Live.</b> New comments are fetched and scored several '
+            'times a day; any topic can be searched now.</span></li>'
             '<li><span class="k">03</span><span><b>Honest forecasts.</b> Tested on days that had not '
             'happened yet, and reported when a simple baseline wins.</span></li>'
             "</ul></div>", unsafe_allow_html=True)
