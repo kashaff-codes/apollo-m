@@ -9,7 +9,14 @@ const subscribe = (cb: () => void) => {
   return () => m.removeEventListener("change", cb);
 };
 
-type Side = { eyebrow: string; name: string; line: string; points: string[]; href: string; cta: string };
+type Side = {
+  eyebrow: string;
+  name: string;
+  line: string;
+  points: string[];
+  href: string;
+  cta: string;
+};
 
 /**
  * 3D product flip: one card, two products. Scrolling through the section turns
@@ -17,7 +24,13 @@ type Side = { eyebrow: string; name: string; line: string; points: string[]; hre
  * label changes mid-turn because each face hides its back.
  * With reduced motion the two faces simply sit side by side.
  */
-export default function ProductFlip({ front, back }: { front: Side; back: Side }) {
+export default function ProductFlip({
+  front,
+  back,
+}: {
+  front: Side;
+  back: Side;
+}) {
   const wrap = useRef<HTMLDivElement>(null);
   const [deg, setDeg] = useState(0);
   const reduce = useSyncExternalStore(
@@ -55,19 +68,30 @@ export default function ProductFlip({ front, back }: { front: Side; back: Side }
   const face = (s: Side, dark: boolean) => (
     <div
       className={`flex h-full flex-col justify-between rounded-3xl p-8 ring-1 sm:p-10 ${
-        dark ? "bg-night text-white ring-white/10" : "bg-card text-ink ring-ink/10"
+        dark
+          ? "bg-night text-white ring-white/10"
+          : "bg-card text-ink ring-ink/10"
       }`}
     >
       <div>
-        <p className={`font-mono text-xs uppercase tracking-wider ${dark ? "text-amber" : "text-violet"}`}>
+        <p
+          className={`font-mono text-xs uppercase tracking-wider ${dark ? "text-amber" : "text-violet"}`}
+        >
           {s.eyebrow}
         </p>
         <p className="mt-2 font-serif text-5xl tracking-tight">{s.name}</p>
-        <p className={`mt-3 text-lg ${dark ? "text-white/80" : "text-ink/75"}`}>{s.line}</p>
+        <p className={`mt-3 text-lg ${dark ? "text-white/80" : "text-ink/75"}`}>
+          {s.line}
+        </p>
         <ul className="mt-6 space-y-2">
           {s.points.map((pt) => (
-            <li key={pt} className={`flex gap-3 ${dark ? "text-white/85" : "text-ink/80"}`}>
-              <span className={dark ? "text-amber" : "text-violet"}>&#9642;</span>
+            <li
+              key={pt}
+              className={`flex gap-3 ${dark ? "text-white/85" : "text-ink/80"}`}
+            >
+              <span className={dark ? "text-amber" : "text-violet"}>
+                &#9642;
+              </span>
               {pt}
             </li>
           ))}
@@ -97,9 +121,13 @@ export default function ProductFlip({ front, back }: { front: Side; back: Side }
       <div className="sticky top-16 flex h-[calc(100vh-5rem)] items-center justify-center [perspective:1600px]">
         <div
           className="relative h-[min(560px,80vh)] w-full max-w-3xl transition-transform duration-100 [transform-style:preserve-3d]"
-          style={{ transform: `rotateY(${deg}deg) rotateX(${Math.sin((deg / 180) * Math.PI) * 6}deg)` }}
+          style={{
+            transform: `rotateY(${deg}deg) rotateX(${Math.sin((deg / 180) * Math.PI) * 6}deg)`,
+          }}
         >
-          <div className="absolute inset-0 [backface-visibility:hidden]">{face(front, false)}</div>
+          <div className="absolute inset-0 [backface-visibility:hidden]">
+            {face(front, false)}
+          </div>
           <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]">
             {face(back, true)}
           </div>

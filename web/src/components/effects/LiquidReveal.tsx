@@ -25,11 +25,15 @@ export default function LiquidReveal({
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     const img = new Image();
     img.src = top;
 
-    let w = 0, h = 0, dpr = 1;
+    let w = 0,
+      h = 0,
+      dpr = 1;
     const size = () => {
       const r = canvas.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -48,10 +52,16 @@ export default function LiquidReveal({
     const add = (x: number, y: number, r = 70) => {
       if (last) {
         // fill the gap between pointer events so fast strokes stay continuous
-        const dx = x - last.x, dy = y - last.y;
+        const dx = x - last.x,
+          dy = y - last.y;
         const steps = Math.min(12, Math.ceil(Math.hypot(dx, dy) / 18));
         for (let i = 1; i <= steps; i++)
-          blobs.push({ x: last.x + (dx * i) / steps, y: last.y + (dy * i) / steps, r, life: 1 });
+          blobs.push({
+            x: last.x + (dx * i) / steps,
+            y: last.y + (dy * i) / steps,
+            r,
+            life: 1,
+          });
       } else blobs.push({ x, y, r, life: 1 });
       last = { x, y };
       if (blobs.length > 600) blobs.splice(0, blobs.length - 600);
@@ -72,7 +82,8 @@ export default function LiquidReveal({
       if (img.complete && img.naturalWidth) {
         // cover-fit
         const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-        const iw = img.naturalWidth * s, ih = img.naturalHeight * s;
+        const iw = img.naturalWidth * s,
+          ih = img.naturalHeight * s;
         ctx.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih);
       }
       ctx.globalCompositeOperation = "destination-out";
@@ -90,7 +101,9 @@ export default function LiquidReveal({
       ctx.globalCompositeOperation = "source-over";
     };
 
-    let raf = 0, t = 0, visible = true;
+    let raf = 0,
+      t = 0,
+      visible = true;
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       if (visible && !reduce) run();
@@ -104,7 +117,11 @@ export default function LiquidReveal({
         t += 0.012;
         if (!touched) {
           // idle hint: a slow figure-eight through the middle
-          add(w / 2 + Math.sin(t) * w * 0.3, h / 2 + Math.sin(t * 2) * h * 0.22, 58);
+          add(
+            w / 2 + Math.sin(t) * w * 0.3,
+            h / 2 + Math.sin(t * 2) * h * 0.22,
+            58,
+          );
         }
         for (const b of blobs) b.life -= 0.012;
         while (blobs.length && blobs[0].life <= 0) blobs.shift();
@@ -129,7 +146,11 @@ export default function LiquidReveal({
   return (
     <div className="relative aspect-[1600/987] w-full overflow-hidden rounded-2xl bg-card ring-1 ring-ink/10">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={under} alt={underLabel} className="absolute inset-0 h-full w-full object-cover" />
+      <img
+        src={under}
+        alt={underLabel}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
       <canvas
         ref={ref}
         className="absolute inset-0 h-full w-full cursor-crosshair touch-pan-y"

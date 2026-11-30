@@ -9,7 +9,8 @@
  * and it never blocks clicks (pointer events pass straight through).
  */
 // x 0-1000, y 0-200: drawn at its own aspect ratio, so the stroke is never stretched.
-const TRACE = "0,180 60,170 110,190 170,165 220,175 280,185 330,160 390,170 440,150 500,165 550,175 610,155 660,145 720,160 770,135 820,120 860,130 900,105 930,85 960,70 980,50 1000,30";
+const TRACE =
+  "0,180 60,170 110,190 170,165 220,175 280,185 330,160 390,170 440,150 500,165 550,175 610,155 660,145 720,160 770,135 820,120 860,130 900,105 930,85 960,70 980,50 1000,30";
 
 export default function PathReveal() {
   return (

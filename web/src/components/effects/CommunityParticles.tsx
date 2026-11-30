@@ -19,9 +19,22 @@ const COLOURS = [
   ["#b3261e", 0.05],
 ] as const;
 
-type P = { x: number; y: number; z: number; ox: number; oy: number; vx: number; vy: number; c: string };
+type P = {
+  x: number;
+  y: number;
+  z: number;
+  ox: number;
+  oy: number;
+  vx: number;
+  vy: number;
+  c: string;
+};
 
-export default function CommunityParticles({ count = 2000 }: { count?: number }) {
+export default function CommunityParticles({
+  count = 2000,
+}: {
+  count?: number;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -29,7 +42,9 @@ export default function CommunityParticles({ count = 2000 }: { count?: number })
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     const small = window.innerWidth < 640;
     const n = small ? Math.round(count * 0.45) : count;
 
@@ -48,10 +63,21 @@ export default function CommunityParticles({ count = 2000 }: { count?: number })
           break;
         }
       }
-      pts.push({ x: Math.cos(t) * r, y, z: Math.sin(t) * r, ox: 0, oy: 0, vx: 0, vy: 0, c });
+      pts.push({
+        x: Math.cos(t) * r,
+        y,
+        z: Math.sin(t) * r,
+        ox: 0,
+        oy: 0,
+        vx: 0,
+        vy: 0,
+        c,
+      });
     }
 
-    let w = 0, h = 0, dpr = 1;
+    let w = 0,
+      h = 0,
+      dpr = 1;
     const size = () => {
       const rect = canvas.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -90,9 +116,13 @@ export default function CommunityParticles({ count = 2000 }: { count?: number })
     const frame = () => {
       ctx.clearRect(0, 0, w, h);
       const R = Math.min(w, h) * 0.38;
-      const cx = w / 2, cy = h / 2;
-      const ca = Math.cos(angle), sa = Math.sin(angle);
-      const tilt = 0.35, ct = Math.cos(tilt), st = Math.sin(tilt);
+      const cx = w / 2,
+        cy = h / 2;
+      const ca = Math.cos(angle),
+        sa = Math.sin(angle);
+      const tilt = 0.35,
+        ct = Math.cos(tilt),
+        st = Math.sin(tilt);
       const order: [number, number, number, P][] = [];
       for (const p of pts) {
         // rotate around y, then tilt around x
@@ -104,8 +134,10 @@ export default function CommunityParticles({ count = 2000 }: { count?: number })
         let sx = cx + x1 * R * persp * 1.25;
         let sy = cy + y1 * R * persp * 1.25;
         // cursor pushes particles away; springs pull them home
-        const dx = sx + p.ox - mouse.x, dy = sy + p.oy - mouse.y;
-        const d2 = dx * dx + dy * dy, rad = 95;
+        const dx = sx + p.ox - mouse.x,
+          dy = sy + p.oy - mouse.y;
+        const d2 = dx * dx + dy * dy,
+          rad = 95;
         if (d2 < rad * rad) {
           const d = Math.sqrt(d2) || 1;
           const f = (1 - d / rad) * 6.5;
