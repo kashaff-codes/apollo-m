@@ -1,23 +1,17 @@
 {
-  "run_at": "2026-11-29T22:17:34+00:00",
-  "run_at_ms": 1795990654000,
-  "window_hours": 24.0,
+  "run_at": "2026-11-30T08:03:03+00:00",
+  "run_at_ms": 1796025783000,
+  "window_hours": 6.0,
   "communities_tracked": 83,
-  "communities_with_data": 82,
-  "comments_this_run": 12978,
-  "comments_total": 162532,
-  "runs_total": 24,
+  "communities_with_data": 78,
+  "comments_this_run": 7978,
+  "comments_total": 170510,
+  "runs_total": 25,
   "first_run": "2026-11-19T00:06:50+00:00",
-  "newest_comment_utc": 1795990487,
-  "newest_comment_age_min": 2.8,
-  "slices_failed": 1,
-  "failures": [
-    {
-      "subreddit": "playstation",
-      "after": 1795904254,
-      "error": "http 422"
-    }
-  ],
+  "newest_comment_utc": 1796025717,
+  "newest_comment_age_min": 1.1,
+  "slices_failed": 0,
+  "failures": [],
   "scorer": "unitary/toxic-bert",
   "chi_window_days": 7,
   "forecast_method": "recent_mean_7d (beat the TFT in every real-corpus backtest)"
