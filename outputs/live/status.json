@@ -1,17 +1,23 @@
 {
-  "run_at": "2026-12-04T07:51:25+00:00",
-  "run_at_ms": 1796370685000,
+  "run_at": "2026-12-04T20:44:05+00:00",
+  "run_at_ms": 1796417045000,
   "window_hours": 6.0,
   "communities_tracked": 83,
-  "communities_with_data": 77,
-  "comments_this_run": 8891,
-  "comments_total": 221361,
-  "runs_total": 30,
+  "communities_with_data": 81,
+  "comments_this_run": 9770,
+  "comments_total": 231131,
+  "runs_total": 31,
   "first_run": "2026-11-19T00:06:50+00:00",
-  "newest_comment_utc": 1796370569,
-  "newest_comment_age_min": 1.9,
-  "slices_failed": 0,
-  "failures": [],
+  "newest_comment_utc": 1796417042,
+  "newest_comment_age_min": 0.1,
+  "slices_failed": 1,
+  "failures": [
+    {
+      "subreddit": "leagueoflegends",
+      "after": 1796406245,
+      "error": "http 422"
+    }
+  ],
   "scorer": "unitary/toxic-bert",
   "chi_window_days": 7,
   "forecast_method": "recent_mean_7d (beat the TFT in every real-corpus backtest)"
