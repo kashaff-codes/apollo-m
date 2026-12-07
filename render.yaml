@@ -28,17 +28,13 @@ services:
       # predictable signing key is worse than one that fails loudly on boot.
       - key: ENVIRONMENT
         value: production
-      # Apollo shares CEREBRO's PostgreSQL rather than provisioning its own.
-      # Render's free tier permits one free database per account and CEREBRO
-      # already holds it, but this is not merely a workaround: a single instance
-      # serving both systems is the deployed form of the shared-database
-      # integration described in the technical report, and it mirrors the local
-      # setup exactly.
-      #
-      # Paste cerebro-db's INTERNAL connection string here (Render dashboard ->
-      # cerebro-db -> Internal Database URL). Internal, not external: both
-      # services run inside the same Render network, so traffic never leaves it.
-      # Apollo's tables live in the `apollo` schema, CEREBRO's in `cerebro`.
+      # The connection string of the PostgreSQL CEREBRO uses (Render dashboard ->
+      # cerebro-api -> Environment -> DATABASE_URL; on Supabase, the SESSION pooler
+      # string). The original Render free-tier instance was deleted when its free
+      # period ended, so do not expect an internal `dpg-...` host to exist. Apollo's
+      # tables live in the `apollo` schema, CEREBRO's in `cerebro`. Nothing else is
+      # needed: on start the API creates and loads its tables if they are missing
+      # (docs/RESTORE_DATABASE.md). Unset, it serves the committed outputs.
       - key: DATABASE_URL
         sync: false
       - key: DB_SCHEMA
@@ -56,10 +52,9 @@ services:
       - key: CORS_ORIGINS
         sync: false
 
-# No `databases:` block on purpose — see DATABASE_URL above. Declaring one here
-# fails with "cannot have more than one active free tier database" because
-# cerebro-db already occupies that slot, and it would cancel the web service
-# along with it.
+# No `databases:` block on purpose — see DATABASE_URL above. A Render free-tier
+# database expires and is deleted, which is how the first one was lost; the API
+# is meant to be pointed at a database that does not expire (Supabase or Neon).
 
   # ── Monitoring: Prometheus + Grafana, public and read-only ──────────────
   # monitoring/hosted/Dockerfile. Prometheus scrapes this API's /metrics and

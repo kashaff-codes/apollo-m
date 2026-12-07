@@ -102,3 +102,77 @@ def test_recommendations_no_longer_read_a_file_nothing_writes(client):
     assert body["count"] == 24
     assert {r["recommended_action"] for r in body["recommendations"]} <= {
         "EMERGENCY_INTERVENTION", "INCREASE_MODERATION", "WARN", "NO_ACTION"}
+
+
+# ── A replacement database loads itself; a dead one is reported without detail ──
+def test_health_does_not_echo_the_dead_hostname(monkeypatch):
+    """The deleted free-tier host used to be printed, driver text and all, to anyone who asked."""
+    monkeypatch.setenv("DATABASE_URL", "postgresql://u:p@dpg-deleted-instance-a.invalid:5432/db")
+    monkeypatch.setenv("APOLLO_DATASET", "real")
+    import api.main as api
+    api = importlib.reload(api)
+    body = TestClient(api.app).get("/health").json()
+    assert body["database"].startswith("unavailable")
+    assert "dpg-" not in str(body) and "translate host" not in str(body)
+    assert body["data_source"] == "csv:real_api_2026_07"
+    assert "identical" in body["note"]
+
+
+def test_summary_counts_comments_the_same_way_on_both_paths(client):
+    assert client.get("/summary").json()["summary"]["total_comments_analyzed"] == 116853
+
+
+class _FakeSetup:
+    def __init__(self, loaded):
+        self.loaded, self.calls = loaded, []
+
+    def tables_loaded(self):
+        return self.loaded
+
+    def apply_schema(self):
+        self.calls.append("schema")
+
+    def load_data(self, out):
+        self.calls.append(("load", str(out)))
+
+
+def _with_fake_setup(monkeypatch, api, fake):
+    import database
+    monkeypatch.setattr(database, "db_setup", fake, raising=False)
+    monkeypatch.setitem(__import__("sys").modules, "database.db_setup", fake)
+
+
+def test_an_empty_database_is_loaded_from_the_committed_outputs(monkeypatch):
+    client, api = _client(monkeypatch)
+    fake = _FakeSetup(loaded=False)
+    _with_fake_setup(monkeypatch, api, fake)
+    api._bootstrap_database()
+    assert fake.calls[0] == "schema" and fake.calls[1][0] == "load"
+    assert fake.calls[1][1].replace("\\", "/").endswith("outputs/real")
+    assert api._bootstrap_state.startswith("loaded real_api_2026_07")
+
+
+def test_a_loaded_database_is_never_overwritten(monkeypatch):
+    client, api = _client(monkeypatch)
+    fake = _FakeSetup(loaded=True)
+    _with_fake_setup(monkeypatch, api, fake)
+    api._bootstrap_database()
+    assert fake.calls == [] and api._bootstrap_state == "already loaded"
+
+
+def test_bootstrap_is_skipped_without_a_database_and_can_be_switched_off(monkeypatch):
+    client, api = _client(monkeypatch)
+    monkeypatch.setenv("AUTO_LOAD_DATABASE", "false")
+    api._bootstrap_database()
+    assert api._bootstrap_state.startswith("skipped")
+    monkeypatch.delenv("DATABASE_URL")
+    monkeypatch.delenv("AUTO_LOAD_DATABASE")
+    api._bootstrap_database()
+    assert api._bootstrap_state == "skipped: no DATABASE_URL"
+
+
+def test_a_failing_bootstrap_never_takes_the_api_down(monkeypatch):
+    client, api = _client(monkeypatch)   # points at a database that does not exist
+    api._bootstrap_database()
+    assert api._bootstrap_state.startswith("failed")
+    assert client.get("/communities").status_code == 200

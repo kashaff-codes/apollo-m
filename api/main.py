@@ -29,6 +29,11 @@ APOLLO_DATASET), so serving them when the database is unreachable is not a
 degraded answer: it is the same rows. Every response says which source it came
 from, and /metrics publishes apollo_database_up so the loss is visible rather
 than silent.
+
+Attaching a replacement needs one environment variable. On start the API looks
+at the database DATABASE_URL names and, if Apollo's tables are missing or empty,
+creates them and loads the committed outputs (see _bootstrap_database). A
+database that already has rows is left alone.
 """
 from __future__ import annotations
 
@@ -42,6 +47,7 @@ from pathlib import Path
 
 import pandas as pd
 import psycopg2
+import psycopg2.errors
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse
@@ -62,7 +68,7 @@ from apollo_datasets import get as get_dataset  # noqa: E402
 app = FastAPI(
     title="APOLLO-M API",
     description="AI Framework for Community Instability Forecasting",
-    version="1.1.0",
+    version="1.2.0",
 )
 
 # Which browser origins may call this API. Default "*" keeps local development
@@ -155,16 +161,78 @@ def query_db(sql: str, params=None) -> list:
         cur.execute(sql, params)
         cols = [d[0] for d in cur.description]
         return [dict(zip(cols, row)) for row in cur.fetchall()]
+    except (psycopg2.errors.UndefinedTable, psycopg2.errors.InvalidSchemaName) as exc:
+        # Reachable, but Apollo's tables are not there (a new or wiped instance).
+        # That is "no database to answer from", not a 500: serve the committed
+        # outputs until _bootstrap_database() has loaded them.
+        _db_down_until = time.time() + 15
+        _db_last_error = "connected, but Apollo's tables are not loaded"
+        raise DatabaseUnavailable(_db_last_error) from exc
     finally:
         conn.close()
 
 
 def database_up() -> bool:
+    """True only when the database can actually answer for this API: reachable AND loaded."""
     try:
-        query_db("SELECT 1 AS ok")
-        return True
+        return bool(query_db("SELECT 1 AS ok FROM community_health LIMIT 1"))
     except Exception:  # noqa: BLE001
         return False
+
+
+def _db_reason() -> str:
+    """Why the database is not in use, without echoing hostnames or driver text to the public."""
+    if not os.getenv("DATABASE_URL", "").strip() and not os.getenv("DB_HOST", "").strip():
+        return "not configured"
+    e = (_db_last_error or "").lower()
+    if "tables are not loaded" in e:
+        return "connected, tables not loaded yet"
+    if "translate host name" in e or "name or service not known" in e or "getaddrinfo" in e:
+        return "configured host no longer exists"
+    if "timeout" in e or "timed out" in e:
+        return "connection timed out"
+    if "authentication" in e or "password" in e:
+        return "authentication failed"
+    return "connection failed" if e else "no rows loaded"
+
+
+# ── Self-loading: a new database needs one environment variable, nothing else ──
+_bootstrap_state = "not attempted"
+
+
+def _bootstrap_database() -> None:
+    """Create Apollo's tables and load the committed outputs if the database is empty.
+
+    The free-tier database this API was first deployed on was deleted when its
+    free period ended. Restoring one used to mean running database/db_setup.py
+    from a machine holding the connection string. Now the API does it on start:
+    set DATABASE_URL on the host and the tables appear. It never overwrites a
+    database that already has rows. AUTO_LOAD_DATABASE=false switches it off.
+    """
+    global _bootstrap_state, _db_down_until
+    if not os.getenv("DATABASE_URL", "").strip():
+        _bootstrap_state = "skipped: no DATABASE_URL"
+        return
+    if os.getenv("AUTO_LOAD_DATABASE", "true").strip().lower() in ("0", "false", "no", "off"):
+        _bootstrap_state = "skipped: AUTO_LOAD_DATABASE is off"
+        return
+    try:
+        from database import db_setup
+        if db_setup.tables_loaded():
+            _bootstrap_state = "already loaded"
+            return
+        db_setup.apply_schema()
+        db_setup.load_data(DATASET.path)
+        _db_down_until = 0.0
+        _bootstrap_state = f"loaded {DATASET.key} from committed outputs"
+    except Exception as exc:  # noqa: BLE001 - never take the API down over this
+        _bootstrap_state = f"failed: {type(exc).__name__}"
+
+
+@app.on_event("startup")
+def _start_bootstrap() -> None:
+    import threading
+    threading.Thread(target=_bootstrap_database, name="db-bootstrap", daemon=True).start()
 
 
 def _csv(name: str) -> pd.DataFrame:
@@ -210,8 +278,10 @@ def health():
     up = database_up()
     return {
         "status": "healthy",
-        "database": "connected" if up else f"unavailable — {_db_last_error or 'not configured'}",
+        "database": "connected" if up else f"unavailable — {_db_reason()}",
         "data_source": "database" if up else _source(),
+        "note": None if up else "Serving the committed outputs of the same corpus; the rows are identical.",
+        "database_bootstrap": _bootstrap_state,
         "dataset": DATASET.key,
         "timestamp": datetime.now().isoformat(),
         "version": app.version,
@@ -417,17 +487,19 @@ def get_summary():
     """Dashboard summary — key stats at a glance."""
     try:
         alerts = query_db("SELECT alert_level, COUNT(*) as count FROM alerts GROUP BY alert_level")
+        # Comment counts come from the per-community rows. Per-comment rows are not
+        # stored (no raw text or usernames leave the pipeline), so counting a
+        # comments table here returned 0 while the file path returned the real total.
         health = query_db("""SELECT AVG(community_health_index) as avg_chi, AVG(toxicity_rate) as avg_toxicity,
-                                    COUNT(DISTINCT subreddit) as total_communities FROM community_health""")
-        tox = query_db("""SELECT COUNT(*) as total, SUM(CASE WHEN is_toxic THEN 1 ELSE 0 END) as toxic_count
-                          FROM toxicity_scores""")
+                                    COUNT(DISTINCT subreddit) as total_communities,
+                                    COALESCE(SUM(total_comments), 0) as total_comments
+                             FROM community_health""")
         summary = {
             "total_communities": health[0]["total_communities"] if health else 0,
             "avg_chi": round(float(health[0]["avg_chi"] or 0), 2) if health else 0,
             "avg_toxicity": round(float(health[0]["avg_toxicity"] or 0), 4) if health else 0,
             "alert_distribution": {r["alert_level"]: r["count"] for r in alerts},
-            "total_comments_analyzed": tox[0]["total"] if tox else 0,
-            "toxic_comment_count": tox[0]["toxic_count"] if tox else 0,
+            "total_comments_analyzed": int(health[0]["total_comments"]) if health else 0,
         }
         source = "database"
     except DatabaseUnavailable:

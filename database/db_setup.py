@@ -63,7 +63,7 @@ def connect_apollo():
     if MANAGED:
         # See api/main.py: 'prefer' negotiates TLS where the server offers it and
         # falls back on Render's plaintext internal network, instead of aborting.
-        con = psycopg2.connect(DATABASE_URL, options=opts,
+        con = psycopg2.connect(DATABASE_URL, options=opts, connect_timeout=10,
                                sslmode=os.getenv("PGSSLMODE", "prefer"))
     else:
         con = psycopg2.connect(dbname="apollo_db", options=opts, **ADMIN)
@@ -104,7 +104,23 @@ def apply_schema() -> None:
     print("schema applied to apollo_db")
 
 
-def load_data() -> None:
+def tables_loaded() -> bool:
+    """True when Apollo's tables exist in DB_SCHEMA and community_health has rows."""
+    con = connect_apollo()
+    try:
+        cur = con.cursor()
+        cur.execute("SELECT to_regclass(%s)", (f"{DB_SCHEMA}.community_health",))
+        if cur.fetchone()[0] is None:
+            return False
+        cur.execute(f"SELECT count(*) FROM {DB_SCHEMA}.community_health")
+        return cur.fetchone()[0] > 0
+    finally:
+        con.close()
+
+
+def load_data(out: Path | None = None) -> None:
+    """Load one corpus's committed outputs. `out` defaults to the APOLLO_DATASET folder."""
+    OUT = Path(out) if out is not None else globals()["OUT"]
     meso = pd.read_csv(OUT / "meso_report.csv")
     try:
         cl = pd.read_csv(OUT / "clusters_report.csv")[["subreddit", "cluster", "is_outlier"]]

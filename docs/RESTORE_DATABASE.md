@@ -51,25 +51,38 @@ curl https://cerebro-api-nmah.onrender.com/ready        # "database": true
 and sign in at https://cerebro-sandy-beta.vercel.app as `demo@cerebro.app` /
 `cerebro-demo-2026` — the display name no longer says "offline mode".
 
-## 3. APOLLO-M — same database, its own schema
+## 3. APOLLO-M — one variable, and it loads itself
 
-Render → `apollo-api` → Environment: set `DATABASE_URL` to the same string and
-`DB_SCHEMA` to `apollo` (already in `render.yaml`). Then load the tables from a
-machine with this repository:
+Render → `apollo-api` → Environment: set `DATABASE_URL` to the same string
+(`DB_SCHEMA` is already `apollo` in `render.yaml`). Save; Render redeploys.
+
+That is the whole step. Since December 2026 the API prepares an empty database
+on start: it creates the `apollo` schema, applies `database/schema.sql` and loads
+the committed outputs of the corpus it serves (`outputs/real/`, the same rows the
+web view shows). It never touches a database that already has rows, a failure
+leaves the API serving the committed files exactly as before, and
+`AUTO_LOAD_DATABASE=false` switches the behaviour off. Check:
+
+```bash
+curl https://apollo-api-tllm.onrender.com/health
+# "database": "connected", "data_source": "database",
+# "database_bootstrap": "loaded real_api_2026_07 from committed outputs"
+```
+
+In Grafana, *APOLLO-M database* turns from "▲ serving committed outputs" to
+"● connected" within a minute.
+
+To reload after the corpus changes, or to load from your own machine instead,
+the manual route still works:
 
 ```bash
 DATABASE_URL="postgresql://…" DB_SCHEMA=apollo python database/db_setup.py
 ```
 
-`db_setup.py` creates the `apollo` schema, applies `database/schema.sql` and loads
-the API corpus (`outputs/real/`, the same rows the web view shows). Check:
-
-```bash
-curl https://apollo-api-tllm.onrender.com/health        # "data_source": "database"
-```
-
-In Grafana, *APOLLO-M database* turns from "▲ serving committed outputs" to
-"● connected" within a minute.
+Until a database is attached, `/health` says `"database": "unavailable — …"`
+with a short reason (it no longer prints the dead hostname) and every response
+carries `"source": "csv:…"`. Both paths return the same numbers; a test holds
+`/summary` to that.
 
 ## If you used Supabase for both
 
