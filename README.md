@@ -75,7 +75,7 @@ sidebar switches between them and every page says which one it is showing.
 | **Benchmark** — declared simulation, ground truth recorded | 120 days | 60 | 261,337 | future + backtest | team |
 | **Arctic Shift API** — collected live | 2026-07-02 → 08-11 | 24 | 116,853 | future + backtest | Kashaf |
 | **RC_2026-08** — the complete August monthly dump (51.5 GB, 367.5M comments), every kept row re-verified | 2026-08-01 → 08-31 | 39 | 1,087,806 | held-out evaluation | Rizwan |
-| **Arctic Shift rebuild** — one contiguous window, bots and boilerplate removed, real SNAP graph | 2026-10-23 → 11-15 | 38 | 257,129 sampled · 246,239 analysed | future + backtest | Aaqib |
+| **Arctic Shift rebuild** — one contiguous window, bots and boilerplate removed, real SNAP graph | 2026-10-23 → 11-15 | 38 | 246,268 loaded · 246,239 analysed | future + backtest | Aaqib |
 
 Why a simulation as well: no public dataset labels which real communities went on
 to destabilise, so recall can only be measured where the answer was planted.
@@ -106,7 +106,7 @@ changing. That is the project's central finding, published as a negative result.
 | Which communities are toxic is stable across months and collection methods | Spearman ρ of community toxicity: **0.916** (API vs August dump, 14 shared), **0.892** (August dump vs Oct–Nov, 38), 0.864 (API vs Oct–Nov, 14) |
 | The TFT beats repeating the last value, but not the 14-day mean | held-out MAE — API corpus 0.026 vs 0.035 vs **0.024**; RC_2026-08 0.020 vs 0.016 vs **0.011**; rebuild 0.021 vs 0.024 vs **0.019** (TFT / last value / 14-day mean). On the benchmark, where trends are planted, the TFT wins (0.054 vs 0.077 vs 0.057). |
 | Its 80% band is roughly calibrated on held-out days | 73–84% of held-out actuals fall inside p10–p90, by corpus |
-| **Forward test: on days that had not happened yet, the result holds** | trained on August only, predicted 1–5 September, then scored 91,101 comments actually posted on those days: MAE 14-day mean **0.0166**, TFT 0.0178 (worse by 0.0012, 95% CI 0.0003–0.0021), last value 0.0181; the 80% band covered only 67%. Same pattern on 16–17 November. [`outputs/forward_test/summary.json`](outputs/forward_test/summary.json) |
+| **Blind forward test: on later days, fetched only after the forecasts were committed, the result holds** | trained on August only (weights fitted on windows ending 26 August; 27–31 August enter as encoder input), predicted 1–5 September, then scored 91,101 comments posted on those days. The forecasts were made on 18 November 2026, so those days had already passed: the test is blind, not prospective. Commit `5dace0a` froze the forecasts 15 seconds before the first comment from those days was downloaded. MAE 14-day mean **0.0166**, TFT 0.0178 (worse by 0.0012, 95% CI 0.0003–0.0021), last value 0.0181; the 80% band covered only 67%. Same pattern on 16–17 November. [`outputs/forward_test/summary.json`](outputs/forward_test/summary.json) |
 | toxic-bert largely detects swearing | against 291 independently labelled RC_2026-08 comments, precision **0.21** at the 0.6 threshold (95% CI 0.13–0.30); 52 of its 78 false positives contain profanity |
 | Four scorer variants did not improve on it | Rizwan's pre-registered test: thresholds fixed on a dev set, tested once, none met the bar |
 
@@ -235,7 +235,7 @@ reason when it is absent. CI runs the suite on every push and pull request.
 | `main.py` | Pipeline layers: micro, meso, unsupervised, macro, alerts |
 | `apollo_datasets.py` · `apollo_bands.py` · `apollo_chi.py` | The corpus registry · the alert-band rule · the CHI formula, defined once |
 | `apollo_live.py` · `scripts/live_ingest.py` · `live/` | Topic watch · the scheduled ingest · the tracked-community list |
-| `scripts/forward_test.py` | Forecasts of days that had not happened, scored against reality |
+| `scripts/forward_test.py` | Blind forward test: forecasts committed first, the later days fetched and scored afterwards |
 | `models/tft_forecaster.py` | Temporal Fusion Transformer: calendar-day index, future forecasts, backtest |
 | `outputs/` · `outputs/real*/` | Benchmark outputs (paper inputs, pinned) · one directory per real corpus |
 | `dashboard/` | Streamlit console: `app.py`, `charts.py`, `data.py`, `theme.py` |

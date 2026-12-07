@@ -68,7 +68,7 @@ from apollo_datasets import get as get_dataset  # noqa: E402
 app = FastAPI(
     title="APOLLO-M API",
     description="AI Framework for Community Instability Forecasting",
-    version="1.2.0",
+    version="1.2.1",
 )
 
 # Which browser origins may call this API. Default "*" keeps local development
@@ -251,10 +251,21 @@ def _records(df: pd.DataFrame) -> list[dict]:
 
 
 def _meso() -> pd.DataFrame:
+    """Community rows with their band. `insufficient_history` marks a community with
+    too few observed days for its index to mean anything: churn cannot be computed
+    from one or two days and defaults to 0, which lifts the index into LOW. Such rows
+    keep their numbers but are never reported as an alert or counted in a band."""
     m = _csv("meso_report.csv")
     m["subreddit"] = m["subreddit"].map(_r)
     m["alert_level"] = m["community_health_index"].map(alert_band)
+    thin = m["insufficient_history"] if "insufficient_history" in m else False
+    m["insufficient_history"] = pd.Series(thin, index=m.index).fillna(False).astype(bool)
     return m
+
+
+def _rated(m: pd.DataFrame) -> pd.DataFrame:
+    """Rows with enough history to carry a band."""
+    return m[~m["insufficient_history"]]
 
 
 def _source() -> str:
@@ -342,7 +353,7 @@ def get_communities():
         return {"communities": rows, "count": len(rows), "source": "database"}
     except DatabaseUnavailable:
         m = _meso()
-        cols = [c for c in COMMUNITY_COLS + ["alert_level"] if c in m]
+        cols = [c for c in COMMUNITY_COLS + ["alert_level", "insufficient_history", "observed_days"] if c in m]
         return {"communities": _records(m[cols]), "count": len(m), "source": _source()}
 
 
@@ -367,7 +378,7 @@ _LEVEL = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3}
 
 
 def _alerts_from_csv(level: str | None = None) -> list[dict]:
-    m = _meso()
+    m = _rated(_meso())
     if level:
         m = m[m["alert_level"] == level]
     out = [{"subreddit": r.subreddit, "alert_level": r.alert_level,
@@ -455,7 +466,7 @@ def get_clusters():
 
 # ── Moderation recommendations ────────────────────────────────
 def _recommendations() -> pd.DataFrame:
-    m = _meso()
+    m = _rated(_meso())
     m["recommended_action"] = m["alert_level"].map(ACTION)
     return m[["subreddit", "community_health_index", "alert_level", "recommended_action", "toxicity_rate"]]
 
@@ -508,7 +519,8 @@ def get_summary():
             "total_communities": int(len(m)),
             "avg_chi": round(float(m["community_health_index"].mean()), 2),
             "avg_toxicity": round(float(m["toxicity_rate"].mean()), 4),
-            "alert_distribution": {k: int(v) for k, v in m["alert_level"].value_counts().items()},
+            "alert_distribution": {k: int(v) for k, v in _rated(m)["alert_level"].value_counts().items()},
+            "insufficient_history": int(m["insufficient_history"].sum()),
             "total_comments_analyzed": int(m["total_comments"].sum()),
         }
         source = _source()
@@ -553,7 +565,8 @@ def metrics():
         else:
             mm = _meso()
             chi, tox = mm["community_health_index"].tolist(), mm["toxicity_rate"].tolist()
-        bands = [alert_band(v) for v in chi]
+            rated = _rated(mm)["community_health_index"].tolist()
+        bands = [alert_band(v) for v in (chi if up else rated)]
         add("apollo_communities_total", "Communities analysed", len(chi))
         add("apollo_critical_alerts", "Communities at CRITICAL alert level", bands.count("CRITICAL"))
         add("apollo_communities_by_band", "Communities in each alert band", bands.count("CRITICAL"),

@@ -135,13 +135,13 @@ DATASETS: dict[str, Dataset] = {
             kind="real",
             path=OUTPUTS / "real_arctic_2026_10",
             daily=OUTPUTS / "real_arctic_2026_10" / "daily_series.csv",
-            source="539,063 Arctic Shift comments → one contiguous 24-day window, bots and boilerplate filtered",
+            source="Arctic Shift comments → one contiguous 24-day window, bots and boilerplate filtered",
             window="2026-10-23 → 2026-11-15",
             communities=38,
             forecast="future",
             credit="Aaqib Mehmood",
             summary=(
-                "257,129 comments in one contiguous window with the real SNAP hyperlink "
+                "246,239 comments analysed in one contiguous window with the real SNAP hyperlink "
                 "graph. The only corpus with forecasts of days after the data, backed by "
                 "a held-out backtest against naive baselines."
             ),

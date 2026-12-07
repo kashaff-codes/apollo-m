@@ -9,6 +9,12 @@ Where the author corrected or integrated such a component, the entry states the
 correction or the integration, not the component.
 
     python docs/make_combined_log.py
+
+CORRECTION (7 December 2026). This log is a dated record of what was reported in
+August 2026 and is left as written. One figure in it no longer holds: "9 of 10
+false claims refuted". Against the current CEREBRO code the same test gives 4 of
+10 (docs/cerebro_claim_evidence.json keeps both results and explains why). Do not
+quote the 9 of 10 figure from this log.
 """
 
 from __future__ import annotations

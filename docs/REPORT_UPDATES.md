@@ -212,6 +212,17 @@ Update Table 3.4 to the current endpoints:
 > before the corpus was introduced; the tenth returns insufficient evidence,
 > which is the safe direction — it does not assert that a false claim is true.
 
+> **Correction, 7 December 2026.** The nine-of-ten figure was measured on
+> 24 August 2026 and does not hold for the current code. CEREBRO's word-overlap
+> stance rule was rewritten on 19 November 2026 because it also "refuted" claims
+> from unrelated documents; the same ten claims and 17 documents now give 4
+> refuted, 5 insufficient evidence and 1 disputed
+> (`docs/cerebro_claim_evidence.json`, which keeps the August result under
+> `superseded`). All ten claims were false, so the test could not show whether
+> the verifier separates true from false. The evaluation that can is
+> `CEREBRO/backend/eval/results.json`: 36 claims (15 true, 18 false, 3 invented),
+> 35 correct in a single run, 95% interval 86% to 99.5%.
+
 ### §3.9 Work Scheduled for the Next Phase
 
 **Remove** the item on live platform ingestion — it is complete.

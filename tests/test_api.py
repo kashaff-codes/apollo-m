@@ -176,3 +176,32 @@ def test_a_failing_bootstrap_never_takes_the_api_down(monkeypatch):
     api._bootstrap_database()
     assert api._bootstrap_state.startswith("failed")
     assert client.get("/communities").status_code == 200
+
+
+# ── A band needs history behind it ─────────────────────────────────────────────
+def test_communities_with_one_or_two_days_carry_no_alert(monkeypatch):
+    """In the Oct-Nov rebuild five communities were observed for one or two days.
+    Their churn cannot be computed and defaults to 0, which lifts four of them into
+    LOW, the healthiest band. A band built on a default is not a finding: those rows
+    keep their numbers, are flagged, and are left out of alerts and band counts."""
+    c = _client(monkeypatch, "real_arctic_2026_10")[0]
+    rows = c.get("/communities").json()["communities"]
+    thin = {r["subreddit"] for r in rows if r["insufficient_history"]}
+    assert len(rows) == 38 and len(thin) == 5
+    assert all(r["observed_days"] <= 2 for r in rows if r["insufficient_history"])
+
+    alerts = c.get("/alerts").json()
+    alerts = alerts["alerts"] if isinstance(alerts, dict) else alerts
+    assert not thin & {a["subreddit"] for a in alerts}
+    assert len(alerts) == 33
+
+    summary = c.get("/summary").json()["summary"]
+    dist = summary["alert_distribution"]
+    assert sum(dist.values()) == 33 and "LOW" not in dist
+    assert summary["insufficient_history"] == 5 and summary["total_communities"] == 38
+
+
+def test_a_corpus_without_the_flag_is_unchanged(client):
+    rows = client.get("/communities").json()["communities"]
+    assert len(rows) == 24 and not any(r["insufficient_history"] for r in rows)
+    assert sum(client.get("/summary").json()["summary"]["alert_distribution"].values()) == 24

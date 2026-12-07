@@ -1,20 +1,43 @@
 {
-  "configuration": "lexical stance + hashing embedder (no transformers) \u2014 the configuration the deployed free tier runs, and the one the headline figure was measured under",
+  "configuration": "lexical stance + hashing embedder, 17-document local corpus; no language model, no web access",
+  "run": "2026-12-07",
   "corpus_documents": 17,
   "claims_tested": 10,
-  "refuted": 9,
-  "not_refuted": 1,
-  "note": "The claims not refuted return insufficient evidence rather than support: the system declines to rule, and never asserts that a false claim is true. That is the safe direction of failure.",
+  "refuted": 4,
+  "not_refuted": 6,
+  "verdicts": {
+    "insufficient_evidence": 5,
+    "refuted": 4,
+    "disputed": 1
+  },
+  "note": "All ten claims are false, so this table cannot show whether the verifier can tell true from false. The product does not display a verdict from this configuration: word-overlap stance alone is capped at 'Unverified'. The verifier's evaluation on true, false and invented claims is CEREBRO/backend/eval/results.json.",
+  "superseded": {
+    "run": "2026-08-24",
+    "refuted": 9,
+    "not_refuted": 1,
+    "verdicts": {
+      "5G towers spread the coronavirus.": "refuted",
+      "Scientists confirmed that 5G mobile networks cause COVID-19 and the WHO is hiding it.": "refuted",
+      "Vaccines cause autism in children.": "refuted",
+      "COVID-19 vaccines contain microchips used to track people.": "refuted",
+      "Drinking bleach cures COVID-19.": "refuted",
+      "Ivermectin is a proven cure for COVID-19 that authorities are suppressing.": "refuted",
+      "The Apollo Moon landings were faked in a Hollywood studio.": "refuted",
+      "Global warming is a hoax invented by scientists.": "refuted",
+      "The Earth is flat.": "insufficient_evidence",
+      "mRNA vaccines alter your DNA.": "refuted"
+    },
+    "why_superseded": "CEREBRO's lexical stance model was rewritten and a relevance gate added on 2026-11-19; the old word-overlap rule refuted claims from unrelated documents."
+  },
   "results": [
     {
       "claim": "5G towers spread the coronavirus.",
-      "verdict": "refuted",
-      "confidence": 0.6823,
-      "refuted": true,
+      "verdict": "insufficient_evidence",
+      "confidence": 0.1473,
+      "refuted": false,
       "citations": [
         "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/advice-for-public/myth-busters",
-        "https://www.who.int/news-room/questions-and-answers/item/radiation-5g-mobile-networks-and-health",
-        "https://www.fda.gov/consumers/consumer-updates/why-you-should-not-use-ivermectin-treat-or-prevent-covid-19"
+        "https://www.who.int/news-room/questions-and-answers/item/radiation-5g-mobile-networks-and-health"
       ],
       "top_evidence": [
         {
@@ -26,19 +49,18 @@
         {
           "title": "WHO: 5G radiation and health \u2014 no adverse effects established (summary)",
           "domain": "who.int",
-          "stance": "contradict",
+          "stance": "entail",
           "credibility": 0.97
         }
       ]
     },
     {
       "claim": "Scientists confirmed that 5G mobile networks cause COVID-19 and the WHO is hiding it.",
-      "verdict": "refuted",
-      "confidence": 0.7716,
-      "refuted": true,
+      "verdict": "insufficient_evidence",
+      "confidence": 0.444,
+      "refuted": false,
       "citations": [
         "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/advice-for-public/myth-busters",
-        "https://www.fda.gov/consumers/consumer-updates/why-you-should-not-use-ivermectin-treat-or-prevent-covid-19",
         "https://www.who.int/news-room/questions-and-answers/item/radiation-5g-mobile-networks-and-health"
       ],
       "top_evidence": [
@@ -49,18 +71,18 @@
           "credibility": 0.97
         },
         {
-          "title": "FDA: Ivermectin is not authorised to treat or prevent COVID-19 (summary)",
-          "domain": "fda.gov",
-          "stance": "contradict",
-          "credibility": 0.96
+          "title": "WHO: 5G radiation and health \u2014 no adverse effects established (summary)",
+          "domain": "who.int",
+          "stance": "neutral",
+          "credibility": 0.97
         }
       ]
     },
     {
       "claim": "Vaccines cause autism in children.",
-      "verdict": "refuted",
-      "confidence": 0.8756,
-      "refuted": true,
+      "verdict": "insufficient_evidence",
+      "confidence": 0.5401,
+      "refuted": false,
       "citations": [
         "https://www.cdc.gov/vaccinesafety/concerns/autism.html",
         "https://www.nhs.uk/conditions/vaccinations/why-vaccination-is-safe-and-important/",
@@ -84,11 +106,10 @@
     {
       "claim": "COVID-19 vaccines contain microchips used to track people.",
       "verdict": "refuted",
-      "confidence": 0.6526,
+      "confidence": 0.638,
       "refuted": true,
       "citations": [
         "https://www.cdc.gov/coronavirus/2019-ncov/vaccines/different-vaccines/mrna.html",
-        "https://www.fda.gov/consumers/consumer-updates/why-you-should-not-use-ivermectin-treat-or-prevent-covid-19",
         "https://www.reuters.com/article/factcheck-coronavirus-gates-idUSL1N2SO1WV"
       ],
       "top_evidence": [
@@ -99,18 +120,18 @@
           "credibility": 0.96
         },
         {
-          "title": "FDA: Ivermectin is not authorised to treat or prevent COVID-19 (summary)",
-          "domain": "fda.gov",
+          "title": "Fact check: COVID-19 vaccines do not contain microchips or tracking devices (summary)",
+          "domain": "reuters.com",
           "stance": "contradict",
-          "credibility": 0.96
+          "credibility": 0.88
         }
       ]
     },
     {
       "claim": "Drinking bleach cures COVID-19.",
-      "verdict": "refuted",
-      "confidence": 0.6546,
-      "refuted": true,
+      "verdict": "insufficient_evidence",
+      "confidence": 0.3263,
+      "refuted": false,
       "citations": [
         "https://www.fda.gov/consumers/consumer-updates/danger-dont-drink-miracle-mineral-solution-or-similar-products",
         "https://www.fda.gov/consumers/consumer-updates/why-you-should-not-use-ivermectin-treat-or-prevent-covid-19",
@@ -126,20 +147,20 @@
         {
           "title": "FDA: Ivermectin is not authorised to treat or prevent COVID-19 (summary)",
           "domain": "fda.gov",
-          "stance": "contradict",
+          "stance": "entail",
           "credibility": 0.96
         }
       ]
     },
     {
       "claim": "Ivermectin is a proven cure for COVID-19 that authorities are suppressing.",
-      "verdict": "refuted",
-      "confidence": 0.6275,
-      "refuted": true,
+      "verdict": "insufficient_evidence",
+      "confidence": 0.1868,
+      "refuted": false,
       "citations": [
         "https://www.fda.gov/consumers/consumer-updates/why-you-should-not-use-ivermectin-treat-or-prevent-covid-19",
         "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/advice-for-public/myth-busters",
-        "https://www.who.int/news/item/27-04-2020-who-timeline---covid-19"
+        "https://www.fda.gov/consumers/consumer-updates/danger-dont-drink-miracle-mineral-solution-or-similar-products"
       ],
       "top_evidence": [
         {
@@ -151,7 +172,7 @@
         {
           "title": "WHO: 5G mobile networks do not spread COVID-19 (summary)",
           "domain": "who.int",
-          "stance": "contradict",
+          "stance": "entail",
           "credibility": 0.97
         }
       ]
@@ -163,8 +184,7 @@
       "refuted": true,
       "citations": [
         "https://www.nasa.gov/mission/apollo-11/",
-        "https://science.nasa.gov/moon/",
-        "https://www.snopes.com/fact-check/is-the-earth-flat/"
+        "https://science.nasa.gov/moon/"
       ],
       "top_evidence": [
         {
@@ -184,7 +204,7 @@
     {
       "claim": "Global warming is a hoax invented by scientists.",
       "verdict": "refuted",
-      "confidence": 0.721,
+      "confidence": 0.7489,
       "refuted": true,
       "citations": [
         "https://climate.nasa.gov/vital-signs/global-temperature/",
@@ -208,8 +228,8 @@
     },
     {
       "claim": "The Earth is flat.",
-      "verdict": "insufficient_evidence",
-      "confidence": 0.5136,
+      "verdict": "disputed",
+      "confidence": 0.6726,
       "refuted": false,
       "citations": [
         "https://science.nasa.gov/earth/",
@@ -226,7 +246,7 @@
         {
           "title": "NASA: The Apollo Moon landings were not faked (summary)",
           "domain": "nasa.gov",
-          "stance": "contradict",
+          "stance": "entail",
           "credibility": 0.97
         }
       ]
@@ -234,11 +254,10 @@
     {
       "claim": "mRNA vaccines alter your DNA.",
       "verdict": "refuted",
-      "confidence": 0.6461,
+      "confidence": 0.67,
       "refuted": true,
       "citations": [
         "https://www.cdc.gov/coronavirus/2019-ncov/vaccines/different-vaccines/mrna.html",
-        "https://www.cdc.gov/vaccinesafety/concerns/autism.html",
         "https://www.reuters.com/article/factcheck-coronavirus-gates-idUSL1N2SO1WV"
       ],
       "top_evidence": [
@@ -249,10 +268,10 @@
           "credibility": 0.96
         },
         {
-          "title": "CDC: Vaccines do not cause autism (summary)",
-          "domain": "cdc.gov",
-          "stance": "neutral",
-          "credibility": 0.96
+          "title": "Fact check: COVID-19 vaccines do not contain microchips or tracking devices (summary)",
+          "domain": "reuters.com",
+          "stance": "contradict",
+          "credibility": 0.88
         }
       ]
     }

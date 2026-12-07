@@ -1,5 +1,11 @@
 """
-Forward test: forecasts of days that had not happened when the model was trained.
+Blind forward test: forecasts of days later than anything the model was trained on,
+committed before the comments from those days were downloaded.
+
+Blind, not prospective: the forecasts were made on 18 November 2026, after the
+forecast days (1-5 September, 16-20 November) had begun or passed. What makes the
+test honest is the order of the commits, not the calendar: the forecast file is
+in git before the first outcome was fetched.
 
     python scripts/forward_test.py forecast   # train on August only, predict Sep 1-5 (+ baselines)
     python scripts/forward_test.py fetch      # real comments for those days, from Arctic Shift

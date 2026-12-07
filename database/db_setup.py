@@ -163,7 +163,9 @@ def load_data(out: Path | None = None) -> None:
                 f"[{band(r.community_health_index)}] {r.subreddit} CHI={r.community_health_index:.1f} "
                 f"toxicity={r.toxicity_rate:.0%}",
                 float(r.toxicity_rate), float(r.polarization), float(r.churn_rate))
-               for r in meso.itertuples()]
+               for r in meso.itertuples()
+               # one or two observed days: churn defaulted to 0, so the band is not a finding
+               if not bool(getattr(r, "insufficient_history", False) or False)]
     execute_values(cur,
         "INSERT INTO alerts (subreddit, alert_level, chi, message, toxicity, polarization, churn) "
         "VALUES %s", al_rows)

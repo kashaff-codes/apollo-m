@@ -46,7 +46,7 @@
       "days": 24,
       "forecast": "future",
       "credit": "Aaqib Mehmood",
-      "summary": "257,129 comments in one contiguous window with the real SNAP hyperlink graph. The only corpus with forecasts of days after the data, backed by a held-out backtest against naive baselines."
+      "summary": "246,239 comments analysed in one contiguous window with the real SNAP hyperlink graph. The only corpus with forecasts of days after the data, backed by a held-out backtest against naive baselines."
     }
   ],
   "agreement": [

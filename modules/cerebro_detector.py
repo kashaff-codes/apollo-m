@@ -49,7 +49,7 @@ class CEREBRODetector:
                 with open(supervised_path, "rb") as f:
                     self.supervised_clf = pickle.load(f)
                 self.use_supervised = True
-                log.info("CEREBRO supervised classifier loaded (99% accuracy).")
+                log.info("CEREBRO supervised classifier loaded.")
                 self.classifier = None
                 return
             except Exception as e:
