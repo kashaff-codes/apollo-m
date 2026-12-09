@@ -14,6 +14,7 @@ from docx import Document
 from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
@@ -61,6 +62,19 @@ def runs(par, text, size=10, bold=False, italic=False, caps=False):
     return par
 
 
+def link(par, url, size=10):
+    """A clickable address in the body font."""
+    h = OxmlElement("w:hyperlink")
+    h.set(qn("r:id"), par.part.relate_to(url, RT.HYPERLINK, is_external=True))
+    r, rpr, rf, sz, t = (OxmlElement(x) for x in ("w:r", "w:rPr", "w:rFonts", "w:sz", "w:t"))
+    for a in ("w:ascii", "w:hAnsi", "w:eastAsia"):
+        rf.set(qn(a), FONT)
+    sz.set(qn("w:val"), str(size * 2))
+    t.text = url
+    rpr.append(rf), rpr.append(sz), r.append(rpr), r.append(t), h.append(r), par._p.append(h)
+    return par
+
+
 def fmt(par, align=WD_ALIGN_PARAGRAPH.JUSTIFY, before=0, after=0, indent=0.0, left=0.0, keep=False, line=None):
     f = par.paragraph_format
     f.alignment, f.space_before, f.space_after = align, Pt(before), Pt(after)
@@ -105,7 +119,7 @@ def table(doc, num, title, head, rows, widths, note):
             par = c.paragraphs[0]
             fmt(par, WD_ALIGN_PARAGRAPH.LEFT if ci in left else WD_ALIGN_PARAGRAPH.CENTER, before=1, after=1)
             runs(par, val, 8, bold=(ri == 0))
-            par.paragraph_format.keep_with_next = ri < len(rows)
+            par.paragraph_format.keep_with_next = ri < len(rows) or bool(note)
             tcm = c._element.get_or_add_tcPr()
             mar = OxmlElement("w:tcMar")
             for side in ("left", "right"):
@@ -171,9 +185,12 @@ def build():
 
     for title, text in (("Acknowledgment", M.ACK), ("Data and Code Availability", M.AVAIL), ("Author Contributions", M.CREDIT)):
         runs(fmt(doc.add_paragraph(), WD_ALIGN_PARAGRAPH.CENTER, before=9, after=4, keep=True), title, 10, caps=True)
-        # zero-width spaces let Word break a long address at a slash, so the paragraph can stay justified
-        text = re.sub(r"https://\S+", lambda m: m.group(0).replace("/", "/\u200b"), text)
-        runs(fmt(doc.add_paragraph(), indent=0.14), text)
+        # an address gets its own line and is a real link, so it is never split and can be copied or clicked
+        for chunk in text.split("\n"):
+            if chunk.startswith("https://"):
+                link(fmt(doc.add_paragraph(), WD_ALIGN_PARAGRAPH.LEFT, left=0.14, keep=True), chunk)
+            else:
+                runs(fmt(doc.add_paragraph(), indent=0.14), chunk)
     runs(fmt(doc.add_paragraph(), WD_ALIGN_PARAGRAPH.CENTER, before=9, after=4, keep=True), "References", 10, caps=True)
     for i, key in enumerate(order, 1):
         par = fmt(doc.add_paragraph(), left=0.25, after=0)
@@ -181,6 +198,8 @@ def build():
         runs(par, f"[{i}]\t{REFS[key]}", 8)
         par.paragraph_format.tab_stops.add_tab_stop(Inches(0.25))
     unused = sorted(set(REFS) - set(order))
+    columns(doc.add_section(WD_SECTION.CONTINUOUS), 2)   # balances the two columns of the last page
+    fmt(doc.paragraphs[-1], after=0, line=0.1)
     doc.save(DOCX)
     return len(order), unused
 

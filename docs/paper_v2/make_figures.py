@@ -92,7 +92,38 @@ ax.spines["left"].set_visible(False); ax.xaxis.grid(True, color=GRID, lw=0.5); a
 ax.legend(loc="lower center", bbox_to_anchor=(0.3, 1.0), ncol=3, frameon=False, fontsize=7, handletextpad=0.1, columnspacing=0.8)
 save(fig, "fig2_reliability")
 
-# ---- Fig. 3: blind forward test, error by horizon ------------------------------
+# ---- Fig. 3: the toxicity classifier against four sets of labels -----------------
+HLP = HERE.parents[1] / "outputs" / "label_study" / "human_label_agreement.json"
+if HLP.exists():
+    H = json.loads(HLP.read_text(encoding="utf-8"))
+    first, second = H["labellers"]["kashaf_fatima"], H["labellers"]["rizwan"]
+    both = H["between_labellers"]["kashaf_fatima__rizwan"]["classifier_on_agreed"]
+    llm = R["label_agreement"]
+    rows = [(f"Language model\n(August sample, n = {llm['n_used']})", llm["threshold_0.6"]),
+            (f"First person\n(September sample, n = {first['n_used']})", first["threshold_0.6"]),
+            (f"Second person\n(same comments, n = {second['n_used']})", second["threshold_0.6"]),
+            (f"Comments the two people\nagree on (n = {both['n']})", both)]
+    fig, ax = plt.subplots(figsize=(3.5, 2.05))
+    for i, (_, d) in enumerate(rows):
+        for k, dy, colour, marker in (("precision", -0.17, BLUE, "o"), ("recall", 0.17, ORANGE, "D")):
+            ax.plot(d["ci95"][k], [i + dy, i + dy], color=colour, lw=1.1, solid_capstyle="butt")
+            ax.plot(d[k], i + dy, marker=marker, color=colour, ms=4.2, ls="none",
+                    label=k.capitalize() if i == 0 else None)
+            ax.text(1.02, i + dy, f"{d[k]:.2f}", va="center", ha="left", fontsize=7, color=colour,
+                    transform=ax.get_yaxis_transform())
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels([r[0] for r in rows], fontsize=7)
+    ax.set_ylim(len(rows) - 0.5, -0.5)
+    ax.set_xlim(0.0, 1.0)
+    ax.grid(axis="x", color=GRID, lw=0.5)
+    ax.set_axisbelow(True)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("Classifier at the 0.6 threshold (95% bootstrap interval)", fontsize=7)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, fontsize=7, handletextpad=0.3,
+              columnspacing=1.2)
+    save(fig, "fig3_labels")
+
+# ---- Fig. 4: blind forward test, error by horizon ------------------------------
 h = R["forward_test"]["rc_2026_08"]["mae_by_horizon"]
 xs = sorted(int(k) for k in h)
 fig, ax = plt.subplots(figsize=(3.5, 2.2))
@@ -104,9 +135,9 @@ for key, lab, mk, col, dy in (("last_value", "Repeat last day", "s", GREY, 0.000
 ax.set_xticks(xs); ax.set_xticklabels([f"{x} Sep" for x in xs]); ax.set_xlim(0.8, 6.9); ax.set_ylim(0.013, 0.0232)
 ax.set_ylabel("Mean absolute error"); ax.set_xlabel("Forecast day (193 community-days, 39 communities)")
 ax.yaxis.grid(True, color=GRID, lw=0.5); ax.set_axisbelow(True)
-save(fig, "fig3_forward")
+save(fig, "fig4_forward")
 
-# ---- Fig. 4: the same classifier under two splits ------------------------------
+# ---- Fig. 5: the same classifier under two splits ------------------------------
 rs, hd = C["random_split"]["recall_by_family"], C["held_out_days"]["by_model_seed"][str(C["seed"])]["by_label"]
 web = [v for k, v in hd.items() if k.startswith("Web Attack")]
 held = {"DoS/DDoS": (hd["DDoS"]["recall"], hd["DDoS"]["n"]), "PortScan": (hd["PortScan"]["recall"], hd["PortScan"]["n"]),
@@ -127,11 +158,11 @@ ax.tick_params(axis="y", length=0); ax.set_xlim(-3, 104); ax.set_ylim(-0.75, len
 ax.set_xlabel("Attacks flagged (%); n = attacks in the Thursday–Friday test")
 ax.spines["left"].set_visible(False); ax.xaxis.grid(True, color=GRID, lw=0.5); ax.set_axisbelow(True)
 ax.legend(loc="upper center", bbox_to_anchor=(0.45, 1.2), ncol=2, frameon=False, fontsize=7, handletextpad=0.2, columnspacing=1.0)
-save(fig, "fig4_network")
+save(fig, "fig5_network")
 print("wrote", sorted(p.name for p in FIG.glob("*.png")))
 
 
-# ---- Fig. 5: third-party EEG benchmark (drawn only if results_eeg.json exists) -------------------
+# ---- Fig. 6: third-party EEG benchmark (drawn only if results_eeg.json exists) -------------------
 if (HERE / "results_eeg.json").exists():
     E = json.loads((HERE / "results_eeg.json").read_text(encoding="utf-8"))
     P, L = E["protocols"], E["leak_screen"]
@@ -166,4 +197,4 @@ if (HERE / "results_eeg.json").exists():
               columnspacing=1.2)
     a1.text(E["dataset"]["chance"], -0.62, "chance", fontsize=6.5, color=MUTE, ha="center", va="bottom")
     a2.set_xlabel("Accuracy, four classes (mean of 9 subjects, 95% interval)")
-    save(fig, "fig5_eeg")
+    save(fig, "fig6_eeg")

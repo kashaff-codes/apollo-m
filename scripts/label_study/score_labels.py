@@ -128,8 +128,12 @@ def main() -> None:
                 ta, tb = x["label_a"] == "toxic", x["label_b"] == "toxic"
                 has = x["body"].fillna("").map(lambda t: bool(PROF.search(t)))
                 agree = x[ta == tb]
-                pt = prf((agree["label_a"] == "toxic").astype(int).to_numpy(),
-                         (agree["toxicity_score"] >= 0.6).astype(int).to_numpy())
+                ya = (agree["label_a"] == "toxic").astype(int).to_numpy()
+                pa = (agree["toxicity_score"] >= 0.6).astype(int).to_numpy()
+                pt = prf(ya, pa)
+                bs = [prf(ya[i], pa[i]) for i in (rng.integers(0, len(ya), len(ya)) for _ in range(BOOT))]
+                cia = {k: [float(np.nanpercentile([b[k] for b in bs], 2.5)),
+                           float(np.nanpercentile([b[k] for b in bs], 97.5))] for k in ("precision", "recall")}
                 res["between_labellers"][f"{a}__{b}"].update({
                     "both_toxic": int((ta & tb).sum()), "both_not_toxic": int((~ta & ~tb).sum()),
                     "only_a_toxic": int((ta & ~tb).sum()), "only_b_toxic": int((~ta & tb).sum()),
@@ -138,6 +142,7 @@ def main() -> None:
                     "only_b_toxic_flagged_by_classifier": int((~ta & tb & (x["toxicity_score"] >= 0.6)).sum()),
                     "only_a_toxic_flagged_by_classifier": int((ta & ~tb & (x["toxicity_score"] >= 0.6)).sum()),
                     "classifier_on_agreed": {"n": int(len(agree)), "precision": pt["precision"], "recall": pt["recall"],
+                                             "ci95": cia,
                                              "tp": int(pt["tp"]), "fp": int(pt["fp"]), "fn": int(pt["fn"]),
                                              "tn": int(pt["tn"])}})
     print(json.dumps(res, indent=2))

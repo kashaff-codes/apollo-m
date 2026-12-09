@@ -31,7 +31,7 @@ API or needs a key.
 
 ## Other files
 
-- `make_figures.py`: the five figures, from the JSON files.
+- `make_figures.py`: the six figures, from the JSON files.
 - `refs.py`: the reference list, each entry checked against its publisher record.
 - `labelling/GUIDELINES.md`: the labelling rules and a record of how the labelling was done.
 - `research/`: the audit ledgers and literature notes made while preparing the paper.
