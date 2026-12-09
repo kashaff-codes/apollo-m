@@ -160,7 +160,9 @@ def build():
             _, fn, num, caption = blk
             par = fmt(doc.add_paragraph(), WD_ALIGN_PARAGRAPH.CENTER, before=6, keep=True)
             par.add_run().add_picture(str(HERE / "figures" / fn), width=Inches(3.45))
-            runs(fmt(doc.add_paragraph(), WD_ALIGN_PARAGRAPH.JUSTIFY, before=2, after=7), f"Fig. {num}.  {caption}", 8)
+            cap = fmt(doc.add_paragraph(), WD_ALIGN_PARAGRAPH.JUSTIFY, before=2, after=7)
+            cap.paragraph_format.keep_together = True
+            runs(cap, f"Fig. {num}.  {caption}", 8)
         elif kind == "table":
             _, num, title, head, rows, widths, note = blk
             table(doc, num, title, head, rows, widths, note)

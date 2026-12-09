@@ -129,3 +129,41 @@ ax.spines["left"].set_visible(False); ax.xaxis.grid(True, color=GRID, lw=0.5); a
 ax.legend(loc="upper center", bbox_to_anchor=(0.45, 1.2), ncol=2, frameon=False, fontsize=7, handletextpad=0.2, columnspacing=1.0)
 save(fig, "fig4_network")
 print("wrote", sorted(p.name for p in FIG.glob("*.png")))
+
+
+# ---- Fig. 5: third-party EEG benchmark (drawn only if results_eeg.json exists) -------------------
+if (HERE / "results_eeg.json").exists():
+    E = json.loads((HERE / "results_eeg.json").read_text(encoding="utf-8"))
+    P, L = E["protocols"], E["leak_screen"]
+    rows = [("Shuffled trials, same session", "shuffled_within_session"), ("Whole runs, same session", "by_run_within_session"),
+            ("Other session (another day)", "other_session"), ("Other subjects", "other_subject")]
+    lrows = [("True labels, windows shuffled", "true_labels_windows_shuffled"),
+             ("True labels, trials kept together", "true_labels_trials_kept_together"),
+             ("Scrambled labels, windows shuffled", "scrambled_labels_windows_shuffled"),
+             ("Scrambled labels, trials kept together", "scrambled_labels_trials_kept_together")]
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(3.5, 3.0), sharex=True, gridspec_kw={"hspace": 0.32})
+
+    def dot(ax, y, d, colour, marker, label=None):
+        ax.plot(d["ci95"], [y, y], color=colour, lw=1.1, solid_capstyle="butt")
+        ax.plot(d["mean"], y, marker=marker, color=colour, ms=4.2, ls="none", label=label)
+        ax.text(1.02, y, f"{d['mean']:.2f}", va="center", ha="left", fontsize=7, color=colour, transform=ax.get_yaxis_transform())
+
+    for i, (_, k) in enumerate(rows):
+        dot(a1, i - 0.16, P["tangent_space_lda"][k], BLUE, "o", "Decoder" if i == 0 else None)
+        dot(a1, i + 0.16, P["log_variance_lda"][k], ORANGE, "D", "Trivial baseline" if i == 0 else None)
+    for i, (_, k) in enumerate(lrows):
+        dot(a2, i, L[k], BLUE, "o")
+    for ax, rr in ((a1, rows), (a2, lrows)):
+        ax.axvline(E["dataset"]["chance"], color=MUTE, lw=0.7, ls=(0, (3, 2)))
+        ax.set_yticks(range(len(rr)))
+        ax.set_yticklabels([r[0] for r in rr], fontsize=7)
+        ax.set_ylim(len(rr) - 0.5, -0.5)
+        ax.set_xlim(0.15, 1.0)
+        ax.grid(axis="x", color=GRID, lw=0.5)
+        ax.set_axisbelow(True)
+        ax.tick_params(axis="y", length=0)
+    a1.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, fontsize=7, handletextpad=0.3,
+              columnspacing=1.2)
+    a1.text(E["dataset"]["chance"], -0.62, "chance", fontsize=6.5, color=MUTE, ha="center", va="bottom")
+    a2.set_xlabel("Accuracy, four classes (mean of 9 subjects, 95% interval)")
+    save(fig, "fig5_eeg")

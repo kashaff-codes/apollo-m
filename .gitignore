@@ -73,3 +73,6 @@ data/live/
 
 # Human label study: comment text stays local; ids and labels are committed under docs/paper_v2/labelling/
 data/label_study/
+
+# Third-party EEG benchmark files (BNCI 2014-001), downloaded by docs/paper_v2/analysis_eeg.py --fetch
+data/eeg_bnci2014_001/

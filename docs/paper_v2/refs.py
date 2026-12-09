@@ -58,5 +58,7 @@ REFS = {
 "reforms": 'S. Kapoor *et al.*, "REFORMS: Consensus-based recommendations for machine-learning-based science," *Sci. Adv.*, vol. 10, no. 18, Art. no. eadk3452, 2024.',
 "ribeiro": 'M. T. Ribeiro, T. Wu, C. Guestrin, and S. Singh, "Beyond accuracy: Behavioral testing of NLP models with CheckList," in *Proc. 58th Annu. Meeting Assoc. Comput. Linguistics (ACL)*, 2020, pp. 4902–4912.',
 "cadi": 'A. Cadi, A. Bahnasse, and R. Majdoul, "Temporal leakage in ICS intrusion detection benchmarks: A systematic taxonomy, eight-check audit methodology, and protocol-agnostic IAT signature analysis," *E3S Web Conf.*, vol. 752, Art. no. 04003, 2026.',
+"tangermann": 'M. Tangermann *et al.*, "Review of the BCI Competition IV," *Front. Neurosci.*, vol. 6, Art. no. 55, 2012.',
+"barachant": 'A. Barachant, S. Bonnet, M. Congedo, and C. Jutten, "Multiclass brain–computer interface classification by Riemannian geometry," *IEEE Trans. Biomed. Eng.*, vol. 59, no. 4, pp. 920–928, 2012.',
 "preprint": 'K. Fatima, "A known-answer audit for deployed measurement systems: Procedure and a case study," Zenodo, preprint, Sep. 2026, doi: 10.5281/zenodo.22395202.',
 }
