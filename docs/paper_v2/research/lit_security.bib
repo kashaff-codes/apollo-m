@@ -1,0 +1,1521 @@
+% lit_security.bib
+% Verified 2026-12-07 against primary records (Crossref DOI records, USENIX pages, ACL Anthology,
+% proceedings.neurips.cc, proceedings.mlr.press, Springer, RFC Editor, arXiv API, IJCAI proceedings).
+% Only entries whose authors, title, venue, year and pages-or-DOI were confirmed are included.
+% See lit_security.md for caveats (search for the key).
+
+% =====================================================================
+% PART A: intrusion detection, datasets, evaluation pitfalls
+% =====================================================================
+
+@inproceedings{sharafaldin2018toward,
+  author    = {Sharafaldin, Iman and Habibi Lashkari, Arash and Ghorbani, Ali A.},
+  title     = {Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization},
+  booktitle = {Proceedings of the 4th International Conference on Information Systems Security and Privacy (ICISSP)},
+  publisher = {SciTePress},
+  year      = {2018},
+  pages     = {108--116},
+  doi       = {10.5220/0006639801080116}
+}
+
+@inproceedings{engelen2021troubleshooting,
+  author    = {Engelen, Gints and Rimmer, Vera and Joosen, Wouter},
+  title     = {Troubleshooting an Intrusion Detection Dataset: the {CICIDS2017} Case Study},
+  booktitle = {2021 IEEE Security and Privacy Workshops (SPW)},
+  publisher = {IEEE},
+  year      = {2021},
+  month     = may,
+  pages     = {7--12},
+  doi       = {10.1109/SPW53761.2021.00009}
+}
+
+@inproceedings{lanvin2023errors,
+  author    = {Lanvin, Maxime and Gimenez, Pierre-Fran{\c{c}}ois and Han, Yufei and Majorczyk, Fr{\'e}d{\'e}ric and M{\'e}, Ludovic and Totel, {\'E}ric},
+  title     = {Errors in the {CICIDS2017} Dataset and the Significant Differences in Detection Performances It Makes},
+  booktitle = {Risks and Security of Internet and Systems (CRiSIS 2022)},
+  editor    = {Kallel, Slim and Jmaiel, Mohamed and Zulkernine, Mohammad and Hadj Kacem, Ahmed and Cuppens, Fr{\'e}d{\'e}ric and Cuppens, Nora},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {13857},
+  publisher = {Springer},
+  address   = {Cham},
+  year      = {2023},
+  pages     = {18--33},
+  doi       = {10.1007/978-3-031-31108-6_2}
+}
+
+@inproceedings{liu2022error,
+  author    = {Liu, Lisa and Engelen, Gints and Lynar, Timothy and Essam, Daryl and Joosen, Wouter},
+  title     = {Error Prevalence in {NIDS} Datasets: A Case Study on {CIC-IDS-2017} and {CSE-CIC-IDS-2018}},
+  booktitle = {2022 IEEE Conference on Communications and Network Security (CNS)},
+  publisher = {IEEE},
+  year      = {2022},
+  month     = oct,
+  pages     = {254--262},
+  doi       = {10.1109/CNS56114.2022.9947235}
+}
+
+@inproceedings{sommer2010outside,
+  author    = {Sommer, Robin and Paxson, Vern},
+  title     = {Outside the Closed World: On Using Machine Learning for Network Intrusion Detection},
+  booktitle = {2010 IEEE Symposium on Security and Privacy},
+  publisher = {IEEE},
+  year      = {2010},
+  pages     = {305--316},
+  doi       = {10.1109/SP.2010.25}
+}
+
+@inproceedings{arp2022dos,
+  author    = {Arp, Daniel and Quiring, Erwin and Pendlebury, Feargus and Warnecke, Alexander and Pierazzi, Fabio and Wressnegger, Christian and Cavallaro, Lorenzo and Rieck, Konrad},
+  title     = {Dos and Don'ts of Machine Learning in Computer Security},
+  booktitle = {31st USENIX Security Symposium (USENIX Security 22)},
+  publisher = {USENIX Association},
+  address   = {Boston, MA},
+  year      = {2022},
+  month     = aug,
+  pages     = {3971--3988},
+  isbn      = {978-1-939133-31-1},
+  url       = {https://www.usenix.org/conference/usenixsecurity22/presentation/arp}
+}
+
+@inproceedings{pendlebury2019tesseract,
+  author    = {Pendlebury, Feargus and Pierazzi, Fabio and Jordaney, Roberto and Kinder, Johannes and Cavallaro, Lorenzo},
+  title     = {{TESSERACT}: Eliminating Experimental Bias in Malware Classification across Space and Time},
+  booktitle = {28th USENIX Security Symposium (USENIX Security 19)},
+  publisher = {USENIX Association},
+  address   = {Santa Clara, CA},
+  year      = {2019},
+  month     = aug,
+  pages     = {729--746},
+  isbn      = {978-1-939133-06-9},
+  url       = {https://www.usenix.org/conference/usenixsecurity19/presentation/pendlebury}
+}
+
+@inproceedings{apruzzese2023sok,
+  author    = {Apruzzese, Giovanni and Laskov, Pavel and Schneider, Johannes},
+  title     = {{SoK}: Pragmatic Assessment of Machine Learning for Network Intrusion Detection},
+  booktitle = {2023 IEEE 8th European Symposium on Security and Privacy (EuroS\&P)},
+  publisher = {IEEE},
+  year      = {2023},
+  month     = jul,
+  pages     = {592--614},
+  doi       = {10.1109/EuroSP57164.2023.00042}
+}
+
+@article{apruzzese2023role,
+  author    = {Apruzzese, Giovanni and Laskov, Pavel and Montes de Oca, Edgardo and Mallouli, Wissam and Burdalo Rapa, Luis and Grammatopoulos, Athanasios Vasileios and Di Franco, Fabio},
+  title     = {The Role of Machine Learning in Cybersecurity},
+  journal   = {Digital Threats: Research and Practice},
+  volume    = {4},
+  number    = {1},
+  pages     = {1--38},
+  year      = {2023},
+  month     = mar,
+  doi       = {10.1145/3545574},
+  note      = {Fifth author's surname as given in the authors' arXiv record (arXiv:2206.09707); the Crossref record is garbled}
+}
+
+@inproceedings{flood2024bad,
+  author    = {Flood, Robert and Engelen, Gints and Aspinall, David and Desmet, Lieven},
+  title     = {Bad Design Smells in Benchmark {NIDS} Datasets},
+  booktitle = {2024 IEEE 9th European Symposium on Security and Privacy (EuroS\&P)},
+  publisher = {IEEE},
+  year      = {2024},
+  month     = jul,
+  pages     = {658--675},
+  doi       = {10.1109/EuroSP60621.2024.00042}
+}
+
+@inproceedings{jacobs2022aiml,
+  author    = {Jacobs, Arthur S. and Beltiukov, Roman and Willinger, Walter and Ferreira, Ronaldo A. and Gupta, Arpit and Granville, Lisandro Z.},
+  title     = {{AI/ML} for Network Security: The Emperor has no Clothes},
+  booktitle = {Proceedings of the 2022 ACM SIGSAC Conference on Computer and Communications Security (CCS '22)},
+  publisher = {ACM},
+  year      = {2022},
+  month     = nov,
+  pages     = {1537--1551},
+  doi       = {10.1145/3548606.3560609}
+}
+
+@article{ring2019survey,
+  author    = {Ring, Markus and Wunderlich, Sarah and Scheuring, Deniz and Landes, Dieter and Hotho, Andreas},
+  title     = {A Survey of Network-based Intrusion Detection Data Sets},
+  journal   = {Computers \& Security},
+  volume    = {86},
+  pages     = {147--167},
+  year      = {2019},
+  month     = sep,
+  doi       = {10.1016/j.cose.2019.06.005}
+}
+
+@inproceedings{tavallaee2009detailed,
+  author    = {Tavallaee, Mahbod and Bagheri, Ebrahim and Lu, Wei and Ghorbani, Ali A.},
+  title     = {A Detailed Analysis of the {KDD CUP 99} Data Set},
+  booktitle = {2009 IEEE Symposium on Computational Intelligence for Security and Defense Applications (CISDA)},
+  publisher = {IEEE},
+  year      = {2009},
+  month     = jul,
+  pages     = {1--6},
+  doi       = {10.1109/CISDA.2009.5356528}
+}
+
+@inproceedings{liu2008isolation,
+  author    = {Liu, Fei Tony and Ting, Kai Ming and Zhou, Zhi-Hua},
+  title     = {Isolation Forest},
+  booktitle = {2008 Eighth IEEE International Conference on Data Mining (ICDM)},
+  publisher = {IEEE},
+  year      = {2008},
+  month     = dec,
+  pages     = {413--422},
+  doi       = {10.1109/ICDM.2008.17}
+}
+
+@article{breiman2001random,
+  author    = {Breiman, Leo},
+  title     = {Random Forests},
+  journal   = {Machine Learning},
+  volume    = {45},
+  number    = {1},
+  pages     = {5--32},
+  year      = {2001},
+  month     = oct,
+  doi       = {10.1023/A:1010933404324}
+}
+
+@book{quinonero2009dataset,
+  editor    = {Qui{\~n}onero-Candela, Joaquin and Sugiyama, Masashi and Schwaighofer, Anton and Lawrence, Neil D.},
+  title     = {Dataset Shift in Machine Learning},
+  publisher = {MIT Press},
+  address   = {Cambridge, MA},
+  year      = {2009},
+  isbn      = {978-0-262-17005-5},
+  doi       = {10.7551/mitpress/9780262170055.001.0001},
+  note      = {Publisher's DOI record gives a release date of 12 December 2008; Library of Congress imprint year is 2009}
+}
+
+@inproceedings{koh2021wilds,
+  author    = {Koh, Pang Wei and Sagawa, Shiori and Marklund, Henrik and Xie, Sang Michael and Zhang, Marvin and Balsubramani, Akshay and Hu, Weihua and Yasunaga, Michihiro and Phillips, Richard Lanas and Gao, Irena and Lee, Tony and David, Etienne and Stavness, Ian and Guo, Wei and Earnshaw, Berton and Haque, Imran and Beery, Sara M. and Leskovec, Jure and Kundaje, Anshul and Pierson, Emma and Levine, Sergey and Finn, Chelsea and Liang, Percy},
+  title     = {{WILDS}: A Benchmark of in-the-Wild Distribution Shifts},
+  booktitle = {Proceedings of the International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {139},
+  publisher = {PMLR},
+  year      = {2021},
+  month     = jul,
+  pages     = {5637--5664},
+  url       = {https://proceedings.mlr.press/v139/koh21a.html}
+}
+
+@article{geirhos2020shortcut,
+  author    = {Geirhos, Robert and Jacobsen, J{\"o}rn-Henrik and Michaelis, Claudio and Zemel, Richard and Brendel, Wieland and Bethge, Matthias and Wichmann, Felix A.},
+  title     = {Shortcut Learning in Deep Neural Networks},
+  journal   = {Nature Machine Intelligence},
+  volume    = {2},
+  number    = {11},
+  pages     = {665--673},
+  year      = {2020},
+  month     = nov,
+  doi       = {10.1038/s42256-020-00257-z}
+}
+
+% =====================================================================
+% PART A: fact-checking, retrieval, NLI, misinformation
+% =====================================================================
+
+@inproceedings{thorne2018fever,
+  author    = {Thorne, James and Vlachos, Andreas and Christodoulopoulos, Christos and Mittal, Arpit},
+  title     = {{FEVER}: a Large-scale Dataset for Fact Extraction and {VERification}},
+  booktitle = {Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long Papers)},
+  publisher = {Association for Computational Linguistics},
+  address   = {New Orleans, Louisiana},
+  year      = {2018},
+  month     = jun,
+  pages     = {809--819},
+  doi       = {10.18653/v1/N18-1074}
+}
+
+@article{guo2022survey,
+  author    = {Guo, Zhijiang and Schlichtkrull, Michael and Vlachos, Andreas},
+  title     = {A Survey on Automated Fact-Checking},
+  journal   = {Transactions of the Association for Computational Linguistics},
+  volume    = {10},
+  pages     = {178--206},
+  year      = {2022},
+  doi       = {10.1162/tacl_a_00454}
+}
+
+@inproceedings{lewis2020retrieval,
+  author    = {Lewis, Patrick and Perez, Ethan and Piktus, Aleksandra and Petroni, Fabio and Karpukhin, Vladimir and Goyal, Naman and K{\"u}ttler, Heinrich and Lewis, Mike and Yih, Wen-tau and Rockt{\"a}schel, Tim and Riedel, Sebastian and Kiela, Douwe},
+  title     = {Retrieval-Augmented Generation for Knowledge-Intensive {NLP} Tasks},
+  booktitle = {Advances in Neural Information Processing Systems},
+  editor    = {Larochelle, H. and Ranzato, M. and Hadsell, R. and Balcan, M. F. and Lin, H.},
+  volume    = {33},
+  publisher = {Curran Associates, Inc.},
+  year      = {2020},
+  pages     = {9459--9474},
+  url       = {https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html}
+}
+
+@article{robertson2009probabilistic,
+  author    = {Robertson, Stephen and Zaragoza, Hugo},
+  title     = {The Probabilistic Relevance Framework: {BM25} and Beyond},
+  journal   = {Foundations and Trends in Information Retrieval},
+  volume    = {3},
+  number    = {4},
+  pages     = {333--389},
+  year      = {2009},
+  doi       = {10.1561/1500000019},
+  note      = {Volume, number and pages from the article's first-page header; the current Crossref and Emerald records (vol. 4, no. 1-2, pp. 1-174) are erroneous}
+}
+
+@inproceedings{cormack2009reciprocal,
+  author    = {Cormack, Gordon V. and Clarke, Charles L. A. and Buettcher, Stefan},
+  title     = {Reciprocal Rank Fusion Outperforms {Condorcet} and Individual Rank Learning Methods},
+  booktitle = {Proceedings of the 32nd International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR '09)},
+  publisher = {ACM},
+  year      = {2009},
+  month     = jul,
+  pages     = {758--759},
+  doi       = {10.1145/1571941.1572114}
+}
+
+@inproceedings{karpukhin2020dense,
+  author    = {Karpukhin, Vladimir and Oguz, Barlas and Min, Sewon and Lewis, Patrick and Wu, Ledell and Edunov, Sergey and Chen, Danqi and Yih, Wen-tau},
+  title     = {Dense Passage Retrieval for Open-Domain Question Answering},
+  booktitle = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  publisher = {Association for Computational Linguistics},
+  address   = {Online},
+  year      = {2020},
+  month     = nov,
+  pages     = {6769--6781},
+  doi       = {10.18653/v1/2020.emnlp-main.550}
+}
+
+@inproceedings{reimers2019sentence,
+  author    = {Reimers, Nils and Gurevych, Iryna},
+  title     = {Sentence-{BERT}: Sentence Embeddings using {Siamese} {BERT}-Networks},
+  booktitle = {Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)},
+  publisher = {Association for Computational Linguistics},
+  address   = {Hong Kong, China},
+  year      = {2019},
+  month     = nov,
+  pages     = {3982--3992},
+  doi       = {10.18653/v1/D19-1410}
+}
+
+@inproceedings{williams2018broad,
+  author    = {Williams, Adina and Nangia, Nikita and Bowman, Samuel R.},
+  title     = {A Broad-Coverage Challenge Corpus for Sentence Understanding through Inference},
+  booktitle = {Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long Papers)},
+  publisher = {Association for Computational Linguistics},
+  address   = {New Orleans, Louisiana},
+  year      = {2018},
+  month     = jun,
+  pages     = {1112--1122},
+  doi       = {10.18653/v1/N18-1101}
+}
+
+@inproceedings{lewis2020bart,
+  author    = {Lewis, Mike and Liu, Yinhan and Goyal, Naman and Ghazvininejad, Marjan and Mohamed, Abdelrahman and Levy, Omer and Stoyanov, Veselin and Zettlemoyer, Luke},
+  title     = {{BART}: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension},
+  booktitle = {Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics},
+  publisher = {Association for Computational Linguistics},
+  address   = {Online},
+  year      = {2020},
+  month     = jul,
+  pages     = {7871--7880},
+  doi       = {10.18653/v1/2020.acl-main.703}
+}
+
+@inproceedings{yin2019benchmarking,
+  author    = {Yin, Wenpeng and Hay, Jamaal and Roth, Dan},
+  title     = {Benchmarking Zero-shot Text Classification: Datasets, Evaluation and Entailment Approach},
+  booktitle = {Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)},
+  publisher = {Association for Computational Linguistics},
+  address   = {Hong Kong, China},
+  year      = {2019},
+  month     = nov,
+  pages     = {3914--3923},
+  doi       = {10.18653/v1/D19-1404}
+}
+
+@article{vosoughi2018spread,
+  author    = {Vosoughi, Soroush and Roy, Deb and Aral, Sinan},
+  title     = {The Spread of True and False News Online},
+  journal   = {Science},
+  volume    = {359},
+  number    = {6380},
+  pages     = {1146--1151},
+  year      = {2018},
+  month     = mar,
+  doi       = {10.1126/science.aap9559}
+}
+
+@article{lazer2018science,
+  author    = {Lazer, David M. J. and Baum, Matthew A. and Benkler, Yochai and Berinsky, Adam J. and Greenhill, Kelly M. and Menczer, Filippo and Metzger, Miriam J. and Nyhan, Brendan and Pennycook, Gordon and Rothschild, David and Schudson, Michael and Sloman, Steven A. and Sunstein, Cass R. and Thorson, Emily A. and Watts, Duncan J. and Zittrain, Jonathan L.},
+  title     = {The Science of Fake News},
+  journal   = {Science},
+  volume    = {359},
+  number    = {6380},
+  pages     = {1094--1096},
+  year      = {2018},
+  month     = mar,
+  doi       = {10.1126/science.aao2998}
+}
+
+@article{shu2017fake,
+  author    = {Shu, Kai and Sliva, Amy and Wang, Suhang and Tang, Jiliang and Liu, Huan},
+  title     = {Fake News Detection on Social Media: A Data Mining Perspective},
+  journal   = {ACM SIGKDD Explorations Newsletter},
+  volume    = {19},
+  number    = {1},
+  pages     = {22--36},
+  year      = {2017},
+  month     = sep,
+  doi       = {10.1145/3137597.3137600}
+}
+
+@inproceedings{ahmed2017detection,
+  author    = {Ahmed, Hadeer and Traore, Issa and Saad, Sherif},
+  title     = {Detection of Online Fake News Using N-Gram Analysis and Machine Learning Techniques},
+  booktitle = {Intelligent, Secure, and Dependable Systems in Distributed and Cloud Environments (ISDDC 2017)},
+  editor    = {Traore, Issa and Woungang, Isaac and Awad, Ahmed},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {10618},
+  publisher = {Springer},
+  address   = {Cham},
+  year      = {2017},
+  pages     = {127--138},
+  doi       = {10.1007/978-3-319-69155-8_9}
+}
+
+@article{ahmed2018detecting,
+  author    = {Ahmed, Hadeer and Traore, Issa and Saad, Sherif},
+  title     = {Detecting Opinion Spams and Fake News Using Text Classification},
+  journal   = {Security and Privacy},
+  volume    = {1},
+  number    = {1},
+  pages     = {e9},
+  year      = {2018},
+  month     = jan,
+  doi       = {10.1002/spy2.9},
+  note      = {Published online 29 December 2017}
+}
+
+@inproceedings{schlichtkrull2023averitec,
+  author    = {Schlichtkrull, Michael and Guo, Zhijiang and Vlachos, Andreas},
+  title     = {{AVeriTeC}: A Dataset for Real-world Claim Verification with Evidence from the Web},
+  booktitle = {Advances in Neural Information Processing Systems (Datasets and Benchmarks Track)},
+  editor    = {Oh, A. and Naumann, T. and Globerson, A. and Saenko, K. and Hardt, M. and Levine, S.},
+  volume    = {36},
+  publisher = {Curran Associates, Inc.},
+  year      = {2023},
+  pages     = {65128--65167},
+  doi       = {10.52202/075280-2842}
+}
+
+@inproceedings{augenstein2019multifc,
+  author    = {Augenstein, Isabelle and Lioma, Christina and Wang, Dongsheng and Chaves Lima, Lucas and Hansen, Casper and Hansen, Christian and Simonsen, Jakob Grue},
+  title     = {{MultiFC}: A Real-World Multi-Domain Dataset for Evidence-Based Fact Checking of Claims},
+  booktitle = {Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)},
+  publisher = {Association for Computational Linguistics},
+  address   = {Hong Kong, China},
+  year      = {2019},
+  month     = nov,
+  pages     = {4685--4697},
+  doi       = {10.18653/v1/D19-1475}
+}
+
+@inproceedings{nakov2021automated,
+  author    = {Nakov, Preslav and Corney, David and Hasanain, Maram and Alam, Firoj and Elsayed, Tamer and Barr{\'o}n-Cede{\~n}o, Alberto and Papotti, Paolo and Shaar, Shaden and Da San Martino, Giovanni},
+  title     = {Automated Fact-Checking for Assisting Human Fact-Checkers},
+  booktitle = {Proceedings of the Thirtieth International Joint Conference on Artificial Intelligence (IJCAI-21)},
+  publisher = {International Joint Conferences on Artificial Intelligence Organization},
+  year      = {2021},
+  month     = aug,
+  pages     = {4551--4558},
+  doi       = {10.24963/ijcai.2021/619}
+}
+
+@inproceedings{glockner2022missing,
+  author    = {Glockner, Max and Hou, Yufang and Gurevych, Iryna},
+  title     = {Missing Counter-Evidence Renders {NLP} Fact-Checking Unrealistic for Misinformation},
+  booktitle = {Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing},
+  publisher = {Association for Computational Linguistics},
+  address   = {Abu Dhabi, United Arab Emirates},
+  year      = {2022},
+  month     = dec,
+  pages     = {5916--5936},
+  doi       = {10.18653/v1/2022.emnlp-main.397}
+}
+
+@inproceedings{bozarth2020toward,
+  author    = {Bozarth, Lia and Budak, Ceren},
+  title     = {Toward a Better Performance Evaluation Framework for Fake News Classification},
+  booktitle = {Proceedings of the International AAAI Conference on Web and Social Media (ICWSM)},
+  volume    = {14},
+  year      = {2020},
+  month     = may,
+  pages     = {60--71},
+  doi       = {10.1609/icwsm.v14i1.7279}
+}
+
+@inproceedings{silva2021embracing,
+  author    = {Silva, Amila and Luo, Ling and Karunasekera, Shanika and Leckie, Christopher},
+  title     = {Embracing Domain Differences in Fake News: Cross-domain Fake News Detection using Multi-modal Data},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {35},
+  number    = {1},
+  year      = {2021},
+  month     = may,
+  pages     = {557--565},
+  doi       = {10.1609/aaai.v35i1.16134}
+}
+
+% =====================================================================
+% PART A: phishing and email authentication
+% =====================================================================
+
+@techreport{rfc7208,
+  author      = {Kitterman, S.},
+  title       = {Sender Policy Framework ({SPF}) for Authorizing Use of Domains in Email, Version 1},
+  type        = {RFC},
+  number      = {7208},
+  institution = {RFC Editor},
+  year        = {2014},
+  month       = apr,
+  doi         = {10.17487/RFC7208},
+  url         = {https://www.rfc-editor.org/info/rfc7208}
+}
+
+@techreport{rfc6376,
+  author      = {Crocker, D. and Hansen, T. and Kucherawy, M.},
+  title       = {{DomainKeys} Identified Mail ({DKIM}) Signatures},
+  type        = {RFC},
+  number      = {6376},
+  institution = {RFC Editor},
+  year        = {2011},
+  month       = sep,
+  doi         = {10.17487/RFC6376},
+  url         = {https://www.rfc-editor.org/info/rfc6376},
+  note        = {STD 76. Crocker, Hansen and Kucherawy are editors}
+}
+
+@techreport{rfc7489,
+  author      = {Kucherawy, M. and Zwicky, E.},
+  title       = {Domain-based Message Authentication, Reporting, and Conformance ({DMARC})},
+  type        = {RFC},
+  number      = {7489},
+  institution = {RFC Editor},
+  year        = {2015},
+  month       = mar,
+  doi         = {10.17487/RFC7489},
+  url         = {https://www.rfc-editor.org/info/rfc7489},
+  note        = {Kucherawy and Zwicky are editors. Informational; obsoleted by RFC 9989, RFC 9990 and RFC 9991}
+}
+
+@techreport{rfc9989,
+  author      = {Herr, T. and Levine, J.},
+  title       = {Domain-Based Message Authentication, Reporting, and Conformance ({DMARC})},
+  type        = {RFC},
+  number      = {9989},
+  institution = {RFC Editor},
+  year        = {2026},
+  month       = may,
+  doi         = {10.17487/RFC9989},
+  url         = {https://www.rfc-editor.org/info/rfc9989},
+  note        = {Herr and Levine are editors. Proposed Standard; obsoletes RFC 7489 and RFC 9091}
+}
+
+@article{gabrilovich2002homograph,
+  author    = {Gabrilovich, Evgeniy and Gontmakher, Alex},
+  title     = {The Homograph Attack},
+  journal   = {Communications of the ACM},
+  volume    = {45},
+  number    = {2},
+  pages     = {128},
+  year      = {2002},
+  month     = feb,
+  doi       = {10.1145/503124.503156}
+}
+
+@article{khonji2013phishing,
+  author    = {Khonji, Mahmoud and Iraqi, Youssef and Jones, Andrew},
+  title     = {Phishing Detection: A Literature Survey},
+  journal   = {IEEE Communications Surveys \& Tutorials},
+  volume    = {15},
+  number    = {4},
+  pages     = {2091--2121},
+  year      = {2013},
+  doi       = {10.1109/SURV.2013.032213.00009}
+}
+
+@article{das2020sok,
+  author    = {Das, Avisha and Baki, Shahryar and El Aassal, Ayman and Verma, Rakesh and Dunbar, Arthur},
+  title     = {{SoK}: A Comprehensive Reexamination of Phishing Research From the Security Perspective},
+  journal   = {IEEE Communications Surveys \& Tutorials},
+  volume    = {22},
+  number    = {1},
+  pages     = {671--708},
+  year      = {2020},
+  doi       = {10.1109/COMST.2019.2957750}
+}
+
+@inproceedings{ho2019detecting,
+  author    = {Ho, Grant and Cidon, Asaf and Gavish, Lior and Schweighauser, Marco and Paxson, Vern and Savage, Stefan and Voelker, Geoffrey M. and Wagner, David},
+  title     = {Detecting and Characterizing Lateral Phishing at Scale},
+  booktitle = {28th USENIX Security Symposium (USENIX Security 19)},
+  publisher = {USENIX Association},
+  address   = {Santa Clara, CA},
+  year      = {2019},
+  month     = aug,
+  pages     = {1273--1290},
+  isbn      = {978-1-939133-06-9},
+  url       = {https://www.usenix.org/conference/usenixsecurity19/presentation/ho}
+}
+
+@inproceedings{hu2018endtoend,
+  author    = {Hu, Hang and Wang, Gang},
+  title     = {End-to-End Measurements of Email Spoofing Attacks},
+  booktitle = {27th USENIX Security Symposium (USENIX Security 18)},
+  publisher = {USENIX Association},
+  address   = {Baltimore, MD},
+  year      = {2018},
+  month     = aug,
+  pages     = {1095--1112},
+  isbn      = {978-1-939133-04-5},
+  url       = {https://www.usenix.org/conference/usenixsecurity18/presentation/hu}
+}
+
+% =====================================================================
+% PART A: threat-intelligence feeds
+% =====================================================================
+
+@inproceedings{li2019reading,
+  author    = {Li, Vector Guo and Dunn, Matthew and Pearce, Paul and McCoy, Damon and Voelker, Geoffrey M. and Savage, Stefan},
+  title     = {Reading the Tea leaves: A Comparative Analysis of Threat Intelligence},
+  booktitle = {28th USENIX Security Symposium (USENIX Security 19)},
+  publisher = {USENIX Association},
+  address   = {Santa Clara, CA},
+  year      = {2019},
+  month     = aug,
+  pages     = {851--867},
+  isbn      = {978-1-939133-06-9},
+  url       = {https://www.usenix.org/conference/usenixsecurity19/presentation/li}
+}
+
+@inproceedings{bouwman2020different,
+  author    = {Bouwman, Xander and Griffioen, Harm and Egbers, Jelle and Doerr, Christian and Klievink, Bram and van Eeten, Michel},
+  title     = {A Different Cup of {TI}? The Added Value of Commercial Threat Intelligence},
+  booktitle = {29th USENIX Security Symposium (USENIX Security 20)},
+  publisher = {USENIX Association},
+  year      = {2020},
+  month     = aug,
+  pages     = {433--450},
+  isbn      = {978-1-939133-17-5},
+  url       = {https://www.usenix.org/conference/usenixsecurity20/presentation/bouwman}
+}
+
+@misc{abusech_feodo,
+  author       = {{abuse.ch}},
+  title        = {Feodo Tracker},
+  howpublished = {\url{https://feodotracker.abuse.ch/}},
+  note         = {Accessed 7 December 2026. The project FAQ states that the datasets are currently empty following law-enforcement takedowns}
+}
+
+@misc{spamhaus_drop,
+  author       = {{The Spamhaus Project}},
+  title        = {Don't Route Or Peer Lists ({DROP})},
+  howpublished = {\url{https://www.spamhaus.org/blocklists/do-not-route-or-peer/}},
+  note         = {Accessed 7 December 2026}
+}
+
+@misc{torproject_exitlist,
+  author       = {{The Tor Project}},
+  title        = {Tor Bulk Exit List},
+  howpublished = {\url{https://check.torproject.org/torbulkexitlist}},
+  note         = {Accessed 7 December 2026. Archived exit lists: \url{https://metrics.torproject.org/collector.html}}
+}
+
+% =====================================================================
+% GAP SEARCH 3.1: NIDS generalisation
+% =====================================================================
+
+@article{dhooge2020interdataset,
+  author    = {D'hooge, Laurens and Wauters, Tim and Volckaert, Bruno and De Turck, Filip},
+  title     = {Inter-dataset Generalization Strength of Supervised Machine Learning Methods for Intrusion Detection},
+  journal   = {Journal of Information Security and Applications},
+  volume    = {54},
+  pages     = {102564},
+  year      = {2020},
+  month     = oct,
+  doi       = {10.1016/j.jisa.2020.102564}
+}
+
+@article{apruzzese2022crossevaluation,
+  author    = {Apruzzese, Giovanni and Pajola, Luca and Conti, Mauro},
+  title     = {The Cross-Evaluation of Machine Learning-Based Network Intrusion Detection Systems},
+  journal   = {IEEE Transactions on Network and Service Management},
+  volume    = {19},
+  number    = {4},
+  pages     = {5152--5169},
+  year      = {2022},
+  month     = dec,
+  doi       = {10.1109/TNSM.2022.3157344}
+}
+
+@article{verkerken2022towards,
+  author    = {Verkerken, Miel and D'hooge, Laurens and Wauters, Tim and Volckaert, Bruno and De Turck, Filip},
+  title     = {Towards Model Generalization for Intrusion Detection: Unsupervised Machine Learning Techniques},
+  journal   = {Journal of Network and Systems Management},
+  volume    = {30},
+  number    = {1},
+  pages     = {12},
+  year      = {2022},
+  month     = jan,
+  doi       = {10.1007/s10922-021-09615-7},
+  note      = {Article 12; published online 17 October 2021}
+}
+
+@article{catillo2022transferability,
+  author    = {Catillo, Marta and Del Vecchio, Andrea and Pecchia, Antonio and Villano, Umberto},
+  title     = {Transferability of Machine Learning Models Learned from Public Intrusion Detection Datasets: the {CICIDS2017} Case Study},
+  journal   = {Software Quality Journal},
+  volume    = {30},
+  number    = {4},
+  pages     = {955--981},
+  year      = {2022},
+  month     = dec,
+  doi       = {10.1007/s11219-022-09587-0}
+}
+
+@article{layeghy2023explainable,
+  author    = {Layeghy, Siamak and Portmann, Marius},
+  title     = {Explainable Cross-domain Evaluation of {ML}-based Network Intrusion Detection Systems},
+  journal   = {Computers and Electrical Engineering},
+  volume    = {108},
+  pages     = {108692},
+  year      = {2023},
+  month     = may,
+  doi       = {10.1016/j.compeleceng.2023.108692}
+}
+
+@article{cantone2024crossdataset,
+  author    = {Cantone, Marco and Marrocco, Claudio and Bria, Alessandro},
+  title     = {Machine Learning in Network Intrusion Detection: A Cross-Dataset Generalization Study},
+  journal   = {IEEE Access},
+  volume    = {12},
+  pages     = {144489--144508},
+  year      = {2024},
+  doi       = {10.1109/ACCESS.2024.3472907}
+}
+
+@inproceedings{alriyami2018reevaluation,
+  author    = {Al-Riyami, Said and Coenen, Frans and Lisitsa, Alexei},
+  title     = {A Re-evaluation of Intrusion Detection Accuracy: Alternative Evaluation Strategy},
+  booktitle = {Proceedings of the 2018 ACM SIGSAC Conference on Computer and Communications Security (CCS '18)},
+  publisher = {ACM},
+  year      = {2018},
+  month     = oct,
+  pages     = {2195--2197},
+  doi       = {10.1145/3243734.3278490}
+}
+
+@inproceedings{alriyami2022crossdatasets,
+  author    = {Al-Riyami, Said and Lisitsa, Alexei and Coenen, Frans},
+  title     = {Cross-Datasets Evaluation of Machine Learning Models for Intrusion Detection Systems},
+  booktitle = {Proceedings of Sixth International Congress on Information and Communication Technology},
+  editor    = {Yang, Xin-She and Sherratt, Simon and Dey, Nilanjan and Joshi, Amit},
+  series    = {Lecture Notes in Networks and Systems},
+  volume    = {217},
+  publisher = {Springer},
+  address   = {Singapore},
+  year      = {2022},
+  pages     = {815--828},
+  doi       = {10.1007/978-981-16-2102-4_73}
+}
+
+@inproceedings{kus2022false,
+  author    = {Kus, Dominik and Wagner, Eric and Pennekamp, Jan and Wolsing, Konrad and Fink, Ina Berenice and Dahlmanns, Markus and Wehrle, Klaus and Henze, Martin},
+  title     = {A False Sense of Security? Revisiting the State of Machine Learning-Based Industrial Intrusion Detection},
+  booktitle = {Proceedings of the 8th ACM on Cyber-Physical System Security Workshop (CPSS '22)},
+  publisher = {ACM},
+  year      = {2022},
+  month     = may,
+  pages     = {73--84},
+  doi       = {10.1145/3494107.3522773}
+}
+
+@article{zoppi2023which,
+  author    = {Zoppi, Tommaso and Ceccarelli, Andrea and Puccetti, Tommaso and Bondavalli, Andrea},
+  title     = {Which Algorithm Can Detect Unknown Attacks? Comparison of Supervised, Unsupervised and Meta-learning Algorithms for Intrusion Detection},
+  journal   = {Computers \& Security},
+  volume    = {127},
+  pages     = {103107},
+  year      = {2023},
+  month     = apr,
+  doi       = {10.1016/j.cose.2023.103107}
+}
+
+@inproceedings{andresini2021insomnia,
+  author    = {Andresini, Giuseppina and Pendlebury, Feargus and Pierazzi, Fabio and Loglisci, Corrado and Appice, Annalisa and Cavallaro, Lorenzo},
+  title     = {{INSOMNIA}: Towards Concept-Drift Robustness in Network Intrusion Detection},
+  booktitle = {Proceedings of the 14th ACM Workshop on Artificial Intelligence and Security (AISec '21)},
+  publisher = {ACM},
+  year      = {2021},
+  month     = nov,
+  pages     = {111--122},
+  doi       = {10.1145/3474369.3486864}
+}
+
+@misc{zaro2026adversarial,
+  author        = {Zaro, Abdulhamid},
+  title         = {Adversarial Robustness Is Not Zero-Day Generalization: A Controlled Evaluation of Flow-Based Intrusion Detectors on Corrected {CIC-IDS2017}},
+  year          = {2026},
+  month         = oct,
+  eprint        = {2611.00713},
+  archiveprefix = {arXiv},
+  note          = {Preprint, not peer reviewed}
+}
+
+@misc{moczkodan2026transformers,
+  author        = {Moczkodan, Zach and Ragab, Hany},
+  title         = {Do Transformers Actually Help Intrusion Detection? A Temporal Sequence Evaluation on {CIC-IDS2017}},
+  year          = {2026},
+  month         = jun,
+  eprint        = {2606.11098},
+  archiveprefix = {arXiv},
+  note          = {Preprint, not peer reviewed}
+}
+
+@inproceedings{schraven2026mawiflow,
+  author    = {Schraven, Joshua and Windmann, Alexander and Niggemann, Oliver},
+  title     = {{MAWIFlow} Benchmark: Realistic Flow-Based Evaluation for Network Intrusion Detection},
+  booktitle = {Proceedings of the 12th International Conference on Information Systems Security and Privacy (ICISSP)},
+  publisher = {SciTePress},
+  year      = {2026},
+  pages     = {549--556},
+  doi       = {10.5220/0014463900004061}
+}
+
+@inproceedings{corsini2021evaluation,
+  author    = {Corsini, Andrea and Yang, Shanchieh Jay and Apruzzese, Giovanni},
+  title     = {On the Evaluation of Sequential Machine Learning for Network Intrusion Detection},
+  booktitle = {Proceedings of the 16th International Conference on Availability, Reliability and Security (ARES 2021)},
+  publisher = {ACM},
+  year      = {2021},
+  month     = aug,
+  pages     = {1--10},
+  doi       = {10.1145/3465481.3470065}
+}
+
+@inproceedings{rosay2022network,
+  author    = {Rosay, Arnaud and Cheval, Elo{\"i}se and Carlier, Florent and Leroux, Pascal},
+  title     = {Network Intrusion Detection: A Comprehensive Analysis of {CIC-IDS2017}},
+  booktitle = {Proceedings of the 8th International Conference on Information Systems Security and Privacy (ICISSP)},
+  publisher = {SciTePress},
+  year      = {2022},
+  pages     = {25--36},
+  doi       = {10.5220/0010774000003120}
+}
+
+@article{pekar2024evaluating,
+  author    = {Pekar, Adrian and Jozsa, Richard},
+  title     = {Evaluating {ML}-based Anomaly Detection Across Datasets of Varied Integrity: A Case Study},
+  journal   = {Computer Networks},
+  volume    = {251},
+  pages     = {110617},
+  year      = {2024},
+  month     = sep,
+  doi       = {10.1016/j.comnet.2024.110617}
+}
+
+@article{goldschmidt2025network,
+  author    = {Goldschmidt, Patrik and Chud{\'a}, Daniela},
+  title     = {Network Intrusion Datasets: A Survey, Limitations, and Recommendations},
+  journal   = {Computers \& Security},
+  volume    = {156},
+  pages     = {104510},
+  year      = {2025},
+  month     = sep,
+  doi       = {10.1016/j.cose.2025.104510}
+}
+
+@misc{hossain2026assessing,
+  author        = {Hossain, Md Zakir and Khan, Md Ayshik Rahman and Islam, Md Rafiqul and Islam, Syed Mohammed Shamsul and Gedeon, Tom},
+  title         = {Assessing Generalisation Capability of Machine Learning Models for Intrusion Detection},
+  year          = {2026},
+  month         = may,
+  eprint        = {2605.04407},
+  archiveprefix = {arXiv},
+  note          = {Preprint, not peer reviewed}
+}
+
+% =====================================================================
+% GAP SEARCH 3.2: reporting guidance, drift, rejection
+% =====================================================================
+
+@article{arp2024pitfalls,
+  author    = {Arp, Daniel and Quiring, Erwin and Pendlebury, Feargus and Warnecke, Alexander and Pierazzi, Fabio and Wressnegger, Christian and Cavallaro, Lorenzo and Rieck, Konrad},
+  title     = {Pitfalls in Machine Learning for Computer Security},
+  journal   = {Communications of the ACM},
+  volume    = {67},
+  number    = {11},
+  pages     = {104--112},
+  year      = {2024},
+  month     = nov,
+  doi       = {10.1145/3643456}
+}
+
+@misc{kan2024tesseract,
+  author        = {Kan, Zeliang and McFadden, Shae and Arp, Daniel and Pendlebury, Feargus and Jordaney, Roberto and Kinder, Johannes and Pierazzi, Fabio and Cavallaro, Lorenzo},
+  title         = {{TESSERACT}: Eliminating Experimental Bias in Malware Classification across Space and Time (Extended Version)},
+  year          = {2024},
+  month         = feb,
+  eprint        = {2402.01359},
+  archiveprefix = {arXiv},
+  note          = {Preprint}
+}
+
+@inproceedings{mitchell2019model,
+  author    = {Mitchell, Margaret and Wu, Simone and Zaldivar, Andrew and Barnes, Parker and Vasserman, Lucy and Hutchinson, Ben and Spitzer, Elena and Raji, Inioluwa Deborah and Gebru, Timnit},
+  title     = {Model Cards for Model Reporting},
+  booktitle = {Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT* '19)},
+  publisher = {ACM},
+  year      = {2019},
+  month     = jan,
+  pages     = {220--229},
+  doi       = {10.1145/3287560.3287596}
+}
+
+@article{kapoor2023leakage,
+  author    = {Kapoor, Sayash and Narayanan, Arvind},
+  title     = {Leakage and the Reproducibility Crisis in Machine-Learning-Based Science},
+  journal   = {Patterns},
+  volume    = {4},
+  number    = {9},
+  pages     = {100804},
+  year      = {2023},
+  month     = sep,
+  doi       = {10.1016/j.patter.2023.100804}
+}
+
+@article{kapoor2024reforms,
+  author    = {Kapoor, Sayash and Cantrell, Emily M. and Peng, Kenny and Pham, Thanh Hien and Bail, Christopher A. and Gundersen, Odd Erik and Hofman, Jake M. and Hullman, Jessica and Lones, Michael A. and Malik, Momin M. and Nanayakkara, Priyanka and Poldrack, Russell A. and Raji, Inioluwa Deborah and Roberts, Michael and Salganik, Matthew J. and Serra-Garcia, Marta and Stewart, Brandon M. and Vandewiele, Gilles and Narayanan, Arvind},
+  title     = {{REFORMS}: Consensus-based Recommendations for Machine-learning-based Science},
+  journal   = {Science Advances},
+  volume    = {10},
+  number    = {18},
+  pages     = {eadk3452},
+  year      = {2024},
+  month     = may,
+  doi       = {10.1126/sciadv.adk3452}
+}
+
+@inproceedings{barbero2022transcending,
+  author    = {Barbero, Federico and Pendlebury, Feargus and Pierazzi, Fabio and Cavallaro, Lorenzo},
+  title     = {Transcending {TRANSCEND}: Revisiting Malware Classification in the Presence of Concept Drift},
+  booktitle = {2022 IEEE Symposium on Security and Privacy (SP)},
+  publisher = {IEEE},
+  year      = {2022},
+  month     = may,
+  pages     = {805--823},
+  doi       = {10.1109/SP46214.2022.9833659}
+}
+
+@inproceedings{jordaney2017transcend,
+  author    = {Jordaney, Roberto and Sharad, Kumar and Dash, Santanu K. and Wang, Zhi and Papini, Davide and Nouretdinov, Ilia and Cavallaro, Lorenzo},
+  title     = {Transcend: Detecting Concept Drift in Malware Classification Models},
+  booktitle = {26th USENIX Security Symposium (USENIX Security 17)},
+  publisher = {USENIX Association},
+  address   = {Vancouver, BC},
+  year      = {2017},
+  month     = aug,
+  pages     = {625--642},
+  isbn      = {978-1-931971-40-9},
+  url       = {https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/jordaney}
+}
+
+@inproceedings{yang2021cade,
+  author    = {Yang, Limin and Guo, Wenbo and Hao, Qingying and Ciptadi, Arridhana and Ahmadzadeh, Ali and Xing, Xinyu and Wang, Gang},
+  title     = {{CADE}: Detecting and Explaining Concept Drift Samples for Security Applications},
+  booktitle = {30th USENIX Security Symposium (USENIX Security 21)},
+  publisher = {USENIX Association},
+  year      = {2021},
+  month     = aug,
+  pages     = {2327--2344},
+  isbn      = {978-1-939133-24-3},
+  url       = {https://www.usenix.org/conference/usenixsecurity21/presentation/yang-limin}
+}
+
+@inproceedings{chen2023continuous,
+  author    = {Chen, Yizheng and Ding, Zhoujie and Wagner, David},
+  title     = {Continuous Learning for {Android} Malware Detection},
+  booktitle = {32nd USENIX Security Symposium (USENIX Security 23)},
+  publisher = {USENIX Association},
+  address   = {Anaheim, CA},
+  year      = {2023},
+  month     = aug,
+  pages     = {1127--1144},
+  isbn      = {978-1-939133-37-3},
+  url       = {https://www.usenix.org/conference/usenixsecurity23/presentation/chen-yizheng}
+}
+
+@inproceedings{dambra2023decoding,
+  author    = {Dambra, Savino and Han, Yufei and Aonzo, Simone and Kotzias, Platon and Vitale, Antonino and Caballero, Juan and Balzarotti, Davide and Bilge, Leyla},
+  title     = {Decoding the Secrets of Machine Learning in Malware Classification: A Deep Dive into Datasets, Feature Extraction, and Model Performance},
+  booktitle = {Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security (CCS '23)},
+  publisher = {ACM},
+  year      = {2023},
+  month     = nov,
+  pages     = {60--74},
+  doi       = {10.1145/3576915.3616589}
+}
+
+@article{ceschin2024machine,
+  author    = {Ceschin, Fabr{\'i}cio and Botacin, Marcus and Bifet, Albert and Pfahringer, Bernhard and Oliveira, Luiz S. and Gomes, Heitor Murilo and Gr{\'e}gio, Andr{\'e}},
+  title     = {Machine Learning (In) Security: A Stream of Problems},
+  journal   = {Digital Threats: Research and Practice},
+  volume    = {5},
+  number    = {1},
+  pages     = {1--32},
+  year      = {2024},
+  month     = mar,
+  doi       = {10.1145/3617897}
+}
+
+@inproceedings{alahmadi2022falsepositives,
+  author    = {Alahmadi, Bushra A. and Axon, Louise and Martinovic, Ivan},
+  title     = {99\% False Positives: A Qualitative Study of {SOC} Analysts' Perspectives on Security Alarms},
+  booktitle = {31st USENIX Security Symposium (USENIX Security 22)},
+  publisher = {USENIX Association},
+  address   = {Boston, MA},
+  year      = {2022},
+  month     = aug,
+  pages     = {2783--2800},
+  isbn      = {978-1-939133-31-1},
+  url       = {https://www.usenix.org/conference/usenixsecurity22/presentation/alahmadi}
+}
+
+% =====================================================================
+% GAP SEARCH 3.3: fact-checking in realistic conditions
+% =====================================================================
+
+@inproceedings{chen2024complex,
+  author    = {Chen, Jifan and Kim, Grace and Sriram, Aniruddh and Durrett, Greg and Choi, Eunsol},
+  title     = {Complex Claim Verification with Evidence Retrieved in the Wild},
+  booktitle = {Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)},
+  publisher = {Association for Computational Linguistics},
+  year      = {2024},
+  pages     = {3569--3587},
+  doi       = {10.18653/v1/2024.naacl-long.196}
+}
+
+@inproceedings{schlichtkrull2024averitec,
+  author    = {Schlichtkrull, Michael and Chen, Yulong and Whitehouse, Chenxi and Deng, Zhenyun and Akhtar, Mubashara and Aly, Rami and Guo, Zhijiang and Christodoulopoulos, Christos and Cocarascu, Oana and Mittal, Arpit and Thorne, James and Vlachos, Andreas},
+  title     = {The Automated Verification of Textual Claims ({AVeriTeC}) Shared Task},
+  booktitle = {Proceedings of the Seventh Fact Extraction and VERification Workshop (FEVER)},
+  publisher = {Association for Computational Linguistics},
+  year      = {2024},
+  month     = nov,
+  pages     = {1--26},
+  doi       = {10.18653/v1/2024.fever-1.1}
+}
+
+@article{atanasova2022fact,
+  author    = {Atanasova, Pepa and Simonsen, Jakob Grue and Lioma, Christina and Augenstein, Isabelle},
+  title     = {Fact Checking with Insufficient Evidence},
+  journal   = {Transactions of the Association for Computational Linguistics},
+  volume    = {10},
+  pages     = {746--763},
+  year      = {2022},
+  doi       = {10.1162/tacl_a_00486}
+}
+
+@article{quelle2024perils,
+  author    = {Quelle, Dorian and Bovet, Alexandre},
+  title     = {The Perils and Promises of Fact-checking with Large Language Models},
+  journal   = {Frontiers in Artificial Intelligence},
+  volume    = {7},
+  pages     = {1341697},
+  year      = {2024},
+  month     = feb,
+  doi       = {10.3389/frai.2024.1341697}
+}
+
+@inproceedings{ge2025resolving,
+  author    = {Ge, Ziyu and Wu, Yuhao and Chin, Daniel Wai Kit and Lee, Roy Ka-Wei and Cao, Rui},
+  title     = {Resolving Conflicting Evidence in Automated Fact-Checking: A Study on Retrieval-Augmented {LLMs}},
+  booktitle = {Proceedings of the Thirty-Fourth International Joint Conference on Artificial Intelligence (IJCAI-25)},
+  publisher = {International Joint Conferences on Artificial Intelligence Organization},
+  year      = {2025},
+  pages     = {9656--9664},
+  doi       = {10.24963/ijcai.2025/1073}
+}
+
+@inproceedings{schlichtkrull2024generating,
+  author    = {Schlichtkrull, Michael Sejr},
+  title     = {Generating Media Background Checks for Automated Source Critical Reasoning},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2024},
+  publisher = {Association for Computational Linguistics},
+  year      = {2024},
+  pages     = {4927--4947},
+  doi       = {10.18653/v1/2024.findings-emnlp.283}
+}
+
+@inproceedings{schlichtkrull2023intended,
+  author    = {Schlichtkrull, Michael and Ousidhoum, Nedjma and Vlachos, Andreas},
+  title     = {The Intended Uses of Automated Fact-Checking Artefacts: Why, How and Who},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2023},
+  publisher = {Association for Computational Linguistics},
+  year      = {2023},
+  pages     = {8618--8642},
+  doi       = {10.18653/v1/2023.findings-emnlp.577}
+}
+
+@inproceedings{deng2026evaluating,
+  author    = {Deng, Xingyu and Cao, Mingzi and Aletras, Nikolaos and Wang, Xi and Stevenson, Mark},
+  title     = {Evaluating and Improving Evidence-Grounded Fact-Checking in {LLMs} via Multi-Round Evidence Ablation},
+  booktitle = {Proceedings of the 35th ACM International Conference on Information and Knowledge Management (CIKM)},
+  publisher = {ACM},
+  year      = {2026},
+  month     = nov,
+  pages     = {967--978},
+  doi       = {10.1145/3799682.3841076}
+}
+
+@misc{wulu2026hindsight,
+  author        = {Wu Lu, Kuan-Hua and Setiawan, Yohanes Andre},
+  title         = {No Hindsight for {LLM} Fact-Checkers: Measuring Leakage Channels in Misinformation Detection},
+  year          = {2026},
+  month         = oct,
+  eprint        = {2610.04888},
+  archiveprefix = {arXiv},
+  note          = {Preprint, not peer reviewed. Author name order as listed by arXiv: Kuan-Hua Wu Lu; Yohanes Andre Setiawan}
+}
+
+@misc{narayanan2026experimental,
+  author        = {{Lakshmi Narayanan P} and {Narenkarthik K} and {Naren Kumar C}},
+  title         = {An Experimental Study of Hybrid Retrieval, {NLI} and Open-source {LLMs} for Scientific Claim Verification},
+  year          = {2026},
+  month         = nov,
+  eprint        = {2611.03093},
+  archiveprefix = {arXiv},
+  note          = {Preprint, not peer reviewed. Author names as listed by arXiv}
+}
+
+@article{deverna2024factchecking,
+  author    = {DeVerna, Matthew R. and Yan, Harry Yaojun and Yang, Kai-Cheng and Menczer, Filippo},
+  title     = {Fact-checking Information from Large Language Models Can Decrease Headline Discernment},
+  journal   = {Proceedings of the National Academy of Sciences},
+  volume    = {121},
+  number    = {50},
+  pages     = {e2322823121},
+  year      = {2024},
+  month     = dec,
+  doi       = {10.1073/pnas.2322823121}
+}
+
+@inproceedings{baly2018predicting,
+  author    = {Baly, Ramy and Karadzhov, Georgi and Alexandrov, Dimitar and Glass, James and Nakov, Preslav},
+  title     = {Predicting Factuality of Reporting and Bias of News Media Sources},
+  booktitle = {Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing},
+  publisher = {Association for Computational Linguistics},
+  year      = {2018},
+  pages     = {3528--3539},
+  doi       = {10.18653/v1/D18-1389}
+}
+
+@inproceedings{popat2018declare,
+  author    = {Popat, Kashyap and Mukherjee, Subhabrata and Yates, Andrew and Weikum, Gerhard},
+  title     = {{DeClarE}: Debunking Fake News and False Claims using Evidence-Aware Deep Learning},
+  booktitle = {Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing},
+  publisher = {Association for Computational Linguistics},
+  year      = {2018},
+  pages     = {22--32},
+  doi       = {10.18653/v1/D18-1003}
+}
+
+@inproceedings{thakur2021beir,
+  author    = {Thakur, Nandan and Reimers, Nils and R{\"u}ckl{\'e}, Andreas and Srivastava, Abhishek and Gurevych, Iryna},
+  title     = {{BEIR}: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models},
+  booktitle = {Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks},
+  volume    = {1},
+  year      = {2021},
+  url       = {https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/65b9eea6e1cc6bb9f0cd2a47751a186f-Abstract-round2.html}
+}
+
+@inproceedings{kamath2020selective,
+  author    = {Kamath, Amita and Jia, Robin and Liang, Percy},
+  title     = {Selective Question Answering under Domain Shift},
+  booktitle = {Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics},
+  publisher = {Association for Computational Linguistics},
+  year      = {2020},
+  month     = jul,
+  pages     = {5684--5696},
+  doi       = {10.18653/v1/2020.acl-main.503}
+}
+
+@article{glockner2024ambifc,
+  author    = {Glockner, Max and Stali{\=u}nait{\.e}, Ieva and Thorne, James and Vallejo, Gisela and Vlachos, Andreas and Gurevych, Iryna},
+  title     = {{AmbiFC}: Fact-Checking Ambiguous Claims with Evidence},
+  journal   = {Transactions of the Association for Computational Linguistics},
+  volume    = {12},
+  pages     = {1--18},
+  year      = {2024},
+  doi       = {10.1162/tacl_a_00629}
+}
+
+@inproceedings{hanselowski2019richly,
+  author    = {Hanselowski, Andreas and Stab, Christian and Schulz, Claudia and Li, Zile and Gurevych, Iryna},
+  title     = {A Richly Annotated Corpus for Different Tasks in Automated Fact-Checking},
+  booktitle = {Proceedings of the 23rd Conference on Computational Natural Language Learning (CoNLL)},
+  publisher = {Association for Computational Linguistics},
+  year      = {2019},
+  pages     = {493--503},
+  doi       = {10.18653/v1/K19-1046}
+}
+
+@article{lin2023high,
+  author    = {Lin, Hause and Lasser, Jana and Lewandowsky, Stephan and Cole, Rocky and Gully, Andrew and Rand, David G. and Pennycook, Gordon},
+  title     = {High Level of Correspondence across Different News Domain Quality Rating Sets},
+  journal   = {PNAS Nexus},
+  volume    = {2},
+  number    = {9},
+  pages     = {pgad286},
+  year      = {2023},
+  month     = sep,
+  doi       = {10.1093/pnasnexus/pgad286}
+}
+
+@inproceedings{yang2025accuracy,
+  author    = {Yang, Kai-Cheng and Menczer, Filippo},
+  title     = {Accuracy and Political Bias of News Source Credibility Ratings by Large Language Models},
+  booktitle = {Proceedings of the 17th ACM Web Science Conference 2025},
+  publisher = {ACM},
+  year      = {2025},
+  month     = may,
+  pages     = {127--137},
+  doi       = {10.1145/3717867.3717903}
+}
+
+@inproceedings{warren2025show,
+  author    = {Warren, Greta and Shklovski, Irina and Augenstein, Isabelle},
+  title     = {Show Me the Work: Fact-Checkers' Requirements for Explainable Automated Fact-Checking},
+  booktitle = {Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems},
+  publisher = {ACM},
+  year      = {2025},
+  month     = apr,
+  pages     = {1--21},
+  doi       = {10.1145/3706598.3713277}
+}
+
+@article{das2023state,
+  author    = {Das, Anubrata and Liu, Houjiang and Kovatchev, Venelin and Lease, Matthew},
+  title     = {The State of Human-centered {NLP} Technology for Fact-checking},
+  journal   = {Information Processing \& Management},
+  volume    = {60},
+  number    = {2},
+  pages     = {103219},
+  year      = {2023},
+  month     = mar,
+  doi       = {10.1016/j.ipm.2022.103219}
+}
+
+@article{augenstein2024factuality,
+  author    = {Augenstein, Isabelle and Baldwin, Timothy and Cha, Meeyoung and Chakraborty, Tanmoy and Ciampaglia, Giovanni Luca and Corney, David and DiResta, Renee and Ferrara, Emilio and Hale, Scott and Halevy, Alon and Hovy, Eduard and Ji, Heng and Menczer, Filippo and Miguez, Ruben and Nakov, Preslav and Scheufele, Dietram and Sharma, Shivam and Zagni, Giovanni},
+  title     = {Factuality Challenges in the Era of Large Language Models and Opportunities for Fact-checking},
+  journal   = {Nature Machine Intelligence},
+  volume    = {6},
+  number    = {8},
+  pages     = {852--863},
+  year      = {2024},
+  month     = aug,
+  doi       = {10.1038/s42256-024-00881-z}
+}
+
+@inproceedings{thorne2018automated,
+  author    = {Thorne, James and Vlachos, Andreas},
+  title     = {Automated Fact Checking: Task Formulations, Methods and Future Directions},
+  booktitle = {Proceedings of the 27th International Conference on Computational Linguistics},
+  year      = {2018},
+  month     = aug,
+  pages     = {3346--3359},
+  url       = {https://aclanthology.org/C18-1283/}
+}
+
+@inproceedings{zhang2023towards,
+  author    = {Zhang, Xuan and Gao, Wei},
+  title     = {Towards {LLM}-based Fact Verification on News Claims with a Hierarchical Step-by-Step Prompting Method},
+  booktitle = {Proceedings of the 13th International Joint Conference on Natural Language Processing and the 3rd Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  publisher = {Association for Computational Linguistics},
+  year      = {2023},
+  pages     = {996--1011},
+  doi       = {10.18653/v1/2023.ijcnlp-main.64}
+}
+
+@misc{vykopal2024generative,
+  author        = {Vykopal, Ivan and Pikuliak, Mat{\'u}{\v{s}} and Ostermann, Simon and {\v{S}}imko, Mari{\'a}n},
+  title         = {Generative Large Language Models in Automated Fact-Checking: A Survey},
+  year          = {2024},
+  month         = jul,
+  eprint        = {2407.02351},
+  archiveprefix = {arXiv},
+  note          = {Preprint}
+}
+
+% =====================================================================
+% GAP SEARCH 3.4: cross-domain failure of fake-news detectors
+% =====================================================================
+
+@inproceedings{hoy2022exploring,
+  author    = {Hoy, Nathaniel and Koulouri, Theodora},
+  title     = {Exploring the Generalisability of Fake News Detection Models},
+  booktitle = {2022 IEEE International Conference on Big Data (Big Data)},
+  publisher = {IEEE},
+  year      = {2022},
+  month     = dec,
+  pages     = {5731--5740},
+  doi       = {10.1109/BigData55660.2022.10020583}
+}
+
+@article{hoy2025exploration,
+  author    = {Hoy, Nathaniel and Koulouri, Theodora},
+  title     = {An Exploration of Features to Improve the Generalisability of Fake News Detection Models},
+  journal   = {Expert Systems with Applications},
+  volume    = {275},
+  pages     = {126949},
+  year      = {2025},
+  month     = may,
+  doi       = {10.1016/j.eswa.2025.126949}
+}
+
+@inproceedings{blackledge2021transforming,
+  author    = {Blackledge, Ciara and Atapour-Abarghouei, Amir},
+  title     = {Transforming Fake News: Robust Generalisable News Classification Using Transformers},
+  booktitle = {2021 IEEE International Conference on Big Data (Big Data)},
+  publisher = {IEEE},
+  year      = {2021},
+  month     = dec,
+  pages     = {3960--3968},
+  doi       = {10.1109/BigData52589.2021.9671970}
+}
+
+@inproceedings{zhou2021hidden,
+  author    = {Zhou, Xiang and Elfardy, Heba and Christodoulopoulos, Christos and Butler, Thomas and Bansal, Mohit},
+  title     = {Hidden Biases in Unreliable News Detection Datasets},
+  booktitle = {Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics: Main Volume},
+  publisher = {Association for Computational Linguistics},
+  year      = {2021},
+  pages     = {2482--2492},
+  doi       = {10.18653/v1/2021.eacl-main.211}
+}
+
+@article{janicka2019cross,
+  author    = {Janicka, Maria and Pszona, Maria and Wawer, Aleksander},
+  title     = {Cross-Domain Failures of Fake News Detection},
+  journal   = {Computaci{\'o}n y Sistemas},
+  volume    = {23},
+  number    = {3},
+  year      = {2019},
+  doi       = {10.13053/cys-23-3-3281},
+  note      = {Page range not shown on the journal landing page or in the DOI record}
+}
+
+@inproceedings{suprem2022exploring,
+  author    = {Suprem, Abhijit and Vaidya, Sanjyot and Pu, Calton},
+  title     = {Exploring Generalizability of Fine-Tuned Models for Fake News Detection},
+  booktitle = {2022 IEEE 8th International Conference on Collaboration and Internet Computing (CIC)},
+  publisher = {IEEE},
+  year      = {2022},
+  month     = dec,
+  pages     = {82--88},
+  doi       = {10.1109/CIC56439.2022.00022}
+}
+
+@article{horne2019robust,
+  author    = {Horne, Benjamin D. and N{\o}rregaard, Jeppe and Adali, Sibel},
+  title     = {Robust Fake News Detection Over Time and Attack},
+  journal   = {ACM Transactions on Intelligent Systems and Technology},
+  volume    = {11},
+  number    = {1},
+  pages     = {1--23},
+  year      = {2019},
+  month     = dec,
+  doi       = {10.1145/3363818},
+  note      = {Published online 14 December 2019; issue dated February 2020}
+}
+
+@inproceedings{perezrosas2018automatic,
+  author    = {P{\'e}rez-Rosas, Ver{\'o}nica and Kleinberg, Bennett and Lefevre, Alexandra and Mihalcea, Rada},
+  title     = {Automatic Detection of Fake News},
+  booktitle = {Proceedings of the 27th International Conference on Computational Linguistics},
+  year      = {2018},
+  month     = aug,
+  pages     = {3391--3401},
+  url       = {https://aclanthology.org/C18-1287/}
+}
+
+@inproceedings{potthast2018stylometric,
+  author    = {Potthast, Martin and Kiesel, Johannes and Reinartz, Kevin and Bevendorff, Janek and Stein, Benno},
+  title     = {A Stylometric Inquiry into Hyperpartisan and Fake News},
+  booktitle = {Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  publisher = {Association for Computational Linguistics},
+  year      = {2018},
+  pages     = {231--240},
+  doi       = {10.18653/v1/P18-1022}
+}
+
+@inproceedings{przybyla2020capturing,
+  author    = {Przybyla, Piotr},
+  title     = {Capturing the Style of Fake News},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {34},
+  number    = {01},
+  year      = {2020},
+  month     = apr,
+  pages     = {490--497},
+  doi       = {10.1609/aaai.v34i01.5386}
+}
+
+@inproceedings{castelo2019topic,
+  author    = {Castelo, Sonia and Almeida, Thais and Elghafari, Anas and Santos, A{\'e}cio and Pham, Kien and Nakamura, Eduardo and Freire, Juliana},
+  title     = {A Topic-Agnostic Approach for Identifying Fake News Pages},
+  booktitle = {Companion Proceedings of The 2019 World Wide Web Conference (WWW '19)},
+  publisher = {ACM},
+  year      = {2019},
+  month     = may,
+  pages     = {975--980},
+  doi       = {10.1145/3308560.3316739}
+}
+
+@article{kochkina2023evaluating,
+  author    = {Kochkina, Elena and Hossain, Tamanna and Logan, Robert L. and Arana-Catania, Miguel and Procter, Rob and Zubiaga, Arkaitz and Singh, Sameer and He, Yulan and Liakata, Maria},
+  title     = {Evaluating the Generalisability of Neural Rumour Verification Models},
+  journal   = {Information Processing \& Management},
+  volume    = {60},
+  number    = {1},
+  pages     = {103116},
+  year      = {2023},
+  month     = jan,
+  doi       = {10.1016/j.ipm.2022.103116}
+}
+
+@inproceedings{nan2021mdfend,
+  author    = {Nan, Qiong and Cao, Juan and Zhu, Yongchun and Wang, Yanyan and Li, Jintao},
+  title     = {{MDFEND}: Multi-domain Fake News Detection},
+  booktitle = {Proceedings of the 30th ACM International Conference on Information \& Knowledge Management (CIKM '21)},
+  publisher = {ACM},
+  year      = {2021},
+  month     = oct,
+  pages     = {3343--3347},
+  doi       = {10.1145/3459637.3482139}
+}
+
+@inproceedings{wang2017liar,
+  author    = {Wang, William Yang},
+  title     = {``Liar, Liar Pants on Fire'': A New Benchmark Dataset for Fake News Detection},
+  booktitle = {Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)},
+  publisher = {Association for Computational Linguistics},
+  year      = {2017},
+  pages     = {422--426},
+  doi       = {10.18653/v1/P17-2067}
+}
+
+% =====================================================================
+% GAP SEARCH 3.5: combined platforms
+% =====================================================================
+
+@inproceedings{singhal2023cybersecurity,
+  author    = {Singhal, Mohit and Kumarswamy, Nihal and Kinhekar, Shreyasi and Nilizadeh, Shirin},
+  title     = {Cybersecurity Misinformation Detection on Social Media: Case Studies on Phishing Reports and {Zoom}'s Threats},
+  booktitle = {Proceedings of the International AAAI Conference on Web and Social Media (ICWSM)},
+  volume    = {17},
+  year      = {2023},
+  month     = jun,
+  pages     = {796--807},
+  doi       = {10.1609/icwsm.v17i1.22189},
+  note      = {Title as in the authors' arXiv record (arXiv:2110.12296); the DOI record ends ``Zoom's Threat''}
+}
+
+@misc{nakano2026tiblender,
+  author        = {Nakano, Hiroki and Koide, Takashi and Chiba, Daiki},
+  title         = {{TIBlender}: Early-Warning Threat Intelligence from Cross-Platform Social Media Evidence},
+  year          = {2026},
+  month         = jun,
+  eprint        = {2606.04580},
+  archiveprefix = {arXiv},
+  note          = {Preprint; arXiv comment states it is accepted at ACSAC 2026}
+}
+
+@misc{sanchez2025disinfox,
+  author        = {S{\'a}nchez Gonz{\'a}lez, Felipe and Pastor-Galindo, Javier and Ruip{\'e}rez-Valiente, Jos{\'e} A.},
+  title         = {{DISINFOX}: an Open-source Threat Exchange Platform Serving Intelligence on Disinformation and Influence Operations},
+  year          = {2025},
+  month         = apr,
+  eprint        = {2504.01803},
+  archiveprefix = {arXiv},
+  note          = {Preprint, not peer reviewed}
+}
+
+@inproceedings{mirza2023tactics,
+  author    = {Mirza, Shujaat and Begum, Labeeba and Niu, Liang and Pardo, Sarah and Abouzied, Azza and Papotti, Paolo and P{\"o}pper, Christina},
+  title     = {Tactics, Threats \& Targets: Modeling Disinformation and its Mitigation},
+  booktitle = {Proceedings 2023 Network and Distributed System Security Symposium (NDSS)},
+  year      = {2023},
+  doi       = {10.14722/ndss.2023.23657}
+}
+
+@inproceedings{habib2022proactive,
+  author    = {Habib, Hussam and Musa, Maaz Bin and Zaffar, Muhammad Fareed and Nithyanand, Rishab},
+  title     = {Are Proactive Interventions for {Reddit} Communities Feasible?},
+  booktitle = {Proceedings of the International AAAI Conference on Web and Social Media (ICWSM)},
+  volume    = {16},
+  year      = {2022},
+  month     = may,
+  pages     = {264--274},
+  doi       = {10.1609/icwsm.v16i1.19290}
+}
+
+@article{hanley2025substandards,
+  author    = {Hanley, Hans W. A. and Durumeric, Zakir},
+  title     = {Sub-Standards and Mal-Practices: Misinformation's Role in Insular, Polarized, and Toxic Interactions on {Reddit}},
+  journal   = {Proceedings of the ACM on Human-Computer Interaction},
+  volume    = {9},
+  number    = {7},
+  pages     = {1--35},
+  year      = {2025},
+  month     = oct,
+  doi       = {10.1145/3757661}
+}
+
+@inproceedings{shao2016hoaxy,
+  author    = {Shao, Chengcheng and Ciampaglia, Giovanni Luca and Flammini, Alessandro and Menczer, Filippo},
+  title     = {Hoaxy: A Platform for Tracking Online Misinformation},
+  booktitle = {Proceedings of the 25th International Conference Companion on World Wide Web (WWW '16 Companion)},
+  year      = {2016},
+  pages     = {745--750},
+  doi       = {10.1145/2872518.2890098}
+}
+
+@article{alves2021processing,
+  author    = {Alves, Fernando and Bettini, Aur{\'e}lien and Ferreira, Pedro M. and Bessani, Alysson},
+  title     = {Processing Tweets for Cybersecurity Threat Awareness},
+  journal   = {Information Systems},
+  volume    = {95},
+  pages     = {101586},
+  year      = {2021},
+  month     = jan,
+  doi       = {10.1016/j.is.2020.101586}
+}
+
+@article{chandrasekharan2019crossmod,
+  author    = {Chandrasekharan, Eshwar and Gandhi, Chaitrali and Mustelier, Matthew Wortley and Gilbert, Eric},
+  title     = {Crossmod: A Cross-Community Learning-based System to Assist {Reddit} Moderators},
+  journal   = {Proceedings of the ACM on Human-Computer Interaction},
+  volume    = {3},
+  number    = {CSCW},
+  pages     = {1--30},
+  year      = {2019},
+  month     = nov,
+  doi       = {10.1145/3359276}
+}

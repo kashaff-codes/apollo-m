@@ -1,0 +1,30 @@
+[1] A. Z. Jacobs and H. Wallach, "Measurement and Fairness," in Proc. ACM Conf. on Fairness, Accountability, and Transparency (FAccT), 2021, pp. 375–385.
+[2] D. Sculley et al., "Hidden Technical Debt in Machine Learning Systems," in Advances in Neural Information Processing Systems (NeurIPS), 2015, pp. 2503–2511.
+[3] E. Breck, S. Cai, E. Nielsen, M. Salib and D. Sculley, "The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction," in Proc. IEEE Int. Conf. on Big Data, 2017, pp. 1123–1132.
+[4] B. Lim, S. Ö. Arık, N. Loeff and T. Pfister, "Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting," International Journal of Forecasting, vol. 37, no. 4, pp. 1748–1764, 2021.
+[5] M. F. Dacrema, P. Cremonesi and D. Jannach, "Are We Really Making Much Progress? A Worrying Analysis of Recent Neural Recommendation Approaches," in Proc. ACM Conf. on Recommender Systems (RecSys), 2019, pp. 101–109.
+[6] S. Makridakis, E. Spiliotis and V. Assimakopoulos, "Statistical and Machine Learning Forecasting Methods: Concerns and Ways Forward," PLOS ONE, vol. 13, no. 3, e0194889, 2018.
+[7] E. Chandrasekharan, U. Pavalanathan, A. Srinivasan, A. Glynn, J. Eisenstein and E. Gilbert, "You Can't Stay Here: The Efficacy of Reddit's 2015 Ban Examined Through Hate Speech," Proc. ACM on Human-Computer Interaction, vol. 1, no. CSCW, art. 31, 2017.
+[8] S. Kumar, W. L. Hamilton, J. Leskovec and D. Jurafsky, "Community Interaction and Conflict on the Web," in Proc. World Wide Web Conf. (WWW), 2018, pp. 933–943.
+[9] M. Cinelli, G. De Francisci Morales, A. Galeazzi, W. Quattrociocchi and M. Starnini, "The Echo Chamber Effect on Social Media," PNAS, vol. 118, no. 9, e2023301118, 2021.
+[10] S. Jhaver, I. Birman, E. Gilbert and A. Bruckman, "Human-Machine Collaboration for Content Regulation: The Case of Reddit Automoderator," ACM Trans. Computer-Human Interaction, vol. 26, no. 5, art. 31, 2019.
+[11] J. Zhang, J. Chang, C. Danescu-Niculescu-Mizil, L. Dixon, Y. Hua, D. Taraborelli and N. Thain, "Conversations Gone Awry: Detecting Early Signs of Conversational Failure," in Proc. ACL, 2018, pp. 1350–1361.
+[12] L. J. Cronbach and P. E. Meehl, "Construct Validity in Psychological Tests," Psychological Bulletin, vol. 52, no. 4, pp. 281–302, 1955.
+[13] I. D. Raji, A. Smart, R. N. White, M. Mitchell, T. Gebru, B. Hutchinson, J. Smith-Loud, D. Theron and P. Barnes, "Closing the AI Accountability Gap: Defining an End-to-End Framework for Internal Algorithmic Auditing," in Proc. FAccT, 2020, pp. 33–44.
+[14] D. Metaxa, J. S. Park, R. E. Robertson, K. Karahalios, C. Wilson, J. Hancock and C. Sandvig, "Auditing Algorithms: Understanding Algorithmic Systems from the Outside In," Foundations and Trends in Human-Computer Interaction, vol. 14, no. 4, pp. 272–344, 2021.
+[15] J. Lin, "The Neural Hype and Comparisons Against Weak Baselines," ACM SIGIR Forum, vol. 52, no. 2, pp. 40–51, 2018.
+[16] T. Davidson, D. Warmsley, M. Macy and I. Weber, "Automated Hate Speech Detection and the Problem of Offensive Language," in Proc. 11th Int. AAAI Conf. on Web and Social Media (ICWSM), 2017, pp. 512–515.
+[17] E. Wulczyn, N. Thain and L. Dixon, "Ex Machina: Personal Attacks Seen at Scale," in Proc. WWW, 2017, pp. 1391–1399.
+[18] A. M. Founta et al., "Large Scale Crowdsourcing and Characterization of Twitter Abusive Behavior," in Proc. ICWSM, 2018, pp. 491–500.
+[19] J. Devlin, M.-W. Chang, K. Lee and K. Toutanova, "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding," in Proc. NAACL-HLT, 2019, pp. 4171–4186.
+[20] Y. Liu et al., "RoBERTa: A Robustly Optimized BERT Pretraining Approach," arXiv:1907.11692, 2019.
+[21] L. Hanu and the Unitary team, "Detoxify: Toxic Comment Classification with Transformers," 2020. [Online]. Available: https://github.com/unitaryai/detoxify
+[22] K. Garimella, G. De Francisci Morales, A. Gionis and M. Mathioudakis, "Quantifying Controversy on Social Media," ACM Trans. Social Computing, vol. 1, no. 1, art. 3, 2018.
+[23] C. Danescu-Niculescu-Mizil, R. West, D. Jurafsky, J. Leskovec and C. Potts, "No Country for Old Members: User Lifecycle and Linguistic Change in Online Communities," in Proc. WWW, 2013, pp. 307–318.
+[24] M. Scheffer, J. Bascompte, W. A. Brock, V. Brovkin, S. R. Carpenter, V. Dakos, H. Held, E. H. van Nes, M. Rietkerk and G. Sugihara, "Early-warning Signals for Critical Transitions," Nature, vol. 461, pp. 53–59, 2009.
+[25] D. Salinas, V. Flunkert, J. Gasthaus and T. Januschowski, "DeepAR: Probabilistic Forecasting with Autoregressive Recurrent Networks," International Journal of Forecasting, vol. 36, no. 3, pp. 1181–1191, 2020.
+[26] B. N. Oreshkin, D. Carpov, N. Chapados and Y. Bengio, "N-BEATS: Neural Basis Expansion Analysis for Interpretable Time Series Forecasting," in Proc. ICLR, 2020.
+[27] J. MacQueen, "Some Methods for Classification and Analysis of Multivariate Observations," in Proc. 5th Berkeley Symp. on Mathematical Statistics and Probability, vol. 1, 1967, pp. 281–297.
+[28] M. Ester, H.-P. Kriegel, J. Sander and X. Xu, "A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise," in Proc. KDD, 1996, pp. 226–231.
+[29] B. Efron and R. J. Tibshirani, An Introduction to the Bootstrap. New York: Chapman & Hall, 1993.
+[30] W. L. Hamilton, R. Ying and J. Leskovec, "Inductive Representation Learning on Large Graphs," in Advances in Neural Information Processing Systems (NeurIPS), 2017, pp. 1024–1034.

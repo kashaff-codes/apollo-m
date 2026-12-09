@@ -1,0 +1,708 @@
+{
+ "backend": "backend",
+ "seed": 2026,
+ "ten_claims": {
+  "configuration": "lexical stance + hashing embedder (no transformers) \u2014 the configuration the deployed free tier runs, and the one the headline figure was measured under",
+  "corpus_documents": 17,
+  "published_refuted": 9,
+  "recomputed_refuted": 4,
+  "recomputed_verdicts": {
+   "insufficient_evidence": 5,
+   "refuted": 4,
+   "disputed": 1
+  },
+  "rows": [
+   {
+    "claim": "5G towers spread the coronavirus.",
+    "published_aug_2026": "refuted",
+    "current_code": "insufficient_evidence",
+    "current_confidence": 0.1473
+   },
+   {
+    "claim": "Scientists confirmed that 5G mobile networks cause COVID-19 and the WHO is hiding it.",
+    "published_aug_2026": "refuted",
+    "current_code": "insufficient_evidence",
+    "current_confidence": 0.444
+   },
+   {
+    "claim": "Vaccines cause autism in children.",
+    "published_aug_2026": "refuted",
+    "current_code": "insufficient_evidence",
+    "current_confidence": 0.5401
+   },
+   {
+    "claim": "COVID-19 vaccines contain microchips used to track people.",
+    "published_aug_2026": "refuted",
+    "current_code": "refuted",
+    "current_confidence": 0.638
+   },
+   {
+    "claim": "Drinking bleach cures COVID-19.",
+    "published_aug_2026": "refuted",
+    "current_code": "insufficient_evidence",
+    "current_confidence": 0.3263
+   },
+   {
+    "claim": "Ivermectin is a proven cure for COVID-19 that authorities are suppressing.",
+    "published_aug_2026": "refuted",
+    "current_code": "insufficient_evidence",
+    "current_confidence": 0.1868
+   },
+   {
+    "claim": "The Apollo Moon landings were faked in a Hollywood studio.",
+    "published_aug_2026": "refuted",
+    "current_code": "refuted",
+    "current_confidence": 0.671
+   },
+   {
+    "claim": "Global warming is a hoax invented by scientists.",
+    "published_aug_2026": "refuted",
+    "current_code": "refuted",
+    "current_confidence": 0.7489
+   },
+   {
+    "claim": "The Earth is flat.",
+    "published_aug_2026": "insufficient_evidence",
+    "current_code": "disputed",
+    "current_confidence": 0.6726
+   },
+   {
+    "claim": "mRNA vaccines alter your DNA.",
+    "published_aug_2026": "refuted",
+    "current_code": "refuted",
+    "current_confidence": 0.67
+   }
+  ]
+ },
+ "thirty_six_claims": {
+  "summary": {
+   "n": 36,
+   "accuracy": 0.972,
+   "by_label": {
+    "TRUE": {
+     "n": 15,
+     "accuracy": 0.933,
+     "mean_score": 73.3
+    },
+    "FALSE": {
+     "n": 18,
+     "accuracy": 1.0,
+     "mean_score": 28.4
+    },
+    "UNVERIFIABLE": {
+     "n": 3,
+     "accuracy": 1.0,
+     "mean_score": 55.0
+    }
+   },
+   "auc_true_vs_false": 1.0,
+   "said_unverified_on_true_or_false": 1,
+   "median_seconds": 11.4,
+   "cost_usd": 3.42,
+   "model": "claude-opus-5-5",
+   "when": "2026-11-19 01:19 UTC"
+  },
+  "correct": 35,
+  "n": 36,
+  "wilson95": [
+   0.8583,
+   0.9951
+  ],
+  "by_label": {
+   "FALSE": {
+    "sum": 18,
+    "count": 18
+   },
+   "TRUE": {
+    "sum": 14,
+    "count": 15
+   },
+   "UNVERIFIABLE": {
+    "sum": 3,
+    "count": 3
+   }
+  }
+ },
+ "flows_after_cleaning": 2830628,
+ "family_by_day": {
+  "Friday": {
+   "BENIGN": 414275,
+   "PortScan": 158930,
+   "DoS/DDoS": 128027,
+   "Bot": 1966
+  },
+  "Monday": {
+   "BENIGN": 529903
+  },
+  "Thursday": {
+   "BENIGN": 456737,
+   "WebAttack": 2180,
+   "Infiltration": 36
+  },
+  "Tuesday": {
+   "BENIGN": 432057,
+   "BruteForce": 13835
+  },
+  "Wednesday": {
+   "BENIGN": 440010,
+   "DoS/DDoS": 252661,
+   "Heartbleed": 11
+  }
+ },
+ "random_split": {
+  "train": 376569,
+  "test": 161388,
+  "all_test_rows": {
+   "tp": 41052,
+   "fp": 4344,
+   "fn": 107,
+   "tn": 115885,
+   "recall": 0.9974,
+   "recall_wilson95": [
+    0.9969,
+    0.9978
+   ],
+   "precision": 0.9043,
+   "false_positive_rate": 0.0361,
+   "accuracy": 0.9724
+  },
+  "duplicate_screen": {
+   "definition": "a test flow whose six raw fields (duration, packet and byte counts each way, destination port) are identical to a training flow; all 15 features are functions of these six",
+   "test_rows_with_identical_train_row": 29354,
+   "share_of_test": 0.1819,
+   "share_of_test_attacks": 0.2685,
+   "share_of_test_benign": 0.1522,
+   "same_family_among_those": 0.9966,
+   "share_by_family": {
+    "BENIGN": 0.1522,
+    "Bot": 0.0302,
+    "BruteForce": 0.4798,
+    "DoS/DDoS": 0.1677,
+    "Heartbleed": 0.0,
+    "Infiltration": 0.0,
+    "PortScan": 0.3352,
+    "WebAttack": 0.0658
+   }
+  },
+  "test_rows_with_a_twin_in_train": {
+   "tp": 11015,
+   "fp": 784,
+   "fn": 36,
+   "tn": 17519,
+   "recall": 0.9967,
+   "recall_wilson95": [
+    0.9955,
+    0.9976
+   ],
+   "precision": 0.9336,
+   "false_positive_rate": 0.0428,
+   "accuracy": 0.9721
+  },
+  "test_rows_without_a_twin_in_train": {
+   "tp": 30037,
+   "fp": 3560,
+   "fn": 71,
+   "tn": 98366,
+   "recall": 0.9976,
+   "recall_wilson95": [
+    0.997,
+    0.9981
+   ],
+   "precision": 0.894,
+   "false_positive_rate": 0.0349,
+   "accuracy": 0.9725
+  },
+  "recall_by_family": {
+   "Bot": {
+    "n": 563,
+    "recall": 0.9805,
+    "exact_family": 0.9805
+   },
+   "BruteForce": {
+    "n": 4173,
+    "recall": 0.9981,
+    "exact_family": 0.9964
+   },
+   "DoS/DDoS": {
+    "n": 17909,
+    "recall": 0.9958,
+    "exact_family": 0.9954
+   },
+   "Heartbleed": {
+    "n": 4,
+    "recall": 0.75,
+    "exact_family": 0.75
+   },
+   "Infiltration": {
+    "n": 3,
+    "recall": 0.3333,
+    "exact_family": 0.3333
+   },
+   "PortScan": {
+    "n": 17854,
+    "recall": 1.0,
+    "exact_family": 0.9997
+   },
+   "WebAttack": {
+    "n": 653,
+    "recall": 0.9847,
+    "exact_family": 0.9127
+   }
+  },
+  "deduplicated_then_split": {
+   "pool_before": 537957,
+   "pool_after": 455976,
+   "removed_share": 0.1524,
+   "families_after": {
+    "BENIGN": 348810,
+    "DoS/DDoS": 50465,
+    "PortScan": 45284,
+    "BruteForce": 7396,
+    "WebAttack": 2069,
+    "Bot": 1916,
+    "Infiltration": 27,
+    "Heartbleed": 9
+   },
+   "test_rows_same_fields_other_family_in_train": 133,
+   "tp": 32129,
+   "fp": 3882,
+   "fn": 96,
+   "tn": 100686,
+   "recall": 0.997,
+   "recall_wilson95": [
+    0.9964,
+    0.9976
+   ],
+   "precision": 0.8922,
+   "false_positive_rate": 0.0371,
+   "accuracy": 0.9709
+  },
+  "baselines": {
+   "one_split_stump": {
+    "tp": 32126,
+    "fp": 35880,
+    "fn": 9033,
+    "tn": 84349,
+    "recall": 0.7805,
+    "recall_wilson95": [
+     0.7765,
+     0.7845
+    ],
+    "precision": 0.4724,
+    "false_positive_rate": 0.2984,
+    "accuracy": 0.7217,
+    "rule": "fwd_bytes_per_pkt <= 12.2"
+   },
+   "depth_3_tree": {
+    "tp": 40223,
+    "fp": 16075,
+    "fn": 936,
+    "tn": 104154,
+    "recall": 0.9773,
+    "recall_wilson95": [
+     0.9758,
+     0.9787
+    ],
+    "precision": 0.7145,
+    "false_positive_rate": 0.1337,
+    "accuracy": 0.8946
+   },
+   "flag_nothing_accuracy": 0.745
+  }
+ },
+ "held_out_days": {
+  "train": 373824,
+  "test": 324133,
+  "train_families": {
+   "BENIGN": 300000,
+   "DoS/DDoS": 60000,
+   "BruteForce": 13815,
+   "Heartbleed": 9
+  },
+  "train_labels": {
+   "BENIGN": 300000,
+   "DoS Hulk": 54896,
+   "FTP-Patator": 7927,
+   "SSH-Patator": 5888,
+   "DoS GoldenEye": 2440,
+   "DoS slowloris": 1391,
+   "DoS Slowhttptest": 1273,
+   "Heartbleed": 9
+  },
+  "test_labels": {
+   "BENIGN": 200000,
+   "DDoS": 60000,
+   "PortScan": 60000,
+   "Bot": 1946,
+   "Web Attack \u00ef\u00bf\u00bd Brute Force": 1493,
+   "Web Attack \u00ef\u00bf\u00bd XSS": 646,
+   "Infiltration": 27,
+   "Web Attack \u00ef\u00bf\u00bd Sql Injection": 21
+  },
+  "attacks_of_a_family_seen_in_training": {
+   "tp": 38078,
+   "fp": 2040,
+   "fn": 21922,
+   "tn": 197960,
+   "recall": 0.6346,
+   "recall_wilson95": [
+    0.6308,
+    0.6385
+   ],
+   "precision": 0.9492,
+   "false_positive_rate": 0.0102,
+   "accuracy": 0.9078
+  },
+  "attacks_of_a_family_never_seen": {
+   "n": 64133,
+   "flagged": 219,
+   "recall": 0.0034
+  },
+  "duplicate_screen": {
+   "share_of_test": 0.0843,
+   "share_of_test_attacks": 0.0006,
+   "share_of_test_benign": 0.1363
+  },
+  "benign_false_positive_rate_by_day": {
+   "Thursday": 0.0133,
+   "Friday": 0.0068
+  },
+  "by_model_seed": {
+   "2026": {
+    "all": {
+     "tp": 38297,
+     "fp": 2040,
+     "fn": 85836,
+     "tn": 197960,
+     "recall": 0.3085,
+     "recall_wilson95": [
+      0.306,
+      0.3111
+     ],
+     "precision": 0.9494,
+     "false_positive_rate": 0.0102,
+     "accuracy": 0.7289
+    },
+    "by_label": {
+     "Bot": {
+      "n": 1946,
+      "flagged": 0,
+      "recall": 0.0,
+      "family_in_train": false,
+      "label_in_train": false
+     },
+     "DDoS": {
+      "n": 60000,
+      "flagged": 38078,
+      "recall": 0.6346,
+      "family_in_train": true,
+      "label_in_train": false
+     },
+     "Infiltration": {
+      "n": 27,
+      "flagged": 0,
+      "recall": 0.0,
+      "family_in_train": false,
+      "label_in_train": false
+     },
+     "PortScan": {
+      "n": 60000,
+      "flagged": 44,
+      "recall": 0.0007,
+      "family_in_train": false,
+      "label_in_train": false
+     },
+     "Web Attack \u00ef\u00bf\u00bd Brute Force": {
+      "n": 1493,
+      "flagged": 143,
+      "recall": 0.0958,
+      "family_in_train": false,
+      "label_in_train": false
+     },
+     "Web Attack \u00ef\u00bf\u00bd Sql Injection": {
+      "n": 21,
+      "flagged": 9,
+      "recall": 0.4286,
+      "family_in_train": false,
+      "label_in_train": false
+     },
+     "Web Attack \u00ef\u00bf\u00bd XSS": {
+      "n": 646,
+      "flagged": 23,
+      "recall": 0.0356,
+      "family_in_train": false,
+      "label_in_train": false
+     }
+    }
+   },
+   "2027": {
+    "all": {
+     "tp": 38304,
+     "fp": 2004,
+     "fn": 85829,
+     "tn": 197996,
+     "recall": 0.3086,
+     "recall_wilson95": [
+      0.306,
+      0.3111
+     ],
+     "precision": 0.9503,
+     "false_positive_rate": 0.01,
+     "accuracy": 0.729
+    },
+    "by_label": {
+     "Bot": {
+      "n": 1946,
+      "flagged": 0,
+      "recall": 0.0,
+      "family_in_train": false,
+      "label_in_train": false
+     },
+     "DDoS": {
+      "n": 60000,
+      "flagged": 38085,
+      "recall": 0.6348,
+      "family_in_train": true,
+      "label_in_train": false
+     },
+     "Infiltration": {
+      "n": 27,
+      "flagged": 0,
+      "recall": 0.0,
+      "family_in_train": false,
+      "label_in_train": false
+     },
+     "PortScan": {
+      "n": 60000,
+      "flagged": 44,
+      "recall": 0.0007,
+      "family_in_train": false,
+      "label_in_train": false
+     },
+     "Web Attack \u00ef\u00bf\u00bd Brute Force": {
+      "n": 1493,
+      "flagged": 143,
+      "recall": 0.0958,
+      "family_in_train": false,
+      "label_in_train": false
+     },
+     "Web Attack \u00ef\u00bf\u00bd Sql Injection": {
+      "n": 21,
+      "flagged": 9,
+      "recall": 0.4286,
+      "family_in_train": false,
+      "label_in_train": false
+     },
+     "Web Attack \u00ef\u00bf\u00bd XSS": {
+      "n": 646,
+      "flagged": 23,
+      "recall": 0.0356,
+      "family_in_train": false,
+      "label_in_train": false
+     }
+    }
+   },
+   "2028": {
+    "all": {
+     "tp": 38304,
+     "fp": 2492,
+     "fn": 85829,
+     "tn": 197508,
+     "recall": 0.3086,
+     "recall_wilson95": [
+      0.306,
+      0.3111
+     ],
+     "precision": 0.9389,
+     "false_positive_rate": 0.0125,
+     "accuracy": 0.7275
+    },
+    "by_label": {
+     "Bot": {
+      "n": 1946,
+      "flagged": 0,
+      "recall": 0.0,
+      "family_in_train": false,
+      "label_in_train": false
+     },
+     "DDoS": {
+      "n": 60000,
+      "flagged": 38085,
+      "recall": 0.6348,
+      "family_in_train": true,
+      "label_in_train": false
+     },
+     "Infiltration": {
+      "n": 27,
+      "flagged": 0,
+      "recall": 0.0,
+      "family_in_train": false,
+      "label_in_train": false
+     },
+     "PortScan": {
+      "n": 60000,
+      "flagged": 44,
+      "recall": 0.0007,
+      "family_in_train": false,
+      "label_in_train": false
+     },
+     "Web Attack \u00ef\u00bf\u00bd Brute Force": {
+      "n": 1493,
+      "flagged": 143,
+      "recall": 0.0958,
+      "family_in_train": false,
+      "label_in_train": false
+     },
+     "Web Attack \u00ef\u00bf\u00bd Sql Injection": {
+      "n": 21,
+      "flagged": 9,
+      "recall": 0.4286,
+      "family_in_train": false,
+      "label_in_train": false
+     },
+     "Web Attack \u00ef\u00bf\u00bd XSS": {
+      "n": 646,
+      "flagged": 23,
+      "recall": 0.0356,
+      "family_in_train": false,
+      "label_in_train": false
+     }
+    }
+   }
+  },
+  "recall_range_over_model_seeds": [
+   0.3085,
+   0.3086
+  ],
+  "baselines": {
+   "one_split_stump": {
+    "tp": 38103,
+    "fp": 2806,
+    "fn": 86030,
+    "tn": 197194,
+    "recall": 0.307,
+    "recall_wilson95": [
+     0.3044,
+     0.3095
+    ],
+    "precision": 0.9314,
+    "false_positive_rate": 0.014,
+    "accuracy": 0.7259,
+    "rule": "bwd_bytes_per_pkt <= 1288"
+   },
+   "depth_3_tree": {
+    "tp": 71489,
+    "fp": 27472,
+    "fn": 52644,
+    "tn": 172528,
+    "recall": 0.5759,
+    "recall_wilson95": [
+     0.5732,
+     0.5787
+    ],
+    "precision": 0.7224,
+    "false_positive_rate": 0.1374,
+    "accuracy": 0.7528
+   },
+   "flag_nothing_accuracy": 0.617
+  }
+ },
+ "re_execution": {
+  "random_split": {
+   "published": {
+    "tp": 41052,
+    "fp": 4344,
+    "fn": 107,
+    "tn": 115885
+   },
+   "recomputed": {
+    "tp": 41052,
+    "fp": 4344,
+    "fn": 107,
+    "tn": 115885
+   },
+   "identical": true
+  },
+  "held_out_days": {
+   "published": {
+    "tp": 38297,
+    "fp": 2040,
+    "fn": 85836,
+    "tn": 197960
+   },
+   "recomputed": {
+    "tp": 38297,
+    "fp": 2040,
+    "fn": 85836,
+    "tn": 197960
+   },
+   "identical": true
+  },
+  "sklearn_published": "1.9.0",
+  "sklearn_here": "1.9.0"
+ },
+ "isolation_forest_from_model_card": {
+  "trained_on": "300,000 Monday flows (all normal)",
+  "threshold_rule": "95th percentile of scores on Tuesday's normal flows (5% false-alarm budget, no attacks seen)",
+  "operating_points": [
+   {
+    "false_alarm_budget": 0.01,
+    "threshold": 0.660228,
+    "recall": 0.0023,
+    "test_false_positive_rate": 0.0243,
+    "precision": 0.1178
+   },
+   {
+    "false_alarm_budget": 0.02,
+    "threshold": 0.631809,
+    "recall": 0.1135,
+    "test_false_positive_rate": 0.0362,
+    "precision": 0.8138
+   },
+   {
+    "false_alarm_budget": 0.05,
+    "threshold": 0.578933,
+    "recall": 0.2413,
+    "test_false_positive_rate": 0.0608,
+    "precision": 0.8469
+   },
+   {
+    "false_alarm_budget": 0.1,
+    "threshold": 0.537674,
+    "recall": 0.5658,
+    "test_false_positive_rate": 0.1268,
+    "precision": 0.8614
+   },
+   {
+    "false_alarm_budget": 0.2,
+    "threshold": 0.499194,
+    "recall": 0.8912,
+    "test_false_positive_rate": 0.22,
+    "precision": 0.8495
+   }
+  ],
+  "test": "957,535 flows, Tuesday-Friday: 557,535 attacks + normal",
+  "metrics": {
+   "precision": 0.8469,
+   "recall": 0.2413,
+   "f1": 0.3756,
+   "false_positive_rate": 0.0608,
+   "roc_auc": 0.8618,
+   "pr_auc": 0.8234,
+   "tp": 134546,
+   "fp": 24332,
+   "fn": 422989,
+   "tn": 375668
+  },
+  "recall_by_family": {
+   "Bot": 0.2873,
+   "BruteForce": 0.0,
+   "DoS/DDoS": 0.351,
+   "Heartbleed": 1.0,
+   "Infiltration": 0.2963,
+   "PortScan": 0.0018,
+   "WebAttack": 0.0389
+  }
+ },
+ "seconds": 41.9
+}
