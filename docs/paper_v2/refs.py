@@ -55,5 +55,8 @@ REFS = {
 "aiomnibus": 'European Parliament and Council, "Regulation (EU) 2026/1744 amending Regulation (EU) 2024/1689," *Off. J. Eur. Union*, L, 2026/1744, Jul. 24, 2026.',
 "nist": 'National Institute of Standards and Technology, "Artificial intelligence risk management framework (AI RMF 1.0)," U.S. Dept. Commerce, Gaithersburg, MD, USA, NIST AI 100-1, 2023.',
 "trujillo": 'A. Trujillo, T. Fagni, and S. Cresci, "The DSA Transparency Database: Auditing self-reported moderation actions by social media," *Proc. ACM Human-Comput. Interact.*, vol. 9, no. 2, pp. 1–28, 2025.',
+"reforms": 'S. Kapoor *et al.*, "REFORMS: Consensus-based recommendations for machine-learning-based science," *Sci. Adv.*, vol. 10, no. 18, Art. no. eadk3452, 2024.',
+"ribeiro": 'M. T. Ribeiro, T. Wu, C. Guestrin, and S. Singh, "Beyond accuracy: Behavioral testing of NLP models with CheckList," in *Proc. 58th Annu. Meeting Assoc. Comput. Linguistics (ACL)*, 2020, pp. 4902–4912.',
+"cadi": 'A. Cadi, A. Bahnasse, and R. Majdoul, "Temporal leakage in ICS intrusion detection benchmarks: A systematic taxonomy, eight-check audit methodology, and protocol-agnostic IAT signature analysis," *E3S Web Conf.*, vol. 752, Art. no. 04003, 2026.',
 "preprint": 'K. Fatima, "A known-answer audit for deployed measurement systems: Procedure and a case study," Zenodo, preprint, Sep. 2026, doi: 10.5281/zenodo.22395202.',
 }
