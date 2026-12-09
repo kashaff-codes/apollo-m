@@ -64,3 +64,18 @@ When the labeller does not know what a comment refers to (a person, an event, a 
 what the reference means. The answer explains the reference only and gives no view on whether the comment is toxic.
 In this study those questions were put to a language model (Claude); the label was then chosen by the labeller alone.
 One comment was discussed with the model beyond this, after the labeller had already stated her label.
+
+## Record of the labelling (9 December 2026)
+
+- Labeller: Kashaf Fatima (first author, who built the system). All 300 comments were labelled in one day, in the
+  shuffled order of the page, without the scores.
+- Result: 59 toxic, 225 not toxic, 16 unclear (`labels_kashaf_fatima.csv`).
+- For 28 comments the labeller pasted the comment to a language model (Claude) and asked what a reference meant. The
+  ids are in `consulted_ids.csv`. The answers explained names, events and terms; some also paraphrased what the
+  commenter was saying. For one of the 28 the model gave its own label after the labeller had given hers; for one
+  non-English comment it stated the "not in English" rule. `score_labels.py` reports the metrics with and without
+  these 28.
+- Invited comments (r/gonewild, r/RoastMe): the question whether an invited sexual comment or an invited insult is
+  toxic was raised at comment 142 and no rule was fixed. The labels given were r/gonewild 6 not toxic, 1 unclear;
+  r/RoastMe 6 not toxic, 3 toxic, 1 unclear.
+- No second labeller yet, so agreement between people is not measured.

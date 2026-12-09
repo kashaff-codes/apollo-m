@@ -4,6 +4,7 @@ labellers. Same metrics as scripts/local/torrent_2026_08/label_agreement.py, so 
 
 Input : data/label_study/sample_scored.csv (local, has the scores) and docs/paper_v2/labelling/labels_<name>.csv
         (id,label). A labels file given on the command line is validated and copied there first (ids and labels only).
+        If docs/paper_v2/labelling/consulted_ids.csv exists, the metrics are also reported without those comments.
 Output: outputs/label_study/human_label_agreement.json (aggregate numbers only).
 
     py scripts/label_study/score_labels.py [path/to/labels_name.csv ...] [--check]
@@ -102,8 +103,14 @@ def main() -> None:
     res = {"name": "agreement with human-assigned labels", "sample": {k: design[k] for k in
            ("corpus", "days", "seed", "n", "population", "population_per_band", "sample_per_band")},
            "bootstrap": BOOT, "labellers": {}}
+    consulted = PUB / "consulted_ids.csv"   # comments whose references the labeller asked a language model to explain
+    cons = set(pd.read_csv(consulted, dtype=str)["id"]) if consulted.exists() else set()
     for name, lab in labs.items():
-        res["labellers"][name] = one(smp.merge(lab, on="id", validate="one_to_one"), design, rng)
+        j = smp.merge(lab, on="id", validate="one_to_one")
+        res["labellers"][name] = one(j, design, rng)
+        if cons:
+            res["labellers"][name]["sensitivity_excluding_consulted"] = dict(
+                n_consulted=int(j["id"].isin(cons).sum()), **one(j[~j["id"].isin(cons)], design, rng))
     names = sorted(labs)
     if len(names) >= 2:
         res["between_labellers"] = {}
