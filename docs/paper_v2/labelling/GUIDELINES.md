@@ -57,3 +57,10 @@ states how the rules above already combine; it adds no new category.
 - The label is yes or no, not a degree. A mild personal insult counts the same as a harsh one.
 - A comment is toxic if any part of it meets the toxic definition, even when the rest is ordinary criticism.
 - Accusing someone of bias, incompetence or dishonesty in how they do a job is criticism, not an insult.
+
+## Background questions (added 9 December 2026, during the first few comments)
+
+When the labeller does not know what a comment refers to (a person, an event, a game, a piece of slang), she may ask
+what the reference means. The answer explains the reference only and gives no view on whether the comment is toxic.
+In this study those questions were put to a language model (Claude); the label was then chosen by the labeller alone.
+One comment was discussed with the model beyond this, after the labeller had already stated her label.
