@@ -169,7 +169,9 @@ def build():
 
     for title, text in (("Acknowledgment", M.ACK), ("Data and Code Availability", M.AVAIL), ("Author Contributions", M.CREDIT)):
         runs(fmt(doc.add_paragraph(), WD_ALIGN_PARAGRAPH.CENTER, before=9, after=4, keep=True), title, 10, caps=True)
-        runs(fmt(doc.add_paragraph(), WD_ALIGN_PARAGRAPH.LEFT if 'https://' in text else WD_ALIGN_PARAGRAPH.JUSTIFY, indent=0.14), text)
+        # zero-width spaces let Word break a long address at a slash, so the paragraph can stay justified
+        text = re.sub(r"https://\S+", lambda m: m.group(0).replace("/", "/\u200b"), text)
+        runs(fmt(doc.add_paragraph(), indent=0.14), text)
     runs(fmt(doc.add_paragraph(), WD_ALIGN_PARAGRAPH.CENTER, before=9, after=4, keep=True), "References", 10, caps=True)
     for i, key in enumerate(order, 1):
         par = fmt(doc.add_paragraph(), left=0.25, after=0)
