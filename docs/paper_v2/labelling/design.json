@@ -1,0 +1,43 @@
+{
+  "corpus": "rc_2026_08",
+  "days": [
+    "2026-09-01",
+    "2026-09-02",
+    "2026-09-03",
+    "2026-09-04",
+    "2026-09-05"
+  ],
+  "seed": 20261209,
+  "n": 300,
+  "bands": [
+    [
+      0.0,
+      0.1,
+      "low"
+    ],
+    [
+      0.1,
+      0.6,
+      "mid"
+    ],
+    [
+      0.6,
+      1.0000001,
+      "high"
+    ]
+  ],
+  "chars_shown": 512,
+  "population": 68349,
+  "population_per_band": {
+    "low": 54950,
+    "mid": 6807,
+    "high": 6592
+  },
+  "sample_per_band": {
+    "low": 100,
+    "mid": 100,
+    "high": 100
+  },
+  "subreddits_in_sample": 39,
+  "sample_sha256": "cdc4d499d7dfd72002ae6f475a0abad9b2a798221d6bc417b6f9aadc9596c21b"
+}

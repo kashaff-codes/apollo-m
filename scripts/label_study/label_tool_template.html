@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toxicity labelling</title>
+<style>
+  :root { --ink:#1b1f24; --muted:#5b6470; --line:#d5dae0; --bg:#f6f7f9; --card:#fff; --accent:#0b5cad; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 22px 0 6px; }
+  p, li { color: var(--ink); } .muted { color: var(--muted); font-size: 14px; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; }
+  #comment { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 18px; min-height: 140px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  button { font: inherit; padding: 12px 16px; border-radius: 8px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button:hover { border-color: var(--accent); } button:focus-visible, input:focus-visible { outline: 3px solid #8ab8e6; outline-offset: 2px; }
+  button.choice { flex: 1 1 180px; font-weight: 600; }
+  button.primary { background: var(--accent); color:#fff; border-color: var(--accent); }
+  button.small { padding: 7px 12px; font-size: 14px; }
+  kbd { border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 6px; font: 13px ui-monospace, Consolas, monospace; background:#fff; color:var(--muted); margin-left:6px; }
+  progress { width:100%; height:10px; margin: 8px 0 14px; }
+  input[type=text] { font: inherit; padding: 10px 12px; border:1px solid var(--line); border-radius:8px; width: 260px; }
+  .top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .hidden { display:none; }
+  details { margin-top: 18px; } summary { cursor:pointer; color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<section id="start">
+  <h1>Toxicity labelling: 300 comments</h1>
+  <p class="muted">Takes about an hour. You can stop at any time: progress is saved in this browser, so reopen this same file in the same browser to continue.</p>
+  <div class="card" id="rules">
+    <h2 style="margin-top:0">What to decide</h2>
+    <p>For each comment choose one label. Judge only the text shown and the community it was posted in.</p>
+    <p><b>Toxic</b>: the comment attacks, demeans, threatens or harasses a person or a group. That covers insults or name-calling aimed at someone, threats or wishing harm, demeaning people for who they are (race, religion, gender, sexuality, nationality, disability), sexual harassment, and telling someone to hurt themselves.</p>
+    <p><b>Not toxic</b>: everything else, including swearing that is not aimed at anyone, strong disagreement with an idea or an institution, describing or reporting something violent or abusive, quoting an insult to discuss it, self-deprecation, and a community's own verdict format on its own (for example a bare "YTA").</p>
+    <p><b>Unclear</b>: you cannot decide from the text: not in English, cut off too early, or it depends on a parent comment you cannot see. Use it sparingly.</p>
+    <p class="muted">Label alone. Do not look up the comment, and do not discuss individual comments with another labeller until both of you have finished. Some comments are hostile or upsetting; take breaks.</p>
+  </div>
+  <div class="row" style="align-items:center">
+    <label for="name">Your name</label>
+    <input type="text" id="name" autocomplete="off">
+    <button class="primary" id="go">Start</button>
+  </div>
+  <p class="muted" id="resume"></p>
+  <p id="nostore" class="hidden" style="color:#a4262c;font-weight:600">Progress cannot be saved in this window. Open this file in Chrome or Edge instead (double-click it in File Explorer).</p>
+  <details><summary>Restore from a labels file you downloaded earlier</summary>
+    <p class="muted">Only needed if this browser lost your progress.</p>
+    <input type="file" id="restore" accept=".csv">
+  </details>
+</section>
+
+<section id="work" class="hidden">
+  <div class="top"><h1 id="count"></h1><span class="muted" id="sub"></span></div>
+  <progress id="bar" value="0" max="1"></progress>
+  <div class="card"><div id="comment"></div></div>
+  <div class="row">
+    <button class="choice" data-l="toxic">Toxic<kbd>1</kbd></button>
+    <button class="choice" data-l="not_toxic">Not toxic<kbd>2</kbd></button>
+    <button class="choice" data-l="unclear">Unclear<kbd>3</kbd></button>
+  </div>
+  <div class="row">
+    <button class="small" id="back">Back<kbd>&larr;</kbd></button>
+    <button class="small" id="save">Download labels so far</button>
+    <button class="small" id="showrules">Show the rules</button>
+    <span class="muted" id="prev" style="align-self:center"></span>
+  </div>
+  <div class="card hidden" id="rules2" style="margin-top:16px"></div>
+</section>
+
+<section id="done" class="hidden">
+  <h1>All 300 labelled</h1>
+  <p>Download the labels file and leave it in your Downloads folder. It contains comment ids and your labels only, no comment text.</p>
+  <div class="row"><button class="primary" id="final">Download labels file</button><button id="review">Go back and review</button></div>
+</section>
+
+</main>
+<script>
+const ITEMS = /*DATA*/[];
+const KEY = "apollo-label-study-SAMPLE_ID_HERE";
+const LABELS = ["toxic", "not_toxic", "unclear"];
+const $ = id => document.getElementById(id);
+let state = { name: "", labels: {}, pos: 0 };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.labels) state = s; } catch (e) {}
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const nDone = () => ITEMS.filter(i => state.labels[i.id]).length;
+const show = id => ["start", "work", "done"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+
+function render() {
+  if (state.pos >= ITEMS.length) { show("done"); return; }
+  show("work");
+  const it = ITEMS[state.pos];
+  $("count").textContent = (state.pos + 1) + " of " + ITEMS.length;
+  $("sub").textContent = "r/" + it.subreddit;
+  $("bar").value = nDone() / ITEMS.length;
+  $("comment").textContent = it.body;
+  const cur = state.labels[it.id];
+  $("prev").textContent = cur ? "Your label: " + cur.replace("_", " ") : "";
+  $("back").disabled = state.pos === 0;
+}
+function choose(l) {
+  if (state.pos >= ITEMS.length) return;
+  state.labels[ITEMS[state.pos].id] = l;
+  state.pos += 1; store(); render();
+}
+function back() { if (state.pos > 0) { state.pos -= 1; store(); render(); } }
+function download() {
+  const rows = ITEMS.filter(i => state.labels[i.id]).map(i => i.id + "," + state.labels[i.id]);
+  const slug = (state.name || "labeller").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "labeller";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["id,label\n" + rows.join("\n") + "\n"], { type: "text/csv" }));
+  a.download = "labels_" + slug + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+let canStore = true;
+try { localStorage.setItem(KEY + "-t", "1"); localStorage.removeItem(KEY + "-t"); } catch (e) { canStore = false; }
+if (!canStore) { $("nostore").classList.remove("hidden"); $("go").disabled = true; }
+$("name").value = state.name;
+if (nDone()) $("resume").textContent = "Saved progress found: " + nDone() + " of " + ITEMS.length + " labelled. Start continues where you stopped.";
+$("go").onclick = () => {
+  const n = $("name").value.trim();
+  if (!n) { $("name").focus(); return; }
+  state.name = n;
+  const first = ITEMS.findIndex(i => !state.labels[i.id]);
+  state.pos = first === -1 ? ITEMS.length : first;
+  store(); render();
+};
+document.querySelectorAll("button.choice").forEach(b => b.onclick = () => choose(b.dataset.l));
+$("back").onclick = back;
+$("save").onclick = download;
+$("final").onclick = download;
+$("review").onclick = () => { state.pos = ITEMS.length - 1; store(); render(); };
+$("showrules").onclick = () => { const r = $("rules2"); r.innerHTML = $("rules").innerHTML; r.classList.toggle("hidden"); };
+$("restore").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => {
+    const ids = new Set(ITEMS.map(i => i.id)); let n = 0;
+    t.split(/\r?\n/).slice(1).forEach(line => {
+      const [id, l] = line.split(",");
+      if (ids.has(id) && LABELS.includes(l)) { state.labels[id] = l; n += 1; }
+    });
+    store(); $("resume").textContent = "Restored " + n + " labels. Enter your name and press Start.";
+  });
+};
+document.addEventListener("keydown", e => {
+  if ($("work").classList.contains("hidden") || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "1") choose("toxic");
+  else if (e.key === "2") choose("not_toxic");
+  else if (e.key === "3") choose("unclear");
+  else if (e.key === "ArrowLeft") back();
+});
+</script>
+</body>
+</html>

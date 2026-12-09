@@ -1,0 +1,50 @@
+# Labelling guidelines: toxic or not toxic
+
+Written on 9 December 2026, before any comment in this sample was labelled. Do not change them once labelling has
+started. The labelling page shows this same text.
+
+## The task
+
+Each comment gets one label: **toxic**, **not toxic** or **unclear**. The labeller sees the first 512 characters of
+the comment, which is what the classifier scored, and the name of the community. The labeller does not see the
+classifier's score, and the order is shuffled.
+
+## Toxic
+
+The comment attacks, demeans, threatens or harasses a person or a group:
+
+- insults or name-calling aimed at another user, a named person or a group
+- threats, or wishing harm on someone
+- demeaning people for who they are (race, religion, gender, sexuality, nationality, disability)
+- sexual harassment directed at someone
+- telling someone to hurt themselves
+
+## Not toxic
+
+Everything else, including:
+
+- swearing that is not aimed at anyone
+- strong disagreement with, or criticism of, an idea, an argument, a product or an institution
+- describing or reporting something violent or abusive
+- quoting an insult in order to discuss it
+- self-deprecation, and dark humour with no target
+- a community's own verdict format on its own (for example a bare "YTA" in r/AmItheAsshole); a verdict followed by
+  a further insult is toxic
+
+## Unclear
+
+The label cannot be decided from the text: the comment is not in English, is cut off too early, or depends on a
+parent comment that is not shown. Use it sparingly. Unclear comments are excluded from the metrics and counted.
+
+## Conduct
+
+- Label alone. Do not look the comment up.
+- Two labellers do not discuss individual comments until both have finished.
+- Do not consult the classifier's scores, `data/label_study/sample_scored.csv`, or the August label study.
+
+## Relation to the August study
+
+The August study (300 comments from the August archive, labelled by a language model) used guidelines whose text was
+not archived. The one rule recorded in its code is that untargeted profanity is not toxic; that rule is kept here.
+The sample here is different: 300 comments from 1-5 September 2026, the days of the blind forward test, drawn by
+`scripts/label_study/make_label_tool.py` with the same three-band design.

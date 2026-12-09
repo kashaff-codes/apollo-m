@@ -70,3 +70,6 @@ docs/paper/bootstrap_draws.npz
 data/forward_test/
 # Live-ingest run cache (salted author hashes); persisted by the Actions cache, never committed.
 data/live/
+
+# Human label study: comment text stays local; ids and labels are committed under docs/paper_v2/labelling/
+data/label_study/
