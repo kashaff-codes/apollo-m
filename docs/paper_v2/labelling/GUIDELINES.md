@@ -78,7 +78,7 @@ One comment was discussed with the model beyond this, after the labeller had alr
 - Invited comments (r/gonewild, r/RoastMe): the question was raised at comment 142. After finishing, the labeller
   stated the rule she had applied: a sexual comment or an insult that the poster asked for is not toxic, because it is
   consensual. The labels given were r/gonewild 6 not toxic, 1 unclear; r/RoastMe 6 not toxic, 3 toxic, 1 unclear.
-- Second labeller: Rizwan Saleem, a colleague who worked on the system, labelled the same 300 comments from the same
+- Second labeller: Rizwan Saleem, second author of the paper, who worked on the system, labelled the same 300 comments from the same
   page (`labels_rizwan.csv`, received 9 December 2026): 118 toxic, 138 not toxic, 44 unclear. He was asked to label
   alone, not to ask an AI tool whether a comment is toxic, and to list any comments whose references he looked up. No
   list came with the file; the first author confirmed the same day that he labelled alone and without an AI tool.
