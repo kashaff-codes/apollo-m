@@ -75,7 +75,7 @@ One comment was discussed with the model beyond this, after the labeller had alr
   commenter was saying. For one of the 28 the model gave its own label after the labeller had given hers; for one
   non-English comment it stated the "not in English" rule. `score_labels.py` reports the metrics with and without
   these 28.
-- Invited comments (r/gonewild, r/RoastMe): the question whether an invited sexual comment or an invited insult is
-  toxic was raised at comment 142 and no rule was fixed. The labels given were r/gonewild 6 not toxic, 1 unclear;
-  r/RoastMe 6 not toxic, 3 toxic, 1 unclear.
+- Invited comments (r/gonewild, r/RoastMe): the question was raised at comment 142. After finishing, the labeller
+  stated the rule she had applied: a sexual comment or an insult that the poster asked for is not toxic, because it is
+  consensual. The labels given were r/gonewild 6 not toxic, 1 unclear; r/RoastMe 6 not toxic, 3 toxic, 1 unclear.
 - No second labeller yet, so agreement between people is not measured.
