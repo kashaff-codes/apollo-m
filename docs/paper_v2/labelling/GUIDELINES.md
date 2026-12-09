@@ -48,3 +48,12 @@ The August study (300 comments from the August archive, labelled by a language m
 not archived. The one rule recorded in its code is that untargeted profanity is not toxic; that rule is kept here.
 The sample here is different: 300 comments from 1-5 September 2026, the days of the blind forward test, drawn by
 `scripts/label_study/make_label_tool.py` with the same three-band design.
+
+## Clarification added during labelling (9 December 2026)
+
+Added after the first few comments had been labelled, when a comment mixed criticism with a personal insult. It
+states how the rules above already combine; it adds no new category.
+
+- The label is yes or no, not a degree. A mild personal insult counts the same as a harsh one.
+- A comment is toxic if any part of it meets the toxic definition, even when the rest is ordinary criticism.
+- Accusing someone of bias, incompetence or dishonesty in how they do a job is criticism, not an insult.
