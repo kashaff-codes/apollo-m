@@ -123,6 +123,23 @@ def main() -> None:
                     "cohen_kappa_3_class": kappa(m["label_a"], m["label_b"]), "n_both_clear": int(len(both)),
                     "raw_agreement_binary": float((both["label_a"] == both["label_b"]).mean()),
                     "cohen_kappa_binary": kappa(both["label_a"], both["label_b"])}
+                # where the two disagree, and what the classifier's figures are on the comments they agree about
+                x = both.merge(smp[["id", "toxicity_score", "body"]], on="id")
+                ta, tb = x["label_a"] == "toxic", x["label_b"] == "toxic"
+                has = x["body"].fillna("").map(lambda t: bool(PROF.search(t)))
+                agree = x[ta == tb]
+                pt = prf((agree["label_a"] == "toxic").astype(int).to_numpy(),
+                         (agree["toxicity_score"] >= 0.6).astype(int).to_numpy())
+                res["between_labellers"][f"{a}__{b}"].update({
+                    "both_toxic": int((ta & tb).sum()), "both_not_toxic": int((~ta & ~tb).sum()),
+                    "only_a_toxic": int((ta & ~tb).sum()), "only_b_toxic": int((~ta & tb).sum()),
+                    "only_a_toxic_with_profanity": int((ta & ~tb & has).sum()),
+                    "only_b_toxic_with_profanity": int((~ta & tb & has).sum()),
+                    "only_b_toxic_flagged_by_classifier": int((~ta & tb & (x["toxicity_score"] >= 0.6)).sum()),
+                    "only_a_toxic_flagged_by_classifier": int((ta & ~tb & (x["toxicity_score"] >= 0.6)).sum()),
+                    "classifier_on_agreed": {"n": int(len(agree)), "precision": pt["precision"], "recall": pt["recall"],
+                                             "tp": int(pt["tp"]), "fp": int(pt["fp"]), "fn": int(pt["fn"]),
+                                             "tn": int(pt["tn"])}})
     print(json.dumps(res, indent=2))
     if not check:
         OUT.mkdir(parents=True, exist_ok=True)

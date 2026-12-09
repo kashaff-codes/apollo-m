@@ -227,6 +227,236 @@
           }
         }
       }
+    },
+    "rizwan": {
+      "n_sample": 300,
+      "n_unclear": 44,
+      "n_used": 256,
+      "labels": {
+        "not_toxic": 138,
+        "toxic": 118,
+        "unclear": 44
+      },
+      "labels_by_band": {
+        "not_toxic": {
+          "high": 29,
+          "low": 67,
+          "mid": 42
+        },
+        "toxic": {
+          "high": 64,
+          "low": 12,
+          "mid": 42
+        },
+        "unclear": {
+          "high": 7,
+          "low": 21,
+          "mid": 16
+        }
+      },
+      "threshold_0.6": {
+        "precision": 0.6881720430107527,
+        "recall": 0.5423728813559322,
+        "f1": 0.6066350710900473,
+        "ci95": {
+          "precision": [
+            0.5930124892334195,
+            0.7790697674418605
+          ],
+          "recall": [
+            0.45079918032786886,
+            0.6347860593512767
+          ],
+          "f1": [
+            0.5245770141141405,
+            0.6826923076923076
+          ]
+        },
+        "tp": 64,
+        "fp": 29,
+        "fn": 54,
+        "tn": 109,
+        "weighted_to_corpus": {
+          "precision": 0.6881720430107526,
+          "recall": 0.3085821785248783,
+          "f1": 0.42609827707578596
+        }
+      },
+      "threshold_0.5": {
+        "precision": 0.6732673267326733,
+        "recall": 0.576271186440678,
+        "f1": 0.6210045662100457,
+        "ci95": {
+          "precision": [
+            0.574468085106383,
+            0.764720888355342
+          ],
+          "recall": [
+            0.48695075028857254,
+            0.6640625
+          ],
+          "f1": [
+            0.5408094318808604,
+            0.6919831223628692
+          ]
+        },
+        "tp": 68,
+        "fp": 33,
+        "fn": 50,
+        "tn": 105,
+        "weighted_to_corpus": {
+          "precision": 0.6728208631455315,
+          "recall": 0.32849759578461407,
+          "f1": 0.4414580275953044
+        }
+      },
+      "profanity_share_by_cell_at_0.6": {
+        "fp": {
+          "n": 29,
+          "with_profanity": 16
+        },
+        "tp": {
+          "n": 64,
+          "with_profanity": 32
+        },
+        "tn": {
+          "n": 109,
+          "with_profanity": 4
+        },
+        "fn": {
+          "n": 54,
+          "with_profanity": 1
+        }
+      },
+      "sensitivity_excluding_consulted": {
+        "n_consulted": 28,
+        "n_sample": 272,
+        "n_unclear": 40,
+        "n_used": 232,
+        "labels": {
+          "not_toxic": 128,
+          "toxic": 104,
+          "unclear": 40
+        },
+        "labels_by_band": {
+          "not_toxic": {
+            "high": 29,
+            "low": 61,
+            "mid": 38
+          },
+          "toxic": {
+            "high": 54,
+            "low": 10,
+            "mid": 40
+          },
+          "unclear": {
+            "high": 7,
+            "low": 17,
+            "mid": 16
+          }
+        },
+        "threshold_0.6": {
+          "precision": 0.6506024096385542,
+          "recall": 0.5192307692307693,
+          "f1": 0.5775401069518716,
+          "ci95": {
+            "precision": [
+              0.5476127819548873,
+              0.7530864197530864
+            ],
+            "recall": [
+              0.4299044925397606,
+              0.6126126126126126
+            ],
+            "f1": [
+              0.49245844607653655,
+              0.6572769953051644
+            ]
+          },
+          "tp": 54,
+          "fp": 29,
+          "fn": 50,
+          "tn": 99,
+          "weighted_to_corpus": {
+            "precision": 0.6506024096385543,
+            "recall": 0.3022446227885763,
+            "f1": 0.4127442772963285
+          }
+        },
+        "threshold_0.5": {
+          "precision": 0.6444444444444445,
+          "recall": 0.5576923076923077,
+          "f1": 0.5979381443298969,
+          "ci95": {
+            "precision": [
+              0.5476127819548873,
+              0.7441860465116279
+            ],
+            "recall": [
+              0.4646212121212121,
+              0.6534748667174409
+            ],
+            "f1": [
+              0.5116213002114165,
+              0.6734693877551019
+            ]
+          },
+          "tp": 58,
+          "fp": 32,
+          "fn": 46,
+          "tn": 96,
+          "weighted_to_corpus": {
+            "precision": 0.6442596904763906,
+            "recall": 0.32536332050659406,
+            "f1": 0.43237107574301875
+          }
+        },
+        "profanity_share_by_cell_at_0.6": {
+          "fp": {
+            "n": 29,
+            "with_profanity": 16
+          },
+          "tp": {
+            "n": 54,
+            "with_profanity": 27
+          },
+          "tn": {
+            "n": 99,
+            "with_profanity": 2
+          },
+          "fn": {
+            "n": 50,
+            "with_profanity": 1
+          }
+        }
+      }
+    }
+  },
+  "between_labellers": {
+    "kashaf_fatima__rizwan": {
+      "n": 300,
+      "raw_agreement_3_class": 0.5566666666666666,
+      "cohen_kappa_3_class": 0.22197956477653835,
+      "n_both_clear": 247,
+      "raw_agreement_binary": 0.6477732793522267,
+      "cohen_kappa_binary": 0.25907664724338864,
+      "both_toxic": 39,
+      "both_not_toxic": 121,
+      "only_a_toxic": 13,
+      "only_b_toxic": 74,
+      "only_a_toxic_with_profanity": 2,
+      "only_b_toxic_with_profanity": 24,
+      "only_b_toxic_flagged_by_classifier": 44,
+      "only_a_toxic_flagged_by_classifier": 1,
+      "classifier_on_agreed": {
+        "n": 160,
+        "precision": 0.4,
+        "recall": 0.46153846153846156,
+        "tp": 18,
+        "fp": 27,
+        "fn": 21,
+        "tn": 94
+      }
     }
   }
 }
