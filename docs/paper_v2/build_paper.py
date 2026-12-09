@@ -96,12 +96,14 @@ def table(doc, num, title, head, rows, widths, note):
     runs(cap2, title, 8, caps=True)
     t = doc.add_table(rows=len(rows) + 1, cols=len(head))
     t.alignment, t.autofit = WD_TABLE_ALIGNMENT.CENTER, False
+    # a column is left-aligned as a whole if any body cell in it is long, so wrapped and short cells line up
+    left = {ci for ci in range(len(head)) if ci == 0 or any(len(r[ci]) > 12 for r in rows)}
     for ri, row in enumerate([head] + rows):
         for ci, val in enumerate(row):
             c = t.cell(ri, ci)
             c.width = Inches(widths[ci])
             par = c.paragraphs[0]
-            fmt(par, WD_ALIGN_PARAGRAPH.LEFT if ci == 0 or len(val) > 12 else WD_ALIGN_PARAGRAPH.CENTER, before=1, after=1)
+            fmt(par, WD_ALIGN_PARAGRAPH.LEFT if ci in left else WD_ALIGN_PARAGRAPH.CENTER, before=1, after=1)
             runs(par, val, 8, bold=(ri == 0))
             par.paragraph_format.keep_with_next = ri < len(rows)
             tcm = c._element.get_or_add_tcPr()

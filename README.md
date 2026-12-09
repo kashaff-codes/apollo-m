@@ -95,7 +95,8 @@ measures recovery. Toxicity there is still real: each comment carries
 | Ranking by Community Health Index | ROC-AUC **0.575** |
 | Ranking by raw toxicity alone | ROC-AUC 0.649 |
 
-The composite CHI ranks the planted communities *worse than one of its own inputs*:
+The composite CHI ranks the planted communities *no better than one of its own inputs*
+(0.574 against 0.649; the difference of 0.075 has a 95% interval of −0.03 to 0.20, which includes zero):
 an index of present-tense health cannot rank communities by how fast they are
 changing. That is the project's central finding, published as a negative result.
 
