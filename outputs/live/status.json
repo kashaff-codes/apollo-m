@@ -1,17 +1,63 @@
 {
-  "run_at": "2026-12-10T02:56:32+00:00",
-  "run_at_ms": 1796871392000,
+  "run_at": "2026-12-10T22:29:26+00:00",
+  "run_at_ms": 1796941766000,
   "window_hours": 6.0,
   "communities_tracked": 83,
-  "communities_with_data": 76,
-  "comments_this_run": 8824,
-  "comments_total": 308025,
-  "runs_total": 40,
+  "communities_with_data": 81,
+  "comments_this_run": 9146,
+  "comments_total": 317171,
+  "runs_total": 41,
   "first_run": "2026-11-19T00:06:50+00:00",
-  "newest_comment_utc": 1796871380,
-  "newest_comment_age_min": 0.2,
-  "slices_failed": 0,
-  "failures": [],
+  "newest_comment_utc": 1796941635,
+  "newest_comment_age_min": 2.2,
+  "slices_failed": 9,
+  "failures": [
+    {
+      "subreddit": "Libertarian",
+      "after": 1796930966,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "RemoteJobs",
+      "after": 1796930966,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "soccer",
+      "after": 1796930966,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "TeslaLounge",
+      "after": 1796930966,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "walmart",
+      "after": 1796930966,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "lahore",
+      "after": 1796930966,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "Conservative",
+      "after": 1796920166,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "CryptoCurrency",
+      "after": 1796920166,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "Google",
+      "after": 1796920166,
+      "error": "http 422"
+    }
+  ],
   "scorer": "unitary/toxic-bert",
   "chi_window_days": 7,
   "forecast_method": "recent_mean_7d (beat the TFT in every real-corpus backtest)"
