@@ -1,17 +1,93 @@
 {
-  "run_at": "2026-12-11T14:56:51+00:00",
-  "run_at_ms": 1797001011000,
+  "run_at": "2026-12-12T09:28:30+00:00",
+  "run_at_ms": 1797067710000,
   "window_hours": 6.0,
   "communities_tracked": 83,
-  "communities_with_data": 76,
-  "comments_this_run": 7335,
-  "comments_total": 324506,
-  "runs_total": 42,
+  "communities_with_data": 72,
+  "comments_this_run": 6113,
+  "comments_total": 330619,
+  "runs_total": 43,
   "first_run": "2026-11-19T00:06:50+00:00",
-  "newest_comment_utc": 1797000933,
-  "newest_comment_age_min": 1.3,
-  "slices_failed": 0,
-  "failures": [],
+  "newest_comment_utc": 1797067672,
+  "newest_comment_age_min": 0.6,
+  "slices_failed": 15,
+  "failures": [
+    {
+      "subreddit": "conspiracy",
+      "after": 1797056910,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "Conservative",
+      "after": 1797056910,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "geopolitics",
+      "after": 1797056910,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "nba",
+      "after": 1797056910,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "RoastMe",
+      "after": 1797056910,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "technology",
+      "after": 1797056910,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "tifu",
+      "after": 1797056910,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "amazon",
+      "after": 1797056910,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "spotify",
+      "after": 1797056910,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "playstation",
+      "after": 1797056910,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "NintendoSwitch",
+      "after": 1797056910,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "movies",
+      "after": 1797046110,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "relationship_advice",
+      "after": 1797046110,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "ChatGPT",
+      "after": 1797046110,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "playstation",
+      "after": 1797046110,
+      "error": "http 422"
+    }
+  ],
   "scorer": "unitary/toxic-bert",
   "chi_window_days": 7,
   "forecast_method": "recent_mean_7d (beat the TFT in every real-corpus backtest)"
