@@ -1,90 +1,80 @@
 {
-  "run_at": "2026-12-12T09:28:30+00:00",
-  "run_at_ms": 1797067710000,
+  "run_at": "2026-12-13T04:19:53+00:00",
+  "run_at_ms": 1797135593000,
   "window_hours": 6.0,
   "communities_tracked": 83,
-  "communities_with_data": 72,
-  "comments_this_run": 6113,
-  "comments_total": 330619,
-  "runs_total": 43,
+  "communities_with_data": 77,
+  "comments_this_run": 8021,
+  "comments_total": 338640,
+  "runs_total": 44,
   "first_run": "2026-11-19T00:06:50+00:00",
-  "newest_comment_utc": 1797067672,
-  "newest_comment_age_min": 0.6,
-  "slices_failed": 15,
+  "newest_comment_utc": 1797135588,
+  "newest_comment_age_min": 0.1,
+  "slices_failed": 13,
   "failures": [
     {
-      "subreddit": "conspiracy",
-      "after": 1797056910,
+      "subreddit": "Bitcoin",
+      "after": 1797124793,
       "error": "http 422"
     },
     {
       "subreddit": "Conservative",
-      "after": 1797056910,
+      "after": 1797124793,
       "error": "http 422"
     },
     {
-      "subreddit": "geopolitics",
-      "after": 1797056910,
+      "subreddit": "CryptoCurrency",
+      "after": 1797124793,
       "error": "http 422"
     },
     {
-      "subreddit": "nba",
-      "after": 1797056910,
+      "subreddit": "history",
+      "after": 1797124793,
       "error": "http 422"
     },
     {
-      "subreddit": "RoastMe",
-      "after": 1797056910,
+      "subreddit": "india",
+      "after": 1797124793,
       "error": "http 422"
     },
     {
-      "subreddit": "technology",
-      "after": 1797056910,
-      "error": "http 422"
-    },
-    {
-      "subreddit": "tifu",
-      "after": 1797056910,
-      "error": "http 422"
-    },
-    {
-      "subreddit": "amazon",
-      "after": 1797056910,
-      "error": "http 422"
-    },
-    {
-      "subreddit": "spotify",
-      "after": 1797056910,
-      "error": "http 422"
-    },
-    {
-      "subreddit": "playstation",
-      "after": 1797056910,
+      "subreddit": "MensRights",
+      "after": 1797124793,
       "error": "http 422"
     },
     {
       "subreddit": "NintendoSwitch",
-      "after": 1797056910,
+      "after": 1797124793,
       "error": "http 422"
     },
     {
-      "subreddit": "movies",
-      "after": 1797046110,
+      "subreddit": "australia",
+      "after": 1797113993,
       "error": "http 422"
     },
     {
-      "subreddit": "relationship_advice",
-      "after": 1797046110,
+      "subreddit": "books",
+      "after": 1797113993,
       "error": "http 422"
     },
     {
-      "subreddit": "ChatGPT",
-      "after": 1797046110,
+      "subreddit": "CryptoCurrency",
+      "after": 1797113993,
       "error": "http 422"
     },
     {
-      "subreddit": "playstation",
-      "after": 1797046110,
+      "subreddit": "AmazonSeller",
+      "after": 1797113993,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "xbox",
+      "after": 1797113993,
+      "error": "http 422"
+    },
+    {
+      "subreddit": "NintendoSwitch",
+      "after": 1797113993,
       "error": "http 422"
     }
   ],
