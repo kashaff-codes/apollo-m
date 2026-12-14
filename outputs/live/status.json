@@ -1,70 +1,50 @@
 {
-  "run_at": "2026-12-13T21:22:38+00:00",
-  "run_at_ms": 1797196958000,
+  "run_at": "2026-12-14T13:55:05+00:00",
+  "run_at_ms": 1797256505000,
   "window_hours": 6.0,
   "communities_tracked": 83,
-  "communities_with_data": 78,
-  "comments_this_run": 8555,
-  "comments_total": 347195,
-  "runs_total": 45,
+  "communities_with_data": 76,
+  "comments_this_run": 6918,
+  "comments_total": 354113,
+  "runs_total": 46,
   "first_run": "2026-11-19T00:06:50+00:00",
-  "newest_comment_utc": 1797196917,
-  "newest_comment_age_min": 0.7,
-  "slices_failed": 11,
+  "newest_comment_utc": 1797256397,
+  "newest_comment_age_min": 1.8,
+  "slices_failed": 7,
   "failures": [
     {
-      "subreddit": "aww",
-      "after": 1797186158,
+      "subreddit": "SuicideWatch",
+      "after": 1797245705,
       "error": "http 422"
     },
     {
       "subreddit": "books",
-      "after": 1797186158,
+      "after": 1797234905,
       "error": "http 422"
     },
     {
-      "subreddit": "CryptoCurrency",
-      "after": 1797186158,
+      "subreddit": "China",
+      "after": 1797234905,
       "error": "http 422"
     },
     {
-      "subreddit": "philosophy",
-      "after": 1797186158,
+      "subreddit": "Futurology",
+      "after": 1797234905,
       "error": "http 422"
     },
     {
-      "subreddit": "RoastMe",
-      "after": 1797186158,
+      "subreddit": "movies",
+      "after": 1797234905,
       "error": "http 422"
     },
     {
-      "subreddit": "teenagers",
-      "after": 1797186158,
+      "subreddit": "unpopularopinion",
+      "after": 1797234905,
       "error": "http 422"
     },
     {
-      "subreddit": "apple",
-      "after": 1797186158,
-      "error": "http 422"
-    },
-    {
-      "subreddit": "GooglePixel",
-      "after": 1797186158,
-      "error": "http 422"
-    },
-    {
-      "subreddit": "nvidia",
-      "after": 1797186158,
-      "error": "http 422"
-    },
-    {
-      "subreddit": "books",
-      "after": 1797175358,
-      "error": "http 422"
-    },
-    {
-      "subreddit": "forhire",
-      "after": 1797175358,
+      "subreddit": "walmart",
+      "after": 1797234905,
       "error": "http 422"
     }
   ],
