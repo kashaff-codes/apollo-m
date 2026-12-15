@@ -1,50 +1,30 @@
 {
-  "run_at": "2026-12-14T13:55:05+00:00",
-  "run_at_ms": 1797256505000,
+  "run_at": "2026-12-15T13:53:26+00:00",
+  "run_at_ms": 1797342806000,
   "window_hours": 6.0,
   "communities_tracked": 83,
-  "communities_with_data": 76,
-  "comments_this_run": 6918,
-  "comments_total": 354113,
-  "runs_total": 46,
+  "communities_with_data": 79,
+  "comments_this_run": 7227,
+  "comments_total": 361340,
+  "runs_total": 47,
   "first_run": "2026-11-19T00:06:50+00:00",
-  "newest_comment_utc": 1797256397,
-  "newest_comment_age_min": 1.8,
-  "slices_failed": 7,
+  "newest_comment_utc": 1797342591,
+  "newest_comment_age_min": 3.6,
+  "slices_failed": 3,
   "failures": [
     {
-      "subreddit": "SuicideWatch",
-      "after": 1797245705,
+      "subreddit": "todayilearned",
+      "after": 1797321206,
       "error": "http 422"
     },
     {
-      "subreddit": "books",
-      "after": 1797234905,
+      "subreddit": "TwoXChromosomes",
+      "after": 1797321206,
       "error": "http 422"
     },
     {
-      "subreddit": "China",
-      "after": 1797234905,
-      "error": "http 422"
-    },
-    {
-      "subreddit": "Futurology",
-      "after": 1797234905,
-      "error": "http 422"
-    },
-    {
-      "subreddit": "movies",
-      "after": 1797234905,
-      "error": "http 422"
-    },
-    {
-      "subreddit": "unpopularopinion",
-      "after": 1797234905,
-      "error": "http 422"
-    },
-    {
-      "subreddit": "walmart",
-      "after": 1797234905,
+      "subreddit": "apple",
+      "after": 1797321206,
       "error": "http 422"
     }
   ],
