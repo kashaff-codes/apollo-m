@@ -1,23 +1,17 @@
 {
-  "run_at": "2026-12-16T08:30:04+00:00",
-  "run_at_ms": 1797409804000,
+  "run_at": "2026-12-16T21:00:16+00:00",
+  "run_at_ms": 1797454816000,
   "window_hours": 6.0,
   "communities_tracked": 83,
   "communities_with_data": 80,
-  "comments_this_run": 7664,
-  "comments_total": 369004,
-  "runs_total": 48,
+  "comments_this_run": 9812,
+  "comments_total": 378816,
+  "runs_total": 49,
   "first_run": "2026-11-19T00:06:50+00:00",
-  "newest_comment_utc": 1797409484,
-  "newest_comment_age_min": 5.3,
-  "slices_failed": 1,
-  "failures": [
-    {
-      "subreddit": "mildlyinfuriating",
-      "after": 1797399004,
-      "error": "http 422"
-    }
-  ],
+  "newest_comment_utc": 1797454811,
+  "newest_comment_age_min": 0.1,
+  "slices_failed": 0,
+  "failures": [],
   "scorer": "unitary/toxic-bert",
   "chi_window_days": 7,
   "forecast_method": "recent_mean_7d (beat the TFT in every real-corpus backtest)"
