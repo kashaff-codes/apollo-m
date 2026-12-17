@@ -1,23 +1,17 @@
 {
-  "run_at": "2026-12-17T05:42:19+00:00",
-  "run_at_ms": 1797486139000,
+  "run_at": "2026-12-17T12:53:41+00:00",
+  "run_at_ms": 1797512021000,
   "window_hours": 6.0,
   "communities_tracked": 83,
-  "communities_with_data": 79,
-  "comments_this_run": 8590,
-  "comments_total": 387406,
-  "runs_total": 50,
+  "communities_with_data": 75,
+  "comments_this_run": 6937,
+  "comments_total": 394343,
+  "runs_total": 51,
   "first_run": "2026-11-19T00:06:50+00:00",
-  "newest_comment_utc": 1797486023,
-  "newest_comment_age_min": 1.9,
-  "slices_failed": 1,
-  "failures": [
-    {
-      "subreddit": "TwoXChromosomes",
-      "after": 1797475339,
-      "error": "http 422"
-    }
-  ],
+  "newest_comment_utc": 1797511888,
+  "newest_comment_age_min": 2.2,
+  "slices_failed": 0,
+  "failures": [],
   "scorer": "unitary/toxic-bert",
   "chi_window_days": 7,
   "forecast_method": "recent_mean_7d (beat the TFT in every real-corpus backtest)"
