@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-21T05:24:20+00:00",
-  "run_at_ms": 1797830660000,
+  "run_at": "2026-12-21T14:59:07+00:00",
+  "run_at_ms": 1797865147000,
   "window_hours": 6.0,
   "communities_tracked": 83,
   "communities_with_data": 0,
@@ -10,8 +10,14 @@
   "first_run": "2026-11-19T00:06:50+00:00",
   "newest_comment_utc": null,
   "newest_comment_age_min": null,
-  "slices_failed": 0,
-  "failures": [],
+  "slices_failed": 1,
+  "failures": [
+    {
+      "subreddit": "apple",
+      "after": 1797854347,
+      "error": "http 422"
+    }
+  ],
   "scorer": "unitary/toxic-bert",
   "chi_window_days": 7,
   "forecast_method": "recent_mean_7d (beat the TFT in every real-corpus backtest)"
