@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-21T14:59:07+00:00",
-  "run_at_ms": 1797865147000,
+  "run_at": "2026-12-22T00:27:15+00:00",
+  "run_at_ms": 1797899235000,
   "window_hours": 6.0,
   "communities_tracked": 83,
   "communities_with_data": 0,
@@ -10,12 +10,107 @@
   "first_run": "2026-11-19T00:06:50+00:00",
   "newest_comment_utc": null,
   "newest_comment_age_min": null,
-  "slices_failed": 1,
+  "slices_failed": 124,
   "failures": [
     {
-      "subreddit": "apple",
-      "after": 1797854347,
-      "error": "http 422"
+      "subreddit": "AskReddit",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "antiwork",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "AmItheAsshole",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "australia",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "atheism",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "aww",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "Bitcoin",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "books",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "canada",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "changemyview",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "China",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "Conservative",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "conspiracy",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "CryptoCurrency",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "depression",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "forhire",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "Futurology",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "funny",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "gaming",
+      "after": 1797888435,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "geopolitics",
+      "after": 1797888435,
+      "error": "http 500"
     }
   ],
   "scorer": "unitary/toxic-bert",
