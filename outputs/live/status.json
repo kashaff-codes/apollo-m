@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-25T05:50:54+00:00",
-  "run_at_ms": 1798177854000,
+  "run_at": "2026-12-25T13:35:36+00:00",
+  "run_at_ms": 1798205736000,
   "window_hours": 6.0,
   "communities_tracked": 83,
   "communities_with_data": 0,
@@ -13,103 +13,103 @@
   "slices_failed": 121,
   "failures": [
     {
-      "subreddit": "AmItheAsshole",
-      "after": 1798167054,
+      "subreddit": "AskReddit",
+      "after": 1798194936,
       "error": "http 500"
     },
     {
       "subreddit": "antiwork",
-      "after": 1798167054,
-      "error": "http 500"
-    },
-    {
-      "subreddit": "AskReddit",
-      "after": 1798167054,
+      "after": 1798194936,
       "error": "TooManyRedirects"
     },
     {
-      "subreddit": "atheism",
-      "after": 1798167054,
-      "error": "http 500"
+      "subreddit": "AmItheAsshole",
+      "after": 1798194936,
+      "error": "TooManyRedirects"
     },
     {
       "subreddit": "australia",
-      "after": 1798167054,
+      "after": 1798194936,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "atheism",
+      "after": 1798194936,
       "error": "TooManyRedirects"
     },
     {
       "subreddit": "aww",
-      "after": 1798167054,
-      "error": "TooManyRedirects"
+      "after": 1798194936,
+      "error": "http 500"
     },
     {
       "subreddit": "books",
-      "after": 1798167054,
+      "after": 1798194936,
+      "error": "http 500"
+    },
+    {
+      "subreddit": "canada",
+      "after": 1798194936,
       "error": "TooManyRedirects"
     },
     {
       "subreddit": "Bitcoin",
-      "after": 1798167054,
-      "error": "TooManyRedirects"
-    },
-    {
-      "subreddit": "canada",
-      "after": 1798167054,
-      "error": "TooManyRedirects"
-    },
-    {
-      "subreddit": "changemyview",
-      "after": 1798167054,
+      "after": 1798194936,
       "error": "TooManyRedirects"
     },
     {
       "subreddit": "China",
-      "after": 1798167054,
+      "after": 1798194936,
+      "error": "TooManyRedirects"
+    },
+    {
+      "subreddit": "changemyview",
+      "after": 1798194936,
       "error": "TooManyRedirects"
     },
     {
       "subreddit": "Conservative",
-      "after": 1798167054,
+      "after": 1798194936,
       "error": "TooManyRedirects"
     },
     {
       "subreddit": "conspiracy",
-      "after": 1798167054,
-      "error": "TooManyRedirects"
-    },
-    {
-      "subreddit": "CryptoCurrency",
-      "after": 1798167054,
+      "after": 1798194936,
       "error": "TooManyRedirects"
     },
     {
       "subreddit": "depression",
-      "after": 1798167054,
+      "after": 1798194936,
+      "error": "TooManyRedirects"
+    },
+    {
+      "subreddit": "CryptoCurrency",
+      "after": 1798194936,
+      "error": "TooManyRedirects"
+    },
+    {
+      "subreddit": "funny",
+      "after": 1798194936,
       "error": "http 500"
     },
     {
       "subreddit": "forhire",
-      "after": 1798167054,
-      "error": "http 500"
-    },
-    {
-      "subreddit": "funny",
-      "after": 1798167054,
+      "after": 1798194936,
       "error": "TooManyRedirects"
     },
     {
       "subreddit": "Futurology",
-      "after": 1798167054,
+      "after": 1798194936,
       "error": "http 500"
     },
     {
       "subreddit": "gaming",
-      "after": 1798167054,
+      "after": 1798194936,
       "error": "TooManyRedirects"
     },
     {
-      "subreddit": "geopolitics",
-      "after": 1798167054,
+      "subreddit": "gonewild",
+      "after": 1798194936,
       "error": "TooManyRedirects"
     }
   ],
