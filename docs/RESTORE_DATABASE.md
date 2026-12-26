@@ -45,7 +45,7 @@ Render → `cerebro-api` → Environment:
 Save; Render redeploys. Check:
 
 ```bash
-curl https://cerebro-api-nmah.onrender.com/ready        # "database": true
+curl https://cerebro-production-5970b02e.up.railway.app/ready        # "database": true
 ```
 
 and sign in at https://cerebro-sandy-beta.vercel.app as `demo@cerebro.app` /

@@ -21,7 +21,7 @@ scrape_configs:
     scheme: https
     metrics_path: /metrics
     static_configs:
-      - targets: ["cerebro-api-nmah.onrender.com"]
+      - targets: ["cerebro-production-5970b02e.up.railway.app"]
         labels: {system: cerebro}
 
   - job_name: prometheus
