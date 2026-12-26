@@ -28,7 +28,7 @@ environment variables. Monitoring (Prometheus/Grafana) stays **local** for the d
   - `DATABASE_URL` (or `DB_HOST/DB_PORT/DB_NAME/DB_USER/DB_PASS`)
   - `ANTHROPIC_API_KEY` = the Claude key (secret)
   - `LLM_PROVIDER` = `claude` (or `ollama` — but Ollama isn't reachable from the cloud, so use `claude` in prod)
-  - `CEREBRO_API_URL` = `https://cerebro-api-nmah.onrender.com` (optional cross-system calls)
+  - `CEREBRO_API_URL` = `https://cerebro-production-5970b02e.up.railway.app` (optional cross-system calls)
 - Verify: open `https://<backend>.onrender.com/health` → `database: connected`.
 
 ## 3. Frontend (Streamlit Community Cloud)
