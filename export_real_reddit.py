@@ -9,7 +9,7 @@ and not only on the machine that collected the data.
 Writes:
     outputs/real_reddit_daily.csv    per-community daily series
 
-Only per-community daily numbers are published, never comment text or usernames.
+This script publishes only per-community daily numbers, not comment text or usernames.
 
     python export_real_reddit.py
 """
